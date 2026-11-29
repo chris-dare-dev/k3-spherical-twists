@@ -2,7 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RadialLimit
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RadialPhase
 
 /-!
 # The fields of a radial ray can hold together
@@ -12,6 +12,11 @@ A theorem proved from hypotheses that cannot hold together says nothing. This fi
 `V = 0`, so every class is radial; the mass is constant along the ray; and the one candidate sum of
 an object is read from one of its HN filtrations. The radial limit is then the mass, and the class
 infimum of the radial limit is `|Z(γ)|` on every class with a semistable representative.
+
+The same ray carries `RadialPhaseHypotheses`: the extremal phases are constant, and the two
+candidate phases of a nonzero object are those of the first factor of an HN filtration whose first
+factor is nonzero and of the last factor of one whose last factor is nonzero, whose charges lie on
+their phase rays by the compatibility of `σ`.
 
 This is a relative check: Mathlib has no triangulated category with a slicing yet, so the
 prestability condition is a variable here.
@@ -73,5 +78,40 @@ example (σ : PreStabilityCondition.WithClassMap C v) {𝒮 : Set C} {γ : Λ}
     (h : ∃ S ∈ 𝒮, classOf C v S = γ ∧ ∃ φ, σ.slicing.P φ S) :
     (Profile.classInf 𝒮 (classOf C v) (constantRay σ).radialProfile γ : ℝ) = ‖σ.Z γ‖ :=
   (constantRay σ).classInf_radialProfile fun _ _ ↦ h
+
+/-- **The constant ray with its phases**: the extremal phases are constant along the ray, and the
+two candidate phases of a nonzero object are the phases of the extremal factors of two of its HN
+filtrations. -/
+def constantPhaseRay (σ : PreStabilityCondition.WithClassMap C v) : RadialPhaseHypotheses C v where
+  toRadialRayHypotheses := constantRay σ
+  continuousOn_phiPlus E hE := by simp only [constantRay]; exact continuousOn_const
+  continuousOn_phiMinus E hE := by simp only [constantRay]; exact continuousOn_const
+  phase_selection E hE _ _ := by
+    obtain ⟨F, hF, hF0⟩ := σ.slicing.exists_hn_nonzero_first C hE
+    obtain ⟨G, hG, hG0⟩ := σ.slicing.exists_hn_nonzero_last C hE
+    obtain ⟨m, hm, hZ⟩ := σ.compatible _ _ (F.semistable ⟨0, hF⟩) hF0
+    obtain ⟨m', hm', hZ'⟩ := σ.compatible _ _ (G.semistable ⟨G.n - 1, by omega⟩) hG0
+    have hcharge : ∀ (m : ℝ) (φ : ℝ), 0 < m →
+        (m : ℂ) * Complex.exp ((Real.pi * φ : ℝ) * Complex.I) ≠ 0 ∧
+          (m : ℂ) * Complex.exp ((Real.pi * φ : ℝ) * Complex.I) =
+            ‖(m : ℂ) * Complex.exp ((Real.pi * φ : ℝ) * Complex.I)‖ *
+              Complex.exp ((Real.pi * φ : ℝ) * Complex.I) := fun m φ hm ↦ by
+      refine ⟨mul_ne_zero (by exact_mod_cast hm.ne') (Complex.exp_ne_zero _), ?_⟩
+      rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_of_nonneg hm.le]
+    refine ⟨2, ![classOf C v (F.factor ⟨0, hF⟩), classOf C v (G.factor ⟨G.n - 1, by omega⟩)],
+      ![fun _ ↦ F.φ ⟨0, hF⟩, fun _ ↦ G.φ ⟨G.n - 1, by omega⟩], fun j ↦ ?_, fun j a _ ↦ ?_,
+      fun j ↦ Or.inr fun a _ ↦ by simp [constantRay], fun a _ ↦ ⟨⟨0, ?_⟩, ⟨1, ?_⟩⟩⟩
+    · fin_cases j <;> exact continuousOn_const
+    · fin_cases j
+      · simpa [constantRay, hZ] using hcharge m _ hm
+      · simpa [constantRay, hZ'] using hcharge m' _ hm'
+    · exact σ.slicing.phiPlus_eq C E hE F hF hF0
+    · exact σ.slicing.phiMinus_eq C E hE G hG hG0
+
+/-- On the constant ray the highest phase has a radial limit, its constant value. -/
+example (σ : PreStabilityCondition.WithClassMap C v) (E : C) (hE : ¬IsZero E) :
+    ∃ φ₀, Filter.Tendsto (fun a ↦ ((constantPhaseRay σ).cond a).slicing.phiPlus C E hE)
+      (nhdsWithin 0 (Ioi 0)) (nhds φ₀) :=
+  (constantPhaseRay σ).tendsto_phiPlus E hE
 
 end CategoryTheory.Triangulated.RadialLimitModel

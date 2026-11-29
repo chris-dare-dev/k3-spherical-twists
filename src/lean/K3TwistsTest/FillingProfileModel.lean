@@ -21,6 +21,11 @@ The point-mass instance applies to this variant, and the filling theorem gives t
 a fixed period and rate one there. On the point-mass model itself the file checks that a fixed
 point has entropy zero and that the point profile is the rank on spherical objects only.
 
+In the constant model every entropy is zero. The exponential model has positive entropy: the
+integers act on themselves by translation, with the counts `h(U, V) = λ^{|V - U|}` and the profile
+`μ(E) = λ^{|E|}` for `λ ≥ 1`. Every field holds, `Φ = 1` has entropy `log λ`, and the filling
+theorem gives the rate `λ`.
+
 The models say nothing about K3 surfaces; they only show that the lists of inputs can be met.
 
 Built by `lake test`.
@@ -96,6 +101,75 @@ example (G : Obj) (Φ : Γ) :
   exact h
 
 end Constant
+
+/-! ### A model with positive entropy -/
+
+section Exponential
+
+open Multiplicative
+
+/-- **The exponential model**: the integers, written multiplicatively, acting on themselves by
+translation, one summand `S = G = 0`, the counts `h(U, V) = λ^{|V - U|}` for `λ ≥ 1`, the profile
+`μ(E) = λ^{|E|}`, every constant one, every object a test object and `Φ = 1`. -/
+noncomputable def expModel (lam : ℝ) (hlam : 1 ≤ lam) :
+    FillingHypotheses (Multiplicative ℤ) (Multiplicative ℤ) Unit where
+  hom U V := lam ^ (toAdd (U⁻¹ * V)).natAbs
+  hom_nonneg _ _ := pow_nonneg (zero_le_one.trans hlam) _
+  hom_comm U V := by
+    rw [show V⁻¹ * U = (U⁻¹ * V)⁻¹ by group, toAdd_inv, Int.natAbs_neg]
+  hom_smul g U V := by
+    rw [smul_eq_mul, smul_eq_mul, mul_inv_rev, mul_assoc, inv_mul_cancel_left]
+  G := 1
+  S _ := 1
+  hom_G _ := by simp
+  K := 1
+  K_pos := one_pos
+  hom_diag U V := by
+    rw [one_mul, mul_one, inv_one, one_mul, ← pow_add]
+    refine pow_le_pow_right₀ hlam ?_
+    rw [toAdd_mul, toAdd_inv]
+    exact Int.natAbs_add_le _ _
+  one_le_hom_G _ := one_le_pow₀ hlam
+  μ E := lam ^ (toAdd E).natAbs
+  μ_nonneg _ := pow_nonneg (zero_le_one.trans hlam) _
+  T _ := True
+  T_S _ := trivial
+  T_smul _ _ _ := trivial
+  K' := 1
+  generation g W := by
+    simp only [Finset.univ_unique, Finset.sum_singleton, smul_eq_mul, mul_one, one_mul, inv_one]
+    rw [← pow_add]
+    refine pow_le_pow_right₀ hlam ?_
+    rw [toAdd_inv, toAdd_inv, Int.natAbs_neg, Int.natAbs_neg, toAdd_mul]
+    exact Int.natAbs_add_le _ _
+  ν := 1
+  ν_pos := one_pos
+  dom E _ := by
+    rw [one_mul, mul_one, toAdd_inv, Int.natAbs_neg]
+  Φ := ofAdd 1
+  C := 1
+  fill E _ := by
+    rw [one_mul, mul_one, toAdd_inv, Int.natAbs_neg]
+    exact le_add_of_nonneg_right (pow_nonneg (zero_le_one.trans hlam) _)
+
+/-- In the exponential model `Φ` has categorical entropy `log λ`. -/
+lemma expModel_hcat (lam : ℝ) (hlam : 1 ≤ lam) :
+    (expModel lam hlam).hcat (ofAdd 1) = log lam := by
+  refine tendsto_nhds_unique ((expModel lam hlam).tendsto_hcat _) ?_
+  refine tendsto_const_nhds.congr' (eventually_ne_atTop 0 |>.mono fun n hn ↦ ?_)
+  show log lam = log (lam ^ (toAdd ((1 : Multiplicative ℤ)⁻¹ * (ofAdd 1 ^ n * 1))).natAbs) / n
+  rw [inv_one, one_mul, mul_one, ← ofAdd_nsmul, toAdd_ofAdd, nsmul_eq_mul, mul_one,
+    Int.natAbs_natCast, Real.log_pow, mul_div_cancel_left₀ _ (by exact_mod_cast hn)]
+
+/-- In the exponential model the filling theorem gives the rate `λ` along the powers of `Φ`: the
+orbit of the profile grows with positive entropy for `λ > 1`. -/
+example (lam : ℝ) (hlam : 1 ≤ lam) :
+    Tendsto (fun n : ℕ => (expModel lam hlam).P (ofAdd 1 ^ n) ^ (n : ℝ)⁻¹) atTop (𝓝 lam) := by
+  have h := (expModel lam hlam).tendsto_P_pow
+  rwa [show (expModel lam hlam).Φ = ofAdd 1 from rfl, expModel_hcat,
+    exp_log (zero_lt_one.trans_le hlam)] at h
+
+end Exponential
 
 /-! ### The point-mass instance -/
 
