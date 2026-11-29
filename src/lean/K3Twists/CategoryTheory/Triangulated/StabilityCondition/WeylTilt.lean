@@ -30,6 +30,15 @@ these are exactly the reduced words of the Weyl group; that theorem is not forma
 (`CoxeterMatrix.CoxeterPositivity`), so the induction is on root-positive words, which for an
 explicit word is a finite computation (`CoxeterMatrix.longestWordA`).
 
+## Scope
+
+The induction formalizes one sheet of lifts, the sheet of positive lifts: every word is positive,
+and each step applies the positive twist along the new simple object
+(`WeylGalleryHypotheses.twist_F_obj`). Along any other path class the lift is `F_b` for the braid
+`b` read from the path, a word in the twists and their inverses; those path classes are not
+formalized. The torsion pairs of the classes `T_ω`, the torsion class `T_{w₀} = Filt(S_i)` and the
+radical across `w₀` are in `WeylTilt/Longest.lean`.
+
 ## Inputs
 
 Mathlib has hearts of t-structures as properties of objects but no theory of their tilts, and
@@ -796,7 +805,8 @@ theorem mem_of_cl_mem_cone {T : ObjectProperty C} (hT : IsTorsionClass H.t.heart
 
 /-- **One step of the gallery.** If `F_ω A` is the lower tilt of `A` at a torsion class `T` and
 `ω(α_i)` is a positive root, then `F_ω S_i` lies in `A ∩ T^⊥`, and `F_{ω i} A` is the lower tilt
-of `A` at the torsion class `Filt(T ∪ {F_ω S_i})`. -/
+of `A` at the torsion class `Filt(T ∪ {F_ω S_i})`. The step is a positive twist, so it stays on
+the sheet of positive lifts. -/
 theorem gallery_step {ω : List B} {T : ObjectProperty C} (hT : IsTorsionClass H.t.heart T)
     (hω : H.heartOf ω = lowerTilt H.t.heart T) {i : B}
     (hpos : reflectWord H.form H.root ω (H.root i) ∈ positiveCone H.root) :
@@ -819,7 +829,8 @@ theorem gallery_step {ω : List B} {T : ObjectProperty C} (hT : IsTorsionClass H
   rfl
 
 /-- **The gallery theorem**: for a root-positive word `ω`, `T_ω = A ∩ F_ω A[1]` is a torsion
-class of `A` and `F_ω A = ⟨T_ω^⊥ ∩ A, T_ω[-1]⟩`. -/
+class of `A` and `F_ω A = ⟨T_ω^⊥ ∩ A, T_ω[-1]⟩`. This is the sheet of positive lifts; the lifts
+along other path classes, read from braids with inverse twists, are not formalized. -/
 theorem isTorsionClass_torsionOf_and_heartOf_eq {ω : List B}
     (hω : IsRootPositive H.form H.root ω) :
     IsTorsionClass H.t.heart (H.torsionOf ω) ∧
@@ -941,7 +952,8 @@ theorem heartOf_eq_of_eq {ω ω' : List B}
 `u i ++ [i]` is root-positive, has the image of `ω₀` in the Artin group, and
 `(u i)(α_i) = α_{π i}`; for a reduced word `ω₀` of the longest element `w₀` these are the
 reduced words of `w₀` ending in `i`, and `π` is the diagram automorphism with
-`w₀(α_i) = -α_{π i}`. Then `F_{ω₀} S_i ≅ S_{π i}[-1]` for every `i`. -/
+`w₀(α_i) = -α_{π i}`. Then `F_{ω₀} S_i ≅ S_{π i}[-1]` for every `i`. Here `F_{ω₀}` is the
+positive lift of `w₀`. -/
 theorem longest_obj_iso_shift [Fintype B] [DecidableEq B] (hα : LinearIndependent ℤ H.root)
     (ω₀ : List B) (π : B → B)
     (u : B → List B) (hpos : ∀ i, IsRootPositive H.form H.root (u i ++ [i]))

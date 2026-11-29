@@ -82,18 +82,23 @@ subobjects or quotients is a monomorphism and the largest subobject in the class
 `IsCoreflection.isGreatest`).
 
 For a Serre subcategory `P = Filt(S₁, …, S_l)` of a heart `A` with a projective generator `G`,
-tilted across the longest element `w₀` of a finite Weyl group, nothing here constructs the
-representing object unconditionally. If the twist `F_{w₀}` carries `P` to `P[-1]` (as
+tilted across the longest element `w₀` of a finite Weyl group, nothing in this file constructs
+the representing object unconditionally. If the twist `F_{w₀}` carries `P` to `P[-1]` (as
 `F_{w₀} S_i ≅ S_{π i}[-1]` and exactness give), `isCoreflection_shift_of_equivalence` reduces it
 to the coreflection of `F_{w₀}⁻¹ K` into `P`, computed in `A`. That exists when `F_{w₀}⁻¹ K` is
 Noetherian in `A` (`exists_isGreatest_subobject`), which the library does not show for the
 hearts of interest; or, for every object, from the torsion triangle of
-`TStructure.exists_distTriang_heart_of_le` for the t-structure with heart `F_{w₀} A[1]`, which
-needs that t-structure (the image of a t-structure under an exact autoequivalence), the
-inclusion of aisles it asks for, and the identification of its torsion class `A ∩ F_{w₀} A[1]`
-with `P`. The route through modules needs an equivalence of `P` with the finitely generated
-right modules over `End(G)`, which Mathlib does not have for an abelian category of finite length
-with a projective generator.
+`TStructure.exists_distTriang_heart_of_le` for the t-structure with heart `F_{w₀} A[1]`.
+
+The second route is taken in `Triangulated/StabilityCondition/WeylTilt/Longest.lean`, under the
+Weyl-gallery hypotheses and a bounded t-structure: the t-structure with heart `F_{w₀} A[1]` is
+the image of `t` under `F_{w₀}` (`Triangulated.TStructure.image`), the inclusion of aisles
+follows from boundedness (`Triangulated.TStructure.exists_distTriang_heart_of_heart_le`),
+`A ∩ F_{w₀} A[1]` is `P`, and `F_{w₀}` carries `P` to `P[-1]`. So every object of `F_{w₀} A` has
+a radical for `P[-1]` (`Triangulated.WeylGalleryHypotheses.exists_isCoreflection_shift_longest`).
+The route through modules needs an equivalence of `P` with the finitely generated right modules
+over `End(G)`, which Mathlib does not have for an abelian category of finite length with a
+projective generator.
 
 ## References
 

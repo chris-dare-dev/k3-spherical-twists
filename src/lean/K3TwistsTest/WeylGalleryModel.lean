@@ -3,6 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WeylTilt
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WeylTilt.Longest
 import K3Twists.AlgebraicGeometry.Surface.K3.EllipticWithSection.WeylGallery
 import K3Twists.GroupTheory.Coxeter.TypeA
 import K3TwistsTest.ArtinModel
@@ -19,6 +20,8 @@ import K3TwistsTest.ArtinModel
   does not provide. The class-level inputs of the gallery theorems are instantiated from real
   classes instead, the `A₂` configuration `𝒪_X[1]`, `𝒪_C` of an elliptic K3 surface
   (`AlgebraicGeometry.K3.EllipticWithSection.a2_longest_inputs`), checked below.
+* In the empty model the inputs of the theorems across `w₀` hold with `ω₀ = []`, and the torsion
+  class of the empty word is `Filt(S_i)` (`WeylGalleryHypotheses.torsionOf_longest_eq`).
 * Root-positivity is not vacuous: `[0, 0]` is not root-positive, and neither is `[0, 1, 0, 1]`.
 * The longest word of `A_9`, beyond the cases `n ≤ 6` checked by computation, from the theorems
   for every `n` of `GroupTheory/Coxeter/TypeA.lean`.
@@ -89,6 +92,13 @@ example (P : ObjectProperty C) : image TriEquiv.id P = P := rfl
 
 /-- The lower tilt at the zero class is the heart. -/
 example (t : TStructure C) : lowerTilt t.heart IsZero = t.heart := lowerTilt_isZero t
+
+/-- In the empty model the inputs across `w₀` hold with `ω₀ = []`: `T_∅ = Filt(S_i)`. -/
+example [IsTriangulated C] : (WeylGalleryHypotheses.emptyModel C).torsionOf [] =
+    (WeylGalleryHypotheses.emptyModel C).filtrationObj :=
+  WeylGalleryHypotheses.torsionOf_longest_eq (π := Fin.elim0) (u := Fin.elim0)
+    linearIndependent_empty_type (fun i => i.elim0) (fun i => i.elim0) (fun i => i.elim0)
+    (BilinearForm.isRootPositive_nil _ _)
 
 end CategoryTheory.Triangulated
 
