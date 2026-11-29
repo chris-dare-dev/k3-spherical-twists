@@ -105,6 +105,10 @@ make lean        # build (any warning fails it), tests, linters, umbrella, axiom
 | Fekete's lemma with a gap and no monotonicity: `ℓ(m) + ℓ(n) ≤ ℓ(m + n + D)` with bounded certificates gives `ℓ(N)/N → sup_{q ≥ 1} ℓ(q)/(q + D)` (the supremum must start at `q = 1`); lower certificates for every `q + D > 0`, upper certificates from a block bound; for positive `P` with `c P_m · c P_n ≤ c P_{m+n+D}` and `P_{n+q} ≤ K(q) P_n`, `log(c P_q)/(q + D) ≤ lim log P_N / N ≤ log K(q)/q`; `⌊N/p⌋/N → 1/p` | `tendsto_div_of_superadd_gap`, `le_of_superadd_gap`, `le_div_of_block`, `fekete_sandwich`, `tendsto_natDiv_div` |
 | Padding with a one-sided step bound: `x_n ≥ c > 0` and `x_n ≤ L x_{n+1}` give `x` the rate of an attained running maximum; with `x_n ≤ K A_n` and `A_n ≤ K(n + 1) B_n` the exact-length rate is the rate of `A` | `tendsto_log_div_of_runningMax`, `tendsto_log_exact_of_coupled` |
 | `m^n 2^{⌈√n⌉}` is submultiplicative with rate `m`, loses at least `2^{(2 - √2)√k - 1}` under doubling, and has no polynomial envelope `B(1 + n)^s m^n` | `sqrtWitness_add_le`, `tendsto_sqrtWitness`, `sqrtWitness_doubling`, `not_exists_poly_envelope_sqrtWitness` |
+| Doubling gives an envelope without submultiplicativity: if `H > 0` and `H_m² ≤ C m^a H_{2m}` for `m ≥ 1` (`C ≥ 1`, `a ≥ 0`), then `H_k ≤ 2^a C k^a (H_{2^J k}^{1/(2^J k)})^k` for every `J`, so `H_k ≤ 2^a C k^a λ^k` for any `λ` that every `μ > λ` beats somewhere on the dyadic chain (for instance the rate); conversely a `K`-submultiplicative sequence with rate `λ` and envelope `H_k ≤ B k^s λ^k` satisfies doubling with `a = 2s`, `C = K B²` | `le_mul_rpow_pow_of_doubling`, `log_div_le_of_doubling`, `le_envelope_of_doubling`, `le_envelope_of_doubling_of_tendsto`, `doubling_of_envelope` |
+| The dyadic two-sided bound: under doubling and `K`-submultiplicativity the rate exists and `(H_k/(C (2k)^a))^{1/k} ≤ λ ≤ (K H_k)^{1/k}` for every `k ≥ 1` | `exists_rate_bracket_of_doubling` |
+| The prefix lemma: `2^{min(k, n)}` and `2^k` agree on `[0, n]`, are submultiplicative, satisfy doubling with `a = 0` (the first with `C = 2^n`, the second with `C = 1`) and have rates `1` and `2`; so every rule that reads `H_0, …, H_n` gets the rate of some such sequence with `C = 2^n` wrong, and a rule needs more than `log₂ C` values | `prefixPow_spec`, `prefixPow_doubling`, `tendsto_prefixPow`, `exists_rate_ne_of_prefix` |
+| `log(1 + q) ≤ 2√q` for `q ≥ 0` | `log_one_add_le_two_sqrt` |
 | Fork words `W_0 = H`, `W_i = ⁅W_{i-1}, L_i⁆` with commuting `L_i` and `H L_i H = L_i H L_i` are conjugate to `H L_i⁻¹` by `L_1⁻¹ ⋯ L_i⁻¹` | `forkWord_succ_eq_conj` |
 | A nonnegative matrix applied to a seed `c ≥ m > 0` grows at its Gelfand radius, `‖Aⁿc‖^{1/n} → gelfandRadius A`, with no irreducibility, primitivity or Perron vector; the Gelfand radius of a real matrix is the spectral radius of its complexification; `\|E\| ≤ P` entrywise gives `gelfandRadius E ≤ gelfandRadius P` | `Matrix.tendsto_rate_of_pos`, `tendsto_rate_of_pos_spectralRadius`, `spectralRadius_map_ofReal`, `gelfandRadius_le_of_abs_le` |
 | Certificates without Perron–Frobenius: for `L ≥ 0`, a vector `v ≥ m > 0` with `Lv ≤ ρv` gives `‖Lᵏ‖ ≤ (‖v‖/m)ρᵏ` and `gelfandRadius L ≤ ρ`; a vector `0 ≤ v ≠ 0` with `tv ≤ Lv` gives `t ≤ gelfandRadius L` (Collatz, Math. Z. 48 (1942); Wielandt, Math. Z. 52 (1950)) | `Matrix.norm_pow_le_of_mulVec_le`, `gelfandRadius_le_of_mulVec_le`, `le_gelfandRadius_of_smul_le_mulVec` |
@@ -560,10 +564,24 @@ category, stability condition or K3 surface.
 | The domination recursion with constant one: tests of `W S_j` are bounded by the column `P_W e_j` of the product of transvections `1 + e_{c(a)} G_a` | `DominationSystem.test_word_le`, `DominationSystem.step_eq_mulVec`, `HomTwistSystem.toDomination`, `HomTwistSystem₀.toDomination0` |
 | For `P_q = max h(S_i, W S_j)` over `\|W\| ≤ q`: `log P_N / N → η`, with `log(P_q/2^{d+1})/(q + d + 1) ≤ η ≤ log(1 + q P_q)/q`, and `η ≥ 0` | `HomTwistSystem₀.tendsto_homExponent`, `homExponent_lower`, `homExponent_upper`, `homExponent_nonneg` |
 | `P_{q+1} ≤ (1 + g) P_q`, `g = max h(S_i, S_k)`, so the two certificates differ by at most `log(q + 1)/q + (d + 1)/(q + d + 1)(log(1 + g) + log g/q + log 2)` | `HomTwistSystem₀.maxCount_succ_le`, `homExponent_width` |
+| The direct leaf count: `P_{q'+q} ≤ (1 + ∑_{t<q} P_t) P_{q'}`, so `η ≤ log(1 + ∑_{t<q} P_t)/q` for `q > 0`, which is at most the block certificate since `P` is monotone | `HomTwistSystem₀.maxCount_add_le_sum`, `homExponent_le_log_sum`, `log_sum_le_log_mul`, `maxCount_mono` |
+| An explicit accuracy modulus: at every depth `q ≥ q(ε, g, d) = ⌈16/ε² + 2(d + 1)(log(1 + g) + log g + log 2)/ε⌉` the certificates differ by at most `ε` and bracket `η`, so the algorithm needs only the counts `P_t`, `t ≤ q`, at a depth fixed in advance by `ε`, `g` and `d` | `HomTwistSystem₀.accuracyDepth`, `homExponent_width_le_of_accuracyDepth_le`, `homExponent_bracket` |
 | A map of twist systems matching centres and letters and preserving counts preserves every `P_q` and `η` | `HomTwistSystem₀.maxCount_eq_of_map`, `homExponent_eq_of_map` |
 | The same on the orbit of the centres: a map matching centres, intertwining the letters on the objects `W S_j` and preserving the counts from the centres to them preserves every `P_q` and `η` | `HomTwistSystem₀.maxCount_eq_of_map_orbit`, `homExponent_eq_of_map_orbit` |
 | The bipartite bound: if the centres are two-coloured with `h(S_i, S_k) = 0` within a colour and `h(S_i, S_k) ≤ s` for distinct centres, `s ≥ 1`, then `P_q ≤ C R^q` for every `R > ρ_s` and `e^η ≤ ρ_s = (s + √(s² + 4))/2`; the domination recursion is a product of single twists of the coupling graph | `HomTwistSystem.exists_maxCount_le_of_bipartite`, `exp_homExponent_le_of_bipartite`, `HomTwistSystem.cast_dom` |
+| A tight rate bounds `η` from below: for a count cocycle on any objects, mapped to the twist system letter by letter, whose signed vectors are detected by the counts from the centres (`\|v(Y)_k\| ≤ h(S_{σ(k)}, f(Y))`), a sign-coherent tight seed `f(Y₀) = U S_j` with counts bounded below gives `ρ(P_W) ≤ e^{\|W\| η}` for every word; `x_n^{1/n} → r` with `x_n ≤ P_{nl+c}` gives `r ≤ e^{lη}` | `HomTwistSystem₀.gelfandRadius_countWord_le_exp`, `le_exp_mul_homExponent` |
+| **`e^η = ρ_s` on a heaviest edge with letters of both signs**: if an edge `S_i, S_j` carries letters `T_a`, `T_b` acting on parity-graded classes as `T_{S_i}`, `T_{S_j}⁻¹` (the signed letters `U_s`, `V_s` of the form with rows `(0, -s)`, `(s, 0)`), with the parity-signed Euler pairings bounded by the counts, then `ρ_s ≤ e^η` for `s > 0`, and `e^η = ρ_s` on a bipartite configuration with counts at most `s ≥ 1`; the edge then has multiplicity at least `s` | `HomTwistSystem₀.HeaviestEdgeHypotheses`, `le_exp_homExponent_of_heaviestEdge`, `HeaviestEdgeHypotheses.le_h`, `HomTwistSystem.exp_homExponent_eq_of_heaviestEdge`, `signRule_edge` |
+| The ADE corollary: a simply laced bipartite configuration (every finite ADE diagram is a tree) with such an edge has `e^η = (1 + √5)/2`, at every valence; a single centre has `η = 0` | `HomTwistSystem.exp_homExponent_eq_goldenRatio`, `homExponent_eq_zero_of_subsingleton` |
 | Inverse letters: the bounds for `T_a⁻¹` from symmetry of `h` | `HomTwistSystem₀.upper_inv`, `lower_inv`, `withInverses` |
+
+`HomTwistSystem₀.HeaviestEdgeHypotheses` has a class map on the orbit of `S_i` under `T_a`, `T_b`
+and four fields: the class of `S_i` is the first basis vector; `T_a` and `T_b` act on classes by the
+signed letters `E_0(1)`, `E_1(-1)`; and the parity-signed Euler pairing with a centre is at most the
+count. The ungraded action `[T_S Y] = [Y] - χ(S, Y)[S]` is the class of the twist triangle
+(Seidel–Thomas, arXiv:math/0001043), and the intended instance has a formal `Ext`-algebra of the two
+centres when they are stable of one phase (Davison, arXiv:2106.07692, Proposition 7.8); the
+auxiliary parity grading of that algebra, on which the three action and pairing fields rest, has no
+published proof and no human review.
 
 The real-object instance is `eulerTwistSystem`: on a K3 surface with `Pic X = ℤH`, `H² = 2d`,
 the classes `v(𝒪_X)`, `v(𝒪_X(H))` in the Mukai lattice, the reflections by which the two twists
@@ -579,6 +597,11 @@ domination system on count vectors with linear tests, in which the bound on cent
 equality, and [K3TwistsTest/GrowthBoundModel.lean](K3TwistsTest/GrowthBoundModel.lean) runs the
 bipartite bound (`d + 1 ≤ e^η ≤ ρ_{d+2}` for `eulerTwistSystem`), the fixed-word formula and the
 bipartite joint spectral radius (the golden ratio for `D₄`) on the instances of the library.
+[K3TwistsTest/HeaviestEdgeModel.lean](K3TwistsTest/HeaviestEdgeModel.lean) is the consistency
+model of the heaviest-edge hypotheses: on `ℤ^ι` with a skew form `B(u, v) = uᵀ K v`, the count
+`|B(u, v)| + 2[u = v]` and the twists `v ↦ v - B(e_i, v) e_i` form a twist system with the signed
+alphabet, every hypothesis of the equality holds, and it gives `e^η = ρ_s` for two centres at every
+`s ≥ 1` and `e^η = (1 + √5)/2` for `A₂` and `D₄`.
 
 ### The mass comparison and Theorem C
 
@@ -631,6 +654,7 @@ signs with `D E_a D = P_a`) and tightness (`v(Y) = D c(Y)`) are named hypotheses
 | The sign rule: `D E_i(e) D = P_i(e)` iff `-e d_i d_b K_{ib} = \|e\| G_{ib}`, for letters and words; with the parity-graded form (`K` skew, zero diagonal) adjacent letters have opposite signs, and a 2-colouring gives `D = 1`; `\|K\| ≤ G` gives `\|E_W\| ≤ P_W` for every word | `Matrix.signRule_letter`, `signRule_word`, `signRule_opposite`, `signRule_canonical`, `abs_signedWord_le` |
 | The growth sandwich for a word `W`: `‖c(Wⁿ Y)‖ ≤ K rⁿ` for `r > ρ(P_W)`; `‖c(Wⁿ Y)‖ ≥ rⁿ` eventually for `r < ρ(E_W)` when the seed meets the top of the spectrum of `E_W`; `ρ(E_W) ≤ ρ(P_W)` when `\|E_a\| ≤ P_a` | `CountCocycleHypotheses.norm_count_pow_le`, `eventually_pow_le_norm_count`, `gelfandRadius_signedWord_le` |
 | Under sign coherence, tight orbits have exact counts `c(W Y) = P_W c(Y)`, and a tight seed with counts bounded below grows at `ρ(P_W) = ρ(E_W)`, the complex spectral radius, with no Perron–Frobenius | `CountCocycleHypotheses.tight_word`, `tendsto_tight` |
+| The unit test for count cocycles: if the signed letters are integer matrices of determinant `±1`, the rate of a tight seed, and of any sequence comparable with its counts (the masses of a generator), has an inverse that is an algebraic integer, so no such cocycle of any rank realizes a word whose multiplier is not a unit | `CountCocycleHypotheses.isIntegral_inv_of_tendsto_tight`, `isIntegral_inv_of_comparison`, `signedWord_eq_map` |
 
 The real-object instance is `eulerCountCocycle`: the Euler pairings `⟨v(S_i), Y⟩` of a class with
 `v(𝒪_X)`, `v(𝒪_X(H))` and their absolute values, under the two twists; the sandwich holds for
@@ -797,6 +821,7 @@ functors. `P_s` has one real root, so the input fixes `λ(W_s)` to be the Perron
 | No invertible complex letter matrices have, for `s ≥ 1`, `s ≡ 1 (mod 19)`, an eigenvalue of `A_{W_s}` of modulus `λ(W_s)`: only the positive spellings `W_s` and only some eigenvalue modulus are used | `AlgebraicGeometry.K3.PicardRankOne.DoublePlane.no_invertible_letter_matrices` |
 | For `λ` on a group containing the three twists, no complex matrices of any size, possibly singular, give `ρ(A_{a₁} ⋯ A_{a_j}) = λ(a₁ ⋯ a_j)` on every spelling; no hypothesis `λ(1) ≠ 0` | `AlgebraicGeometry.K3.PicardRankOne.DoublePlane.no_letter_matrices` |
 | The unit test: no integer matrix of determinant `±1` has spectral radius a real root of `P_s`, `s ≥ 1`; given the lower bound by such a matrix (the action on the numerical lattice; Kikuta–Shiraishi–Takahashi, Ikeda), it is strict | `AlgebraicGeometry.K3.PicardRankOne.DoublePlane.not_isIntegral_inv_of_root`, `spectralRadius_ne_of_isUnit_det`, `spectralRadius_lt_of_isUnit_det` |
+| No count cocycle with integer signed letters of determinant `±1`, sign coherence and a tight seed grows at a real root of `P_s`, `s ≥ 1`, along any word, and no sequence comparable with its counts does either | `not_tendsto_tight_of_root`, `not_tendsto_of_comparison_of_root` |
 
 [K3TwistsTest/LetterObstructionModel.lean](K3TwistsTest/LetterObstructionModel.lean) shows the
 hypotheses of `no_letter_matrices` are satisfiable, realizes each single `P_s` by `M_s`, and runs
@@ -965,7 +990,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 
 | Module under `K3Twists/` | Job | Namespace |
 |---|---|---|
-| `Analysis/SpecificLimits/GrowthRate.lean` | exponential growth rates of sequences: Fekete with a constant and with a gap, padding, a submultiplicative sequence without polynomial envelope | `Real` |
+| `Analysis/SpecificLimits/GrowthRate.lean` | exponential growth rates of sequences: Fekete with a constant and with a gap, padding, a submultiplicative sequence without polynomial envelope, doubling and the envelope, the dyadic two-sided bound, the prefix lemma | `Real` |
 | `GroupTheory/Commutator/ForkWord.lean` | fork words are conjugate to a two-letter period | root |
 | `Analysis/Matrix/GelfandRadius.lean` | rates of nonnegative matrices, certificates and variational bounds for the Gelfand radius, the `SL₂` rate and the Thurston matrices | `Matrix` |
 | `Analysis/Matrix/BipartiteCompression.lean` | the compression of bipartite multitwists to Thurston matrices and the rate of their words | `Matrix.BipartiteCompression` |
@@ -984,14 +1009,17 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Dimension/ExactSequenceDefect.lean` | Poincaré polynomials of long exact sequences and the defect identity | `LaurentPolynomial`, `LinearMap` |
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Analysis/Complex/Crofton.lean` | the Crofton constant, the barycentre identity and the directional ratio | `Complex` |
-| `GroupTheory/GroupAction/TwistSystem.lean` | twist systems, the domination recursion and the exponent of the centre counts | root |
+| `GroupTheory/GroupAction/TwistSystem.lean` | twist systems, the domination recursion and the exponent of the centre counts, the direct leaf count and the accuracy depth | root |
 | `GroupTheory/GroupAction/TwistSystem/Orbit.lean` | the orbit of the centres; invariance of `P_q` and `η` under maps compatible on it | root |
 | `GroupTheory/GroupAction/TwistSystem/Bipartite.lean` | the coupling graph of the centres and the bipartite bound `e^η ≤ ρ_s` | root |
+| `GroupTheory/GroupAction/TwistSystem/TightSeed.lean` | count cocycles over a twist system: a tight rate bounds `η` from below | root |
+| `GroupTheory/GroupAction/TwistSystem/HeaviestEdge.lean` | `HeaviestEdgeHypotheses`: `e^η = ρ_s` on a heaviest edge with letters of both signs, the golden ratio for ADE, a single centre | root |
 | `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |
 | `GroupTheory/GroupAction/FillingProfile.lean` | `FillingHypotheses`: orbit growth of a filling profile; the point-mass instance, point–profile duality, a fixed point has entropy zero | root, `AlgebraicGeometry.K3.PicardRankOne` |
 | `GroupTheory/GroupAction/MassComparison/FixedWord.lean` | the largest count from a centre, the masses along a word and the fixed-word formula | root |
 | `GroupTheory/GroupAction/MassGrowth.lean` | Theorem C: σ-independence, the component decomposition, the analytic core; the envelope over a monoid; subsystems | root |
 | `GroupTheory/GroupAction/CountCocycle.lean` | count cocycles: the growth sandwich, exact counts and rates on tight seeds | root |
+| `GroupTheory/GroupAction/CountCocycle/UnitTest.lean` | the unit test for count cocycles with unimodular integer signed letters | root |
 | `Order/Squeeze.lean` | the squeeze along a tight orbit, in any partial order | `Order` |
 | `LinearAlgebra/Matrix/SignRule.lean` | count and signed letters, the sign rule with the parity-graded form, word-level domination | `Matrix` |
 | `LinearAlgebra/Lattice/Mukai/PicardRankOne.lean` | the Mukai lattice of a Picard-rank-one K3 in coordinates: module structure, pairing, roots, punctures | `MukaiVector` |
