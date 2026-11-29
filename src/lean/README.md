@@ -143,6 +143,8 @@ make lean        # build (any warning fails it), tests, linters, umbrella, axiom
 | A complex quadratic polynomial bounded on `ℕ` is constant; so an additive charge bounded on the line-bundle classes `(1, jH, j² q + 1)`, `q ≠ 0`, kills the class `(0, 0, 1)` of a point and `(0, H, 0)` | `Complex.eq_zero_of_norm_quadratic_le`, `Mukai.charge_eq_zero_of_bounded` |
 | The cell count: `#{j < k : j < x} = min(k, ⌈x⌉₊)` for every real `x`, so `min(k, ⌈ψ - s⌉₊)` of the phases `ψ - j`, `j < k`, lie above `s` | `Nat.card_filter_range_lt_eq_min_ceil`, `Nat.card_filter_range_lt_sub_eq_min_ceil` |
 | The count core of two-centre words: the block count matrices are the images of the block words under the representation `T₁ ↦ U = [[1, g], [0, 1]]`, `T₂ ↦ L⁻¹`, `L = [[1, 0], [g, 1]]`, of the free group on the two twists, `M_b = U² Lᵇ`; the block identity `x' - 2g y' = x`, so `x ≥ 2g y` after the first block and `(x - y)/(3(x + y)) ≥ (2g - 1)/(3(2g + 1))`; the moving-start lemma `u_{k+1} ≥ d u_k - C`, `d > 1`, `u_0 ≥ 0` ⇒ `Σ_{k<m} u_k ≤ (u_m + C m)/(d - 1)`; for finitely many positive `2 × 2` matrices the forward products of the transposes carry every positive vector to rays converging to one ray `(x(ω), 1)`, so `c ⬝ Q_n t_E / c ⬝ Q_n t_P` converges to a limit independent of `c`, also with bounded errors once the denominators diverge; for a periodic word the limit ray is the Perron eigenvector of the period; for the blocks `b ∈ {2, 4}` the limit ratio is the centre ratio (the counts transforming by `M_b` and masses being linear in counts are not formalized) | `Matrix.twistCountRep`, `Matrix.twistCountRep_twoTwistBlockWord`, `Matrix.twistCountRep_list_prod`, `Matrix.twoTwistBlock_mulVec_zero_sub`, `Matrix.two_mul_le_cocycle_twoTwistBlock_mulVec`, `Matrix.two_mul_sub_one_div_le_iff`, `sum_range_le_of_mul_sub_le`, `Matrix.tendsto_ratio_transpose_cocycle_mulVec`, `Matrix.tendsto_dotProduct_cocycle_mulVec_div`, `Matrix.tendsto_div_of_abs_sub_le_cocycle`, `Matrix.eq_smul_cocycleRay_of_periodic`, `Matrix.tendsto_div_twoBlockAlphabet` |
+| Sub-solutions of positive matrix recursions: for finitely many square matrices with positive entries and nonnegative `z_n` with `z_{n+1} ≤ M_{ω n} z_n`, there is `β ≥ 0` with `z_{n,i} / (C_n 1)_i → β` for every coordinate, so `z_n = β C_n 1 + o(C_n 1)`; the same for a primitive matrix (`Matrix.IsPrimitive`) and `C_n = Mⁿ`, and `z_n / ρⁿ → β' v` when `M` has a positive eigenvector `v` of eigenvalue `ρ`, which a positive `2 × 2` matrix has by the Birkhoff contraction; for an exact solution `C_n t` of a positive `2 × 2` cocycle, `β = (u(ω) ⬝ t) / (u(ω) ⬝ 1)`; ratios of sub-solutions with errors `o(c ⬝ C_n 1)` tend to `β_E / β_P` for every positive `c` (no Perron–Frobenius theory: the largest ratio decreases, and a positive step closes the gap to the smallest) | `exists_tendsto_div_of_le_smul`, `Matrix.exists_tendsto_div_cocycle_mulVec_one_of_le`, `Matrix.exists_isLittleO_sub_smul_cocycle_mulVec_one_of_le`, `Matrix.IsPrimitive.exists_tendsto_div_pow_mulVec_one_of_le`, `Matrix.IsPrimitive.exists_tendsto_inv_pow_smul_of_le`, `Matrix.exists_mulVec_eq_smul_of_pos`, `Matrix.exists_tendsto_inv_pow_smul_of_le_of_pos`, `Matrix.tendsto_div_cocycle_mulVec_one`, `Matrix.tendsto_div_of_isLittleO_cocycle_of_le` |
+| Scaling a graded algebra by a character `c` of the grading, `a ↦ c(i) a` on degree `i`, is an algebra map; scalings compose; degree-preserving linear maps commute with it | `GradedAlgebra.scale`, `GradedAlgebra.scale_of_mem`, `GradedAlgebra.scale_mul_scale`, `GradedAlgebra.map_scale` |
 | The algebra of Lemma A.1: the slope estimate `V(E) ≤ aR + d^{-1/2}√(Rm)` and the absorption of the square root | `piece_bound`, `slope_bound_of_le`, `fixedTest_of_generic` |
 | The Koszul bound `7^s` and the constant `K = 5(2 + 36ν)(2 + 25ν)⁸7⁴⁶` | `koszul_bound`, `diag_constant` |
 | A standard word has `H_n = 18 + 12ν + 9du²n²` | `standard_H_formula` |
@@ -465,6 +467,25 @@ every stability condition of the distinguished component, in every Picard rank).
 | `ν_{σ,θ} ≤ m_σ`; the barycentre `m_σ(E) = (1/4) ∫₀^{2π} ν_{σ,θ}(E) dθ`; on a sector where `Re(e^{-iθ} Z)` has one sign, `ν_{σ,θ}(E) = Re(e^{-iθ} Z(E))`, additive on triangles; `ν_{gσ,θ}(Φ_g E) = ν_{σ,θ}(E)` | `directional_le_mass`, `mass_eq_integral_directional`, `directional_eq_re_of_cos_nonneg`, `directional_add_of_triangle`, `StabilitySpaceHypotheses.directional_smul` |
 | With classes in a real Mukai lattice and real-linear charges: masses proportional on `𝒮` force `Z_σ = c A Z_τ` for an orthogonal map `A` of `ℂ` (Kikuta–Koseki–Ouchi, Proposition 3.10, from the roots spanned by the doubled line-bundle classes); a profile whose class infima are `\|ℓ\|` for one real linear form, as at the cusp (`\|rk\|`) and at the directional profiles, is not proportional to an interior one on those roots | `norm_charge_eq_mul_of_mass_eq_mul`, `exists_linearIsometryEquiv_of_mass_eq_mul`, `not_classInf_eq_mul_norm_of_real` |
 
+**The Hall character on one-sign sectors.** `HallEvaluationHypotheses` is the Hall algebra of a
+finite marked wall block modulo the terms of length greater than `N`, graded by classes, with the
+functions `1_{ss,v}` of the semistable objects of class `v`, the rays of charges in decreasing
+phase and the classes of the HN factors of each object. Its one field, `ev_prod`, says that the
+product in decreasing phase of `S_ℓ(w) = 1 + Σ_{v ∈ ℓ} w(v) 1_{ss,v}`, evaluated at an object,
+is the product of the weights of its HN classes. For the unweighted products this is the
+Harder–Narasimhan recursion (Reineke, arXiv:math/0204059, Lemma 4.7 and Proposition 4.8); the
+weighted evaluation on a specified object has no published proof and no human review.
+
+| Assertion | Lean |
+|---|---|
+| With the weight `e^{-u w}` the product evaluates at `E` to `e^{-u Σ_j w(v_j)}`; with `w = \|Re(e^{-iθ} Z)\|` and the HN classes of a filtration for `σ`, to `e^{-u ν_{σ,θ}(E)}` | `HallEvaluationHypotheses.ev_stokesProduct_exp`, `ev_stokesProduct_directional` |
+| On a sector where `ℓZ` has the weak sign `ε` on every class, the weighted product is the character `x^v ↦ e^{-uεℓZ(v)} x^v` of the unweighted one, every degree-preserving linear map (integration to a quantum torus) commutes with it, and the value at `E` is the character on the class | `HallEvaluationHypotheses.sectorCharacter`, `stokesProduct_eq_scale`, `map_stokesProduct_eq_scale`, `ev_stokesProduct_of_sector` |
+| Across opposite signs no function of the class recovers `ν`: a semistable `E` and an object of the same class with two HN factors on which `Re(e^{-iθ} Z)` has opposite strict signs have `ν_{σ,θ}(E) < ν_{σ,θ}(X)` | `directional_lt_of_classOf_eq`, `not_exists_directional_eq_comp_classOf` |
+
+Hall algebras are not in Mathlib, so there is no instance from the wall blocks of a K3 surface.
+[K3TwistsTest/HallCharacterModel.lean](K3TwistsTest/HallCharacterModel.lean) builds the Euler
+characteristic Hall algebra of a semisimple block with one simple object, inside `ℝ[ℤ]`.
+
 **The cut-loss lemma.** In a distinguished triangle `E → F → G`, `m(F) ≤ m(E) + m(G)`, and
 `m(F) ≥ m(E) + m(G) - 2m(X)` for every `(> s, ≤ s)` truncation `X → G → Y` with `s ≤ φ⁻(E)`; the
 dual bound uses the part of `E` below `φ⁺(G)`. Equal phases are allowed: a triangle `U → E → Q`
@@ -488,7 +509,8 @@ on (`E = Λ₂`).
 | Assertion | Lean |
 |---|---|
 | The part of any truncation above `s` has the mass of the HN factors above `s`; on a biproduct, the sum over the summands; the cone has mass `N k a`, and its part above `s` has mass `a Σ_c min(k, ⌈ψ_c - s⌉₊)` | `mass_eq_sum_ite_of_gtProp_leProp`, `mass_eq_sum_mass_of_biproduct`, `TwistLadderHypotheses.mass_cone`, `TwistLadderHypotheses.exists_split_cone` |
-| **The twist bound**: for `E` of phases at least `s`, `0 ≤ m(E) + N k a - m(F) ≤ 2a Σ_c min(k, ⌈ψ_c - s⌉₊)`, and `≤ 2a Σ_c ⌈ψ_c - s⌉₊` uniformly in `k`; negative powers through the dual lemma | `TwistLadderHypotheses.twist_bound`, `twist_bound_uniform`, `LadderFamily.inverse_twist_bound` |
+| **The twist bound**: for `E` of phases at least `s`, `0 ≤ m(E) + N k a - m(F) ≤ 2a Σ_c min(k, ⌈ψ_c - s⌉₊)`, and `≤ 2a Σ_c ⌈ψ_c - s⌉₊` uniformly in `k`; negative powers through the dual lemma, uniformly in `k` with the loss `≤ 2a Σ_c ⌊s - β_c + 1⌋₊`, `β_c` the lowest cell | `TwistLadderHypotheses.twist_bound`, `twist_bound_uniform`, `LadderFamily.inverse_twist_bound`, `LadderFamily.inverse_twist_bound_uniform` |
+| **Signed twist words**: a chain of steps of either sign has `0 ≤ m(E 0) + Σ_i N_i k_i a_i - m(E r) ≤ 2 Σ_i a_i ℓ_i`; for pairwise Ext-orthogonal centres and exponents of mixed signs, `m_n(∏ T_{A_i}^{j_i} E) = m_n(E) + Σ_i \|j_i\| a_{i,n} h_{A_i}(E) + O(Σ_i a_{i,n})` with bounded loss counts | `LadderStep`, `LadderStep.bound`, `twist_word_bound`, `abs_mass_twist_word_sub_le` |
 | Zero loss when no cell lies above `s`: `m(F) = m(E) + N k a`; the opening example `m(Tⁿ𝒪_x) = 1 + 10n/9` is this case | `TwistLadderHypotheses.zero_loss`, `TwistLadderHypotheses.mass_eq_opening` |
 
 No instance from real objects: the missing input is the 2-Calabi–Yau category with its spherical
@@ -510,10 +532,12 @@ punctured support bound `Mukai.exists_punctured_supportBound` with `v² ≥ -2` 
 | `a ↦ e^{La} m_a(E)` is nondecreasing on `(0, a₀]` | `RadialRayHypotheses.monotoneOn_exp_mul_mass` |
 | The radial limit `m_*(E) = lim_{a→0+} m_a(E)` exists, with `m_*(E) ≤ e^{La} m_a(E)`; the mass profiles converge to it | `RadialRayHypotheses.tendsto_radialMass`, `radialMass_le`, `tendsto_massProfile` |
 | With semistable spherical representatives along the ray, `inf {m_*(S) : S spherical, v(S) = γ} = \|Z_*(γ)\|` | `RadialRayHypotheses.classInf_radialProfile` |
+| A continuous phase `φ` of a nonvanishing `C¹` path `z = \|z\| e^{iπφ}` with `\|Im(ż/z)\| ≤ λ` is `λ/π`-Lipschitz; on a ray the speed is `0` for a charge through the origin and at most `L` otherwise | `abs_sub_le_of_eq_norm_mul_exp`, `abs_im_div_add_mul_le` |
+| `RadialPhaseHypotheses` adds continuity of `φ^±` (Bridgeland, arXiv:math/0212237, §8) and, on each compact segment, finitely many continuous candidate phases of nonvanishing stable charges (Bridgeland, arXiv:math/0307164, Lemma 9.2 and the proof of Proposition 9.3): then `\|φ^±_t(E) - φ^±_u(E)\| ≤ (L/π)\|t - u\|`, and `φ^±_a(E)` converge as `a → 0+` | `RadialPhaseHypotheses.abs_phiPlus_sub_le`, `abs_phiMinus_sub_le`, `tendsto_phiPlus`, `tendsto_phiMinus` |
 
 No field has an instance from real objects: the missing input is `D^b(X)` of a K3 surface with
 `Stab†(X)`. [K3TwistsTest/RadialLimitModel.lean](K3TwistsTest/RadialLimitModel.lean) builds the
-interface on the constant ray at a prestability condition.
+interface and `RadialPhaseHypotheses` on the constant ray at a prestability condition.
 
 **The large-volume limit and the cusp point.** `LargeVolumeHypotheses` has equivariant mass
 profiles `m_{gσ} = g • m_σ`, the large-volume ray `σ_t` with its scale `ω²t²/2`, the rank
@@ -549,8 +573,12 @@ one it can fail even without `(−2)`-curves.
 | `ν P(W) ≤ H(W) ≤ C (1 + K' H(Φ)) P(W)` for `W` commuting with `Φ`, and `P(Φ^{±n})^{1/n} → exp h_cat(Φ)` | `FillingHypotheses.nu_mul_P_le_H`, `H_le_mul_P`, `tendsto_P_pow`, `tendsto_P_inv_pow`, `tendsto_P_pow_of_commute` |
 | The point-mass inputs give an instance for every nonstandard `Φ`, re-deriving the comparison for a fixed period and the rates; the point profile `h(-, 𝒪_x)` moves under the action to that of `W𝒪_x` and equals `R` on spherical objects, so the point measurement is its value on the translates of the summands; a word fixing a point has entropy zero | `PointMassHypotheses.toFillingHypotheses`, `exists_H_le_mul_p_of_filling`, `tendsto_p_pow`, `tendsto_p_inv_pow`, `pointProfile_smul`, `pointProfile_eq_rank`, `p_eq_sum_pointProfile`, `hcat_eq_zero_of_smul_point_eq` |
 
+No field has an instance from geometry: every field is a statement about total `Ext` dimensions in
+`D^b(X)` and its autoequivalences, and the module docstring says so field by field.
 [K3TwistsTest/FillingProfileModel.lean](K3TwistsTest/FillingProfileModel.lean) builds a model with
-constant counts and the point-mass instance on a nonstandard variant of the five-object model.
+constant counts, an exponential model on the integers in which the filling theorem gives a
+positive entropy `log λ`, and the point-mass instance on a nonstandard variant of the five-object
+model.
 
 ### Twist systems and the exponent of the centre counts
 
@@ -1011,6 +1039,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
+| `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
 | `Analysis/Normed/Algebra/PowerBound.lean` | the polynomial envelope of powers from an annihilating polynomial; complex matrices | root, `Matrix` |
 | `LinearAlgebra/Dimension/ExactSequenceDefect.lean` | Poincaré polynomials of long exact sequences and the defect identity | `LaurentPolynomial`, `LinearMap` |
 | `CategoryTheory/Triangulated/HomDefect.lean` | the defect identity for `Hom(S, -)` on a distinguished triangle, its uniqueness and its values at `t = ±1` | `CategoryTheory.Pretriangulated` |
@@ -1057,6 +1086,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallMatrix.lean` | the wall matrix of two spherical simples in Picard rank one | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/WallMatrix.lean` | the wall matrix of the curve wall and of a wall of pairing two | `AlgebraicGeometry.K3` |
 | `Combinatorics/Quiver/TypeA/Roots.lean` | the Tits form of `A_n` and its positive roots, the intervals | `Quiver.TypeA` |
+| `RingTheory/GradedAlgebra/Scaling.lean` | scaling a graded algebra by a character of the grading, and degree-preserving maps | `GradedAlgebra` |
 | `RingTheory/MvPowerSeries/LowerSet.lean` | agreement of coefficients on a lower set of exponents, locally finite products | `MvPowerSeries` |
 | `Combinatorics/DT/FramedMultiplier.lean` | the framed multiplier over any commutative ring: products, multiplicativity, coefficient inversion, framings | `MvPowerSeries.FramedMultiplier` |
 | `Combinatorics/DT/Inversion.lean` | injectivity in characteristic zero, the big Witt bijection over `ℤ`, recovering `Ω` from one framing, the framed DT statement | same |
@@ -1247,7 +1277,9 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
-| `Triangulated/StabilityCondition/Mass/TwistLadder.lean` | the mass above a cut from any HN filtration; ladder families and `TwistLadderHypotheses`; the twist bound, uniformly in the power; zero loss and the opening example |
+| `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |
+| `Triangulated/StabilityCondition/Mass/HallCharacter.lean` | `HallEvaluationHypotheses`: weighted HN products in a Hall algebra, the character on one-sign sectors, the opposite-sign obstruction |
+| `Triangulated/StabilityCondition/Mass/TwistLadder.lean` | the mass above a cut from any HN filtration; ladder families and `TwistLadderHypotheses`; the twist bound, uniformly in the power for both signs; signed twist words and the several-centre estimate; zero loss and the opening example |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |

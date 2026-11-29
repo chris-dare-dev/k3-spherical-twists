@@ -54,12 +54,25 @@ re-derives the article's comparison for a fixed period
 
 ## Real objects
 
-The counts of the instance of interest are the total `Ext` dimensions on the derived category of
-a K3 surface, acted on by its autoequivalences, and the profile is the point profile. Mathlib has
-neither, so there is no instance from geometry: the missing input is the 2-Calabi–Yau category
-`D^b(X)` with its spherical twists. The point-mass instance is built from the inputs
-`PointMassHypotheses`, and `K3TwistsTest/FillingProfileModel.lean` checks that the fields can hold
-together.
+No field has an instance from geometry, for one reason: each is a statement about total `Ext`
+dimensions in the derived category `D^b(X)` of a K3 surface and about its autoequivalences, and
+Mathlib has neither `D^b(X)` with Serre duality nor spherical twist functors. Field by field:
+
+* `hom`, `hom_nonneg`, `hom_comm`, `hom_smul`, `hom_G`: the total `Ext` dimensions on `D^b(X)`,
+  their symmetry (Serre duality on a 2-Calabi–Yau category), their invariance under
+  autoequivalences, and additivity on the split generator `G = ⊕_k S_k`;
+* `hom_diag`, `one_le_hom_G`: Orlov's generation theorem for the diagonal of `X × X`, and
+  `W G ≠ 0`;
+* `μ`, `μ_nonneg`, `T`, `T_S`, `T_smul`: the point profile `h(-, 𝒪_x)`, again total `Ext` in
+  `D^b(X)`, and the spherical objects as test class, preserved by autoequivalences;
+* `generation`, `dom`, `fill`: inequalities between these counts. In Picard rank one they are
+  proved from the inputs `PointMassHypotheses` (`PointMassHypotheses.toFillingHypotheses`), whose
+  own fields are statements about `D^b(X)` too.
+
+So the instances are `PointMassHypotheses.toFillingHypotheses` and the models of
+`K3TwistsTest/FillingProfileModel.lean`: a constant model, and an exponential model on the
+integers acting on themselves by translation, with counts `λ^{|V - U|}`, in which `Φ` has entropy
+`log λ` and the filling theorem gives the rate `λ`.
 
 ## Main definitions
 

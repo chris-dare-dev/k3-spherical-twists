@@ -47,6 +47,9 @@ formalized here, and no statement of this file is about twist functors or masses
   the two centres for a stability condition. For the blocks `b ∈ {2, 4}` the limit ratio is the
   centre ratio `IFS.centreRatio` and the denominators tend to infinity on their own.
 
+Upper bounds on counts instead of exact counts, the sub-solutions `0 ≤ z_{n+1} ≤ M_{ω n} z_n`,
+are `Analysis/Convex/SubSolution.lean`: `z_n = β Q_n 1 + o(Q_n 1)`.
+
 ## Main definitions
 
 * `Matrix.twistCountRep g : FreeGroup (Fin 2) →* GL (Fin 2) ℝ`, the count representation, and

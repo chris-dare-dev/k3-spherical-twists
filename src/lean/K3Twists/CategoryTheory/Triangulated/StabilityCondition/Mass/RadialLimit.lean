@@ -41,6 +41,9 @@ period: `d_{m_*}(γ) = |Z_*(γ)|` (`RadialRayHypotheses.classInf_radialProfile`)
 passes to the limit from `m_a ≥ |Z_a|`; the upper bound evaluates `m_* ≤ e^{La} m_a` on the
 semistable representatives at each `a`, which may vary with `a`.
 
+The phase half, that the extremal phases `φ^±` are `L/π`-Lipschitz on the ray and have radial
+limits, is `Mass/RadialPhase.lean` (`RadialPhaseHypotheses`).
+
 ## Real objects
 
 Mathlib has no triangulated category carrying a slicing, so no field has an instance from geometry:

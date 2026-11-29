@@ -32,7 +32,14 @@ reads the mass of the twist power off that shape with the cut-loss lemma.
   example (`AlgebraicGeometry.K3.PicardRankOne.opening_mass_Tpow`) is an instance
   (`TwistLadderHypotheses.mass_eq_opening`);
 * negative powers, with the ladder sum as the first term of the triangle and the dual cut-loss
-  lemma (`LadderFamily.inverse_twist_bound`).
+  lemma (`LadderFamily.inverse_twist_bound`), and uniformly in the power: the loss is at most
+  `2a ∑_c ⌊s - β_c + 1⌋₊` with `β_c` the phase of the lowest cell
+  (`LadderFamily.inverse_twist_bound_uniform`);
+* **signed twist words**: a chain `E 0 ⇝ E 1 ⇝ ⋯` of steps of either sign (`LadderStep`) has
+  `0 ≤ m(E 0) + ∑_i N_i k_i a_i - m(E r) ≤ 2 ∑_i a_i ℓ_i` with the loss counts `ℓ_i`
+  (`twist_word_bound`). For pairwise Ext-orthogonal centres and exponents of mixed signs this is
+  `m(∏ T_{A_i}^{j_i} E) = m(E) + ∑_i |j_i| a_i h_{A_i}(E) + O(∑_i a_i)` along a family of
+  stability conditions with bounded loss counts (`abs_mass_twist_word_sub_le`).
 
 The general inputs are the mass of the part above a cut, read off any HN filtration
 (`PreStabilityCondition.WithClassMap.mass_eq_sum_ite_of_gtProp_leProp`,
@@ -52,6 +59,7 @@ empty ladder family and the one-cell ladder of a semistable object.
 * `PreStabilityCondition.WithClassMap.LadderFamily σ`: `N` ladders of `k` cells of mass `a`.
 * `PreStabilityCondition.WithClassMap.TwistLadderHypotheses σ f`: a triangle on `f` whose cone is
   a sum of ladders.
+* `PreStabilityCondition.WithClassMap.LadderStep σ X Y`: a positive or a negative twist step.
 
 ## Main results
 
@@ -61,7 +69,11 @@ empty ladder family and the one-cell ladder of a semistable object.
 * `PreStabilityCondition.WithClassMap.TwistLadderHypotheses.zero_loss`,
   `PreStabilityCondition.WithClassMap.TwistLadderHypotheses.mass_eq_opening`: **zero loss**, and
   the opening example as an instance.
-* `PreStabilityCondition.WithClassMap.LadderFamily.inverse_twist_bound`: negative powers.
+* `PreStabilityCondition.WithClassMap.LadderFamily.inverse_twist_bound`,
+  `PreStabilityCondition.WithClassMap.LadderFamily.inverse_twist_bound_uniform`: negative powers.
+* `PreStabilityCondition.WithClassMap.twist_word_bound`,
+  `PreStabilityCondition.WithClassMap.abs_mass_twist_word_sub_le`: signed twist words and the
+  several-centre estimate.
 
 ## References
 
@@ -343,6 +355,29 @@ theorem inverse_twist_bound (hσ : σ.MassSubadditive) {L' F E : C} {u : L' ⟶ 
   rw [hcount]
   constructor <;> nlinarith
 
+/-- **The bound for a negative twist power, uniformly in the power.** In the setting of
+`inverse_twist_bound`, the loss is at most `2a ∑_c ⌊s - β_c + 1⌋₊`, where `β_c = ψ c - (k - 1)` is
+the phase of the lowest cell of the ladder `c`: only the cells of phase at most `s` count, and
+there are at most `⌊s - β_c⌋₊ + 1` of them. For a negative power `T_A^{-k}` the ladders grow
+upwards, the next power adding a cell above the others, so `β_c` does not move with `k` and
+neither does the bound. -/
+theorem inverse_twist_bound_uniform (hσ : σ.MassSubadditive) {L' F E : C} {u : L' ⟶ F}
+    {f : F ⟶ E} {h : E ⟶ L'⟦(1 : ℤ)⟧} (hT : Triangle.mk u f h ∈ distTriang C)
+    (e : L' ≅ ⨁ T.L) {s : ℝ} (hE : σ.slicing.leProp C s E) :
+    0 ≤ σ.mass E + T.N * T.k * T.a - σ.mass F ∧
+      σ.mass E + T.N * T.k * T.a - σ.mass F ≤ 2 * T.a * (∑ c, ⌊s - T.ψ c + T.k⌋₊ : ℕ) := by
+  obtain ⟨h0, h1⟩ := T.inverse_twist_bound hσ hT e hE
+  refine ⟨h0, h1.trans (mul_le_mul_of_nonneg_left ?_ (by have := T.a_nonneg; positivity))⟩
+  have hcell : ∀ c, T.k - min T.k ⌈T.ψ c - s⌉₊ ≤ ⌊s - T.ψ c + T.k⌋₊ := by
+    intro c
+    rcases le_or_gt T.k ⌈T.ψ c - s⌉₊ with hk | hk
+    · simp [min_eq_left hk]
+    · rw [min_eq_right hk.le]
+      refine Nat.le_floor ?_
+      rw [Nat.cast_sub hk.le]
+      linarith [Nat.le_ceil (T.ψ c - s)]
+  exact_mod_cast Finset.sum_le_sum fun c _ ↦ hcell c
+
 end LadderFamily
 
 /-! ### The mass of a twist power -/
@@ -418,6 +453,106 @@ theorem mass_eq_opening {n : ℕ} (hN : T.N = 1) (hk : T.k = n)
   exact PicardRankOne.opening_mass_Tpow n
 
 end TwistLadderHypotheses
+
+/-! ### Signed twist words -/
+
+/-- **One step of a signed twist word**, `X ⇝ Y`. A positive step is a twist ladder on a map
+`X → Y` (`TwistLadderHypotheses`, for `Y = T_A^k X`); a negative step is a distinguished triangle
+`L' → Y → X → L'⟦1⟧` with a sum of ladders `L' ≅ ⨁ L` as its first term, the shape of
+`LadderFamily.inverse_twist_bound` (for `Y = T_A^{-k} X`). -/
+inductive LadderStep (X Y : C) : Type _
+  /-- A positive twist power. -/
+  | pos {f : X ⟶ Y} (T : σ.TwistLadderHypotheses f) : LadderStep X Y
+  /-- A negative twist power. -/
+  | neg (T : σ.LadderFamily) {L' : C} {u : L' ⟶ Y} {f : Y ⟶ X} {h : X ⟶ L'⟦(1 : ℤ)⟧}
+      (hT : Triangle.mk u f h ∈ distTriang C) (e : L' ≅ ⨁ T.L) : LadderStep X Y
+
+namespace LadderStep
+
+variable {σ} {X Y : C}
+
+/-- The ladder family of a step. -/
+def family : σ.LadderStep X Y → σ.LadderFamily
+  | pos T => T.toLadderFamily
+  | neg T _ _ => T
+
+/-- The phase bound a step uses at a cut `s`: phases at least `s` for a positive step and at most
+`s` for a negative one, on the object `X` before the step. -/
+def PhaseBound (s : ℝ) : σ.LadderStep X Y → Prop
+  | pos _ => σ.slicing.geProp C s X
+  | neg _ _ _ => σ.slicing.leProp C s X
+
+/-- The number of cells a step can lose at a cut `s`: `∑_c ⌈ψ c - s⌉₊` for a positive step
+(`TwistLadderHypotheses.twist_bound_uniform`) and `∑_c ⌊s - ψ c + k⌋₊` for a negative one
+(`LadderFamily.inverse_twist_bound_uniform`). Neither depends on the power `k` once the top
+phases (positive steps) or the bottom phases (negative steps) of the ladders are fixed. -/
+def lossCount (s : ℝ) : σ.LadderStep X Y → ℕ
+  | pos T => ∑ c, ⌈T.ψ c - s⌉₊
+  | neg T _ _ => ∑ c, ⌊s - T.ψ c + T.k⌋₊
+
+/-- **The bound for one step**: `0 ≤ m(X) + N k a - m(Y) ≤ 2a ℓ`, with `ℓ` the loss count. -/
+theorem bound (hσ : σ.MassSubadditive) (S : σ.LadderStep X Y) {s : ℝ} (hs : S.PhaseBound s) :
+    0 ≤ σ.mass X + S.family.N * S.family.k * S.family.a - σ.mass Y ∧
+      σ.mass X + S.family.N * S.family.k * S.family.a - σ.mass Y ≤
+        2 * S.family.a * S.lossCount s := by
+  cases S with
+  | pos T => exact T.twist_bound_uniform hσ hs
+  | neg T hT e => exact T.inverse_twist_bound_uniform hσ hT e hs
+
+end LadderStep
+
+/-- **A signed twist word.** Let `E 0, E 1, …` be objects with a step `E i ⇝ E (i + 1)` each, of
+either sign, and phase bounds `s i` for the steps. Then for every `r`,
+`0 ≤ m(E 0) + ∑_{i<r} N_i k_i a_i - m(E r) ≤ 2 ∑_{i<r} a_i ℓ_i`, where `ℓ_i` is the loss count of
+the step `i`.
+
+For pairwise Ext-orthogonal spherical centres `A_i`, semistable of masses `a_i`, and
+`E r = ∏_{i<r} T_{A_i}^{j_i} E 0` with exponents `j_i` of any signs, the twists commute and fix the
+counts of each other's centres, so `k_i = |j_i|` and `N_i = h_{A_i}(E 0)`, the total Ext dimension
+from `A_i`: the mass of the word is `m(E 0) + ∑_i |j_i| a_i h_{A_i}(E 0)` up to a loss of at most
+`2 ∑_i a_i ℓ_i`. -/
+theorem twist_word_bound (hσ : σ.MassSubadditive) {E : ℕ → C}
+    (S : ∀ i, σ.LadderStep (E i) (E (i + 1))) {s : ℕ → ℝ} (hs : ∀ i, (S i).PhaseBound (s i))
+    (r : ℕ) :
+    0 ≤ σ.mass (E 0) +
+        ∑ i ∈ Finset.range r, (S i).family.N * (S i).family.k * (S i).family.a - σ.mass (E r) ∧
+      σ.mass (E 0) + ∑ i ∈ Finset.range r, (S i).family.N * (S i).family.k * (S i).family.a -
+          σ.mass (E r) ≤ 2 * ∑ i ∈ Finset.range r, (S i).family.a * (S i).lossCount (s i) := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    obtain ⟨h0, h1⟩ := (S r).bound hσ (hs r)
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    constructor <;> nlinarith [ih.1, ih.2]
+
+/-- **The mass of a signed twist word along a family of stability conditions** (the several-centre
+estimate). Let `σ_n` be prestability conditions, all subadditive, and for each `n` let a signed
+twist word `E 0 ⇝ E 1 ⇝ ⋯` have steps for `σ_n` with fixed counts `N_i` and powers `k_i`, cell
+masses `a_{n,i}` and loss counts at most `B`. Then
+`m_n(E r) = m_n(E 0) + ∑_{i<r} N_i k_i a_{n,i} + O(∑_{i<r} a_{n,i})`: the error is at most
+`2B ∑_{i<r} a_{n,i}` for every `n`. With `N_i = h_{A_i}(E 0)` and `k_i = |j_i|` this is the
+estimate `m_n(∏ T_{A_i}^{j_i} E) = m_n(E) + ∑_i |j_i| a_{i,n} h_{A_i}(E) + O_E(∑_i a_{i,n})` for
+exponents of mixed signs, when the phase spread between the centres and `E` stays bounded (which
+bounds the loss counts). -/
+theorem abs_mass_twist_word_sub_le {σs : ℕ → WithClassMap C v}
+    (hσ : ∀ n, (σs n).MassSubadditive) {E : ℕ → C}
+    (S : ∀ n i, (σs n).LadderStep (E i) (E (i + 1))) {s : ℕ → ℕ → ℝ}
+    (hs : ∀ n i, (S n i).PhaseBound (s n i)) {N k : ℕ → ℕ} (hN : ∀ n i, (S n i).family.N = N i)
+    (hk : ∀ n i, (S n i).family.k = k i) {B : ℕ} (hB : ∀ n i, (S n i).lossCount (s n i) ≤ B)
+    (r n : ℕ) :
+    |(σs n).mass (E r) - (σs n).mass (E 0) -
+        ∑ i ∈ Finset.range r, (N i : ℝ) * k i * (S n i).family.a| ≤
+      2 * B * ∑ i ∈ Finset.range r, (S n i).family.a := by
+  obtain ⟨h0, h1⟩ := twist_word_bound (σs n) (hσ n) (S n) (hs n) r
+  simp only [hN, hk] at h0 h1
+  have hloss : ∑ i ∈ Finset.range r, (S n i).family.a * ((S n i).lossCount (s n i) : ℝ) ≤
+      B * ∑ i ∈ Finset.range r, (S n i).family.a := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ ↦ ?_
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast hB n i) (S n i).family.a_nonneg
+  rw [abs_le]
+  constructor <;> nlinarith
 
 end PreStabilityCondition.WithClassMap
 
