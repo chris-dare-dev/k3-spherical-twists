@@ -24,8 +24,8 @@ transvections of the letters. With the zero diagonal that `T_S S = S[-1]` gives,
 of a letter at `S_c` is the single twist `1 + e_c G_{c*}` of the coupling graph
 `G_{ik} = h(S_i, S_k)` (`i ≠ k`) (`HomTwistSystem.cast_dom`), and the single twists of a bipartite
 graph have joint spectral radius at most `ρ_s` (`Matrix.jointSpectralRadius_graphTransvection_le`).
-That `e^η = ρ_s` on a heaviest edge with letters of both signs is not claimed here: it needs the
-signed lower bound of the sign rule.
+The equality `e^η = ρ_s` on a heaviest edge with letters of both signs needs the signed lower
+bound of the sign rule; it is `HomTwistSystem.exp_homExponent_eq_of_heaviestEdge`.
 -/
 
 open Filter Topology Real

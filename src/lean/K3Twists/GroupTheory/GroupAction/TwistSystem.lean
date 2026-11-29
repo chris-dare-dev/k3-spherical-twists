@@ -59,6 +59,14 @@ duality in a 2-Calabi–Yau category) is not assumed; it supplies the bound (U) 
   `P_{q+1} ≤ (1 + g) P_q` with `g = max h(S_i, S_k)`, and the two certificates differ by at most
   `log(q + 1)/q + (d + 1)/(q + d + 1) (log(1 + g) + log g / q + log 2)`, so the depth `q` that
   reaches a given accuracy is known before any word is computed;
+* `HomTwistSystem₀.maxCount_add_le_sum`, `homExponent_le_log_sum`, `log_sum_le_log_mul`: **the
+  direct leaf count.** `P_{q'+q} ≤ (1 + ∑_{t<q} P_t) P_{q'}`, so `η ≤ log(1 + ∑_{t<q} P_t)/q`,
+  which is at most the block certificate since `P_t ≤ P_q` (`maxCount_mono`);
+* `HomTwistSystem₀.accuracyDepth`, `homExponent_width_le_of_accuracyDepth_le`,
+  `homExponent_bracket`: **an explicit accuracy modulus.** At every depth
+  `q ≥ q(ε, g, d) = ⌈16/ε² + 2(d + 1)(log(1 + g) + log g + log 2)/ε⌉` the certificates differ by
+  at most `ε` and bracket `η`: the algorithm needs only the counts `P_t`, `t ≤ q`, at a depth
+  fixed in advance by `ε`, `g` and `d`;
 * `HomTwistSystem₀.maxCount_eq_of_map`, `homExponent_eq_of_map`: a map of twist systems that
   matches centres and letters and preserves counts preserves every `P_q`, hence `η`: the exponent
   depends only on the centres, the letters and the counts between their translates.
@@ -667,6 +675,202 @@ theorem homExponent_width (hsph : H.IsSpherical) (d : ℕ) {q : ℕ} (hq : 0 < q
         congr 2
         field_simp
         ring
+
+/-! #### The direct leaf count and an explicit accuracy modulus -/
+
+omit [Nonempty ι] in
+/-- `P_q` is monotone in `q`: a word of length at most `q` has length at most `q'` for `q ≤ q'`. -/
+theorem maxCount_mono : Monotone H.maxCount := fun q q' hqq' =>
+  Finset.sup_le fun x _ => by
+    have := H.le_maxCount (q := q') x.1 x.2.1 (List.ofFn x.2.2.2)
+      (by simpa using (Nat.lt_succ_iff.1 x.2.2.1.2).trans hqq')
+    simpa [wordOf] using this
+
+/-- **The direct leaf count**: `P_{q'+q} ≤ (1 + ∑_{t<q} P_t) P_{q'}`. A word of length at most
+`q' + q` splits into an outer part of length at most `q'` and an inner part `a_{l-1} ⋯ a_0` of
+length `l ≤ q`; the leaf of the letter `a_t` carries `h(X, S_{a_t}) ≤ P_{q'}` copies of the inner
+suffix after it, which has length `t`, so `h(S_{a_t}, W_{<t} S_j) ≤ P_t`. The block bound
+`maxCount_add_le` bounds every `P_t` by `P_q`. -/
+theorem maxCount_add_le_sum (q q' : ℕ) :
+    (H.maxCount (q' + q) : ℝ) ≤ (1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ)) *
+      H.maxCount q' := by
+  obtain ⟨i, j, w, hw, hP⟩ := H.exists_maxCount_eq (q' + q)
+  set wo := w.take q'
+  set wi := w.drop q'
+  have hwi : wi.length ≤ q := by simp [wi]; omega
+  have hwo : wo.length ≤ q' := by simp [wo]
+  have hsplit : H.word w = H.word wo * H.word wi := by
+    rw [← word_append, List.take_append_drop]
+  set X := (H.word wo)⁻¹ • H.S i
+  have hX : ∀ Y, H.h (H.S i) (H.word wo • Y) = H.h X Y := fun Y => by
+    simp only [X]; rw [H.h_inv_smul]
+  have hPq' : (0 : ℝ) ≤ H.maxCount q' := Nat.cast_nonneg _
+  have hleaf : ∀ v : List α, (H.leafSum X (H.S j) v : ℝ) ≤
+      (∑ t ∈ Finset.range v.length, (H.maxCount t : ℝ)) * H.maxCount q' := by
+    intro v
+    induction v with
+    | nil => simp [leafSum]
+    | cons a v ih =>
+      have e1 : (H.h X (H.S (H.c a)) : ℝ) ≤ H.maxCount q' := by
+        rw [← hX]; exact_mod_cast H.le_maxCount i (H.c a) wo hwo
+      have e2 : (H.h (H.S (H.c a)) (H.word v • H.S j) : ℝ) ≤ H.maxCount v.length := by
+        exact_mod_cast H.le_maxCount (H.c a) j v le_rfl
+      have := mul_le_mul e1 e2 (Nat.cast_nonneg _) hPq'
+      simp only [leafSum, Nat.cast_add, Nat.cast_mul, List.length_cons, Finset.sum_range_succ]
+      nlinarith
+  have hsum : (∑ t ∈ Finset.range wi.length, (H.maxCount t : ℝ)) ≤
+      ∑ t ∈ Finset.range q, (H.maxCount t : ℝ) :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.2 hwi)
+      fun _ _ _ => Nat.cast_nonneg _
+  have hbase : (H.h X (H.S j) : ℝ) ≤ H.maxCount q' := by
+    rw [← hX]; exact_mod_cast H.le_maxCount (q := q') i j wo hwo |>.trans' (by simp)
+  rw [hP, hsplit, mul_smul, hX]
+  have h1 : (H.h X (H.word wi • H.S j) : ℝ) ≤ H.h X (H.S j) + H.leafSum X (H.S j) wi := by
+    exact_mod_cast H.h_word_le X (H.S j) wi
+  have h2 := hleaf wi
+  have h3 := mul_le_mul_of_nonneg_right hsum hPq'
+  nlinarith
+
+/-- **The sharper leaf-count certificate**: under the hypotheses of `homExponent_upper`,
+`η ≤ log(1 + ∑_{t<q} P_t)/q` for every `q > 0`. -/
+theorem homExponent_le_log_sum (hL : H.LowerBound) (hsph : H.IsSpherical) {d : ℕ}
+    (hconn : H.DirectedConnected d) {q : ℕ} (hq : 0 < q) :
+    H.homExponent ≤ log (1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ)) / q := by
+  have hpos : ∀ n, (0 : ℝ) < H.maxCount n := fun n => by
+    have := H.two_le_maxCount hsph n
+    exact_mod_cast (by omega : 0 < H.maxCount n)
+  have hK : (0 : ℝ) < 1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ) := by
+    have := Finset.sum_nonneg fun t (_ : t ∈ Finset.range q) => (hpos t).le
+    linarith
+  refine le_div_of_block hq (H.tendsto_homExponent hL hsph hconn) fun n => ?_
+  rw [← log_mul (hpos n).ne' hK.ne']
+  exact log_le_log (hpos _) (by rw [mul_comm]; exact H.maxCount_add_le_sum q n)
+
+omit [Nonempty ι] in
+/-- The sharper certificate is at most the block certificate: `∑_{t<q} P_t ≤ q P_q`, since
+`P_t ≤ P_q` for `t < q`. -/
+theorem log_sum_le_log_mul (q : ℕ) :
+    log (1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ)) / q ≤
+      log (1 + q * H.maxCount q) / q := by
+  have hsum : ∑ t ∈ Finset.range q, (H.maxCount t : ℝ) ≤ q * H.maxCount q := by
+    have := Finset.sum_le_card_nsmul (Finset.range q) (fun t => (H.maxCount t : ℝ))
+      (H.maxCount q) fun t ht => by
+        exact_mod_cast H.maxCount_mono (Finset.mem_range.1 ht).le
+    simpa using this
+  have h0 : 0 < 1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ) := by
+    have := Finset.sum_nonneg fun t (_ : t ∈ Finset.range q) => (Nat.cast_nonneg
+      (α := ℝ) (H.maxCount t))
+    linarith
+  exact div_le_div_of_nonneg_right (log_le_log h0 (by linarith)) (Nat.cast_nonneg _)
+
+/-! #### An explicit accuracy modulus -/
+
+omit [Fintype ι] [Fintype α] [Nonempty ι] in
+/-- **The accuracy depth** `q(ε, g, d) = ⌈16/ε² + 2(d + 1)(log(1 + g) + log g + log 2)/ε⌉`: at
+every depth `q ≥ q(ε, g, d)` the width of the certificates is at most `ε`
+(`homExponent_width_le_of_accuracyDepth_le`). It depends only on `ε`, the largest count
+`g = max h(S_i, S_k)` between centres and the connectivity length `d`. -/
+noncomputable def accuracyDepth (ε : ℝ) (g d : ℕ) : ℕ :=
+  ⌈16 / ε ^ 2 + 2 * ((d : ℝ) + 1) * (log (1 + g) + log g + log 2) / ε⌉₊
+
+omit [Fintype ι] [Fintype α] [Nonempty ι] in
+lemma accuracyDepth_pos {ε : ℝ} (hε : 0 < ε) {g : ℕ} (hg : 1 ≤ g) (d : ℕ) :
+    0 < accuracyDepth ε g d := by
+  have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+  have hA : 0 ≤ 2 * ((d : ℝ) + 1) * (log (1 + g) + log g + log 2) / ε := by
+    have := log_nonneg (by linarith : (1 : ℝ) ≤ 1 + g)
+    have := log_nonneg hg'
+    have := log_nonneg (by norm_num : (1 : ℝ) ≤ 2)
+    positivity
+  exact Nat.ceil_pos.2 (by positivity)
+
+/-- **The accuracy modulus.** With `g = max h(S_i, S_k)`, at every depth
+`q ≥ q(ε, g, d) = accuracyDepth ε g d` the upper certificate `log(1 + q P_q)/q` and the lower
+certificate `log(P_q/2^{d+1})/(q + d + 1)` differ by at most `ε`. This inverts
+`homExponent_width`: the depth is known before any word is computed. -/
+theorem homExponent_width_le_of_accuracyDepth_le (hsph : H.IsSpherical) (d : ℕ) {ε : ℝ}
+    (hε : 0 < ε) {q : ℕ} (hq : accuracyDepth ε H.centreMax d ≤ q) :
+    log (1 + q * H.maxCount q) / q - log (H.maxCount q / 2 ^ (d + 1)) / ((q : ℝ) + (d + 1 : ℕ))
+      ≤ ε := by
+  have hg2 : (2 : ℝ) ≤ H.centreMax := by
+    have := H.two_le_maxCount hsph 0
+    rw [maxCount_zero] at this
+    exact_mod_cast this
+  have hg1 : 1 ≤ H.centreMax := by
+    have := H.two_le_maxCount hsph 0
+    rw [maxCount_zero] at this
+    omega
+  have hq0 : 0 < q := (accuracyDepth_pos hε hg1 d).trans_le hq
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq0
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq0
+  set g : ℝ := (H.centreMax : ℝ)
+  set D : ℝ := ((d + 1 : ℕ) : ℝ)
+  have hD : (0 : ℝ) < D := by positivity
+  set A := log (1 + g) + log g + log 2 with hA
+  have hl1 : 0 ≤ log (1 + g) := log_nonneg (by linarith)
+  have hlg : 0 ≤ log g := log_nonneg (by linarith)
+  have hl2 : 0 ≤ log 2 := log_nonneg (by norm_num)
+  have hA0 : 0 ≤ A := by positivity
+  have hwidth := H.homExponent_width hsph d hq0
+  -- the depth: `q ≥ 16/ε²` and `q ≥ 2 D A/ε`
+  have hdepth : 16 / ε ^ 2 + 2 * D * A / ε ≤ q := by
+    have := (Nat.le_ceil _).trans (Nat.cast_le.2 hq : ((accuracyDepth ε H.centreMax d : ℕ) : ℝ)
+      ≤ q)
+    simpa [accuracyDepth, D, A, g] using this
+  have hq16 : 16 / ε ^ 2 ≤ q := by
+    have : 0 ≤ 2 * D * A / ε := by positivity
+    linarith
+  have hqA : 2 * D * A / ε ≤ q := by
+    have : 0 ≤ 16 / ε ^ 2 := by positivity
+    linarith
+  -- `log(q + 1)/q ≤ 2/√q ≤ ε/2`
+  have hsq : 4 / ε ≤ √q := by
+    rw [show (4 : ℝ) / ε = √((4 / ε) ^ 2) by rw [sqrt_sq (by positivity)]]
+    exact sqrt_le_sqrt (by rw [div_pow]; norm_num; linarith [hq16])
+  have hsqpos : 0 < √(q : ℝ) := sqrt_pos.2 hq'
+  have hlog : log ((q : ℝ) + 1) / q ≤ ε / 2 := by
+    have h1 := Real.log_one_add_le_two_sqrt hq'.le
+    rw [add_comm] at h1
+    have hqq : √(q : ℝ) * √(q : ℝ) = q := mul_self_sqrt hq'.le
+    rw [div_le_iff₀ hq']
+    have : 2 * √(q : ℝ) ≤ ε / 2 * q := by
+      have := mul_le_mul_of_nonneg_right hsq hsqpos.le
+      rw [hqq, div_mul_eq_mul_div, div_le_iff₀ hε] at this
+      nlinarith
+    linarith
+  -- `D/(q + D) (log(1 + g) + log g/q + log 2) ≤ D A/q ≤ ε/2`
+  have hlgq : log g / q ≤ log g := div_le_self hlg hq1
+  have hDq : D / ((q : ℝ) + D) ≤ D / q :=
+    div_le_div_of_nonneg_left hD.le hq' (by linarith)
+  have hrest : D / ((q : ℝ) + D) * (log (1 + g) + log g / q + log 2) ≤ ε / 2 := by
+    calc D / ((q : ℝ) + D) * (log (1 + g) + log g / q + log 2) ≤ D / q * A :=
+          mul_le_mul hDq (by linarith) (by positivity) (by positivity)
+      _ ≤ ε / 2 := by
+          rw [div_mul_eq_mul_div, div_le_iff₀ hq']
+          rw [div_le_iff₀ hε] at hqA
+          linarith
+  linarith
+
+/-- **The certificates bracket `η` within `ε` at the accuracy depth.** Under the hypotheses of
+the exponent theorem, at every depth `q ≥ q(ε, g, d)` the lower certificate, `η`, the leaf-count
+certificate and the block certificate are in this order, and the outer two differ by at most
+`ε`. -/
+theorem homExponent_bracket (hL : H.LowerBound) (hsph : H.IsSpherical) {d : ℕ}
+    (hconn : H.DirectedConnected d) {ε : ℝ} (hε : 0 < ε) {q : ℕ}
+    (hq : accuracyDepth ε H.centreMax d ≤ q) :
+    log (H.maxCount q / 2 ^ (d + 1)) / ((q : ℝ) + (d + 1 : ℕ)) ≤ H.homExponent ∧
+      H.homExponent ≤ log (1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ)) / q ∧
+      log (1 + ∑ t ∈ Finset.range q, (H.maxCount t : ℝ)) / q ≤
+        log (1 + q * H.maxCount q) / q ∧
+      log (1 + q * H.maxCount q) / q -
+        log (H.maxCount q / 2 ^ (d + 1)) / ((q : ℝ) + (d + 1 : ℕ)) ≤ ε := by
+  have hg1 : 1 ≤ H.centreMax := by
+    have := H.two_le_maxCount hsph 0
+    rw [maxCount_zero] at this
+    omega
+  have hq0 : 0 < q := (accuracyDepth_pos hε hg1 d).trans_le hq
+  exact ⟨H.homExponent_lower hL hsph hconn q, H.homExponent_le_log_sum hL hsph hconn hq0,
+    H.log_sum_le_log_mul q, H.homExponent_width_le_of_accuracyDepth_le hsph d hε hq⟩
 
 end MaxCount
 

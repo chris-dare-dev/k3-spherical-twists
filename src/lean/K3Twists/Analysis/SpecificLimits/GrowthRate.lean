@@ -37,6 +37,24 @@ of polynomially bounded sequences, and the rate per letter of a periodic word.
   `H_k²/H_{2k}` is at least `2^{(2 - √2)√k - 1}`, and it has no polynomial envelope
   `H_n ≤ B (1 + n)^s m^n`: submultiplicativity does not control a sequence up to a polynomial.
 
+## Doubling, envelopes and the prefix lemma
+
+The doubling inequality `H_k² ≤ C k^a H_{2k}` (`C ≥ 1`, `a ≥ 0`) is the accuracy layer of a
+rate: it turns the rate into a two-sided bound at every finite `k`.
+
+* `le_mul_rpow_pow_of_doubling`, `le_envelope_of_doubling`,
+  `le_envelope_of_doubling_of_tendsto`: doubling gives the envelope `H_k ≤ 2^a C k^a λ^k`, without
+  submultiplicativity, for any `λ` at least the rate along the dyadic chain `2^J k`;
+* `doubling_of_envelope`: conversely, a `K`-submultiplicative sequence with rate `λ` and envelope
+  `H_k ≤ B k^s λ^k` satisfies doubling with `a = 2s` and `C = K B²`; the witness above shows that
+  the envelope is needed;
+* `exists_rate_bracket_of_doubling`: under doubling and `K`-submultiplicativity,
+  `(H_k/(C (2k)^a))^{1/k} ≤ λ ≤ (K H_k)^{1/k}` for every `k ≥ 1`;
+* `prefixPow_spec`, `exists_rate_ne_of_prefix`: `2^{min(k, n)}` and `2^k` agree on `[0, n]`, are
+  submultiplicative, satisfy doubling with `a = 0` (the first with `C = 2^n`) and have rates `1`
+  and `2`; so no rule that reads finitely many values decides the rate, and the prefix such a
+  rule needs grows like `log₂ C`.
+
 Throughout, `x ^ (n : ℝ)⁻¹` is the `n`-th root; at `n = 0` it is `x⁰ = 1`, which is harmless for
 limits.
 -/
@@ -806,5 +824,278 @@ theorem not_exists_poly_envelope_sqrtWitness {m : ℝ} (hm : 0 < m) :
   have h2k : (0 : ℝ) < 2 ^ k := by positivity
   rw [div_lt_div_iff₀ h2k hC] at hk
   nlinarith
+
+/-! ### Doubling, envelopes and the dyadic two-sided bound -/
+
+/-- **The doubling inequality along a dyadic chain, in logarithms.** If `H > 0` and
+`H_m² ≤ C m^a H_{2m}` for `m ≥ 1`, then for `k ≥ 1` and every `J`,
+`log H_k / k ≤ log H_{2^J k}/(2^J k) + e_J/k` with
+`e_J = (log C + a log k)(1 - 2^{-J}) + a log 2 (1 - (J + 1) 2^{-J})`, the partial sum
+`∑_{j<J} (log C + a log(2^j k))/2^{j+1}` in closed form. -/
+theorem log_div_le_of_doubling {H : ℕ → ℝ} (hH : ∀ n, 0 < H n) {C a : ℝ} (hC : 0 < C)
+    (hdbl : ∀ m, 1 ≤ m → H m ^ 2 ≤ C * (m : ℝ) ^ a * H (2 * m)) {k : ℕ} (hk : 1 ≤ k) (J : ℕ) :
+    log (H k) / k ≤ log (H (2 ^ J * k)) / ((2 ^ J * k : ℕ) : ℝ) +
+      ((log C + a * log k) * (1 - (2 ^ J)⁻¹) + a * log 2 * (1 - (J + 1) * (2 ^ J)⁻¹)) / k := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  induction J with
+  | zero => simp
+  | succ J ih =>
+    set m := 2 ^ J * k with hm
+    have hm1 : 1 ≤ m := Nat.one_le_iff_ne_zero.2 (by positivity)
+    have hm' : (0 : ℝ) < m := by exact_mod_cast hm1
+    have hd := hdbl m hm1
+    have hlog : 2 * log (H m) ≤ log C + a * log m + log (H (2 * m)) := by
+      have h1 : log (H m ^ 2) ≤ log (C * (m : ℝ) ^ a * H (2 * m)) :=
+        log_le_log (by have := hH m; positivity) hd
+      rw [log_pow, log_mul (by positivity) (hH _).ne', log_mul hC.ne' (by positivity),
+        log_rpow hm'] at h1
+      push_cast at h1
+      linarith
+    have e2 : 2 ^ (J + 1) * k = 2 * m := by rw [hm, pow_succ]; ring
+    have hlm : log (m : ℝ) = J * log 2 + log k := by
+      rw [hm]; push_cast; rw [log_mul (by positivity) hk'.ne', log_pow]
+    rw [e2]
+    have hmcast : ((m : ℕ) : ℝ) = 2 ^ J * k := by rw [hm]; push_cast; ring
+    have h2m : ((2 * m : ℕ) : ℝ) = 2 * (2 ^ J * k) := by rw [hm]; push_cast; ring
+    rw [hmcast] at ih
+    rw [h2m]
+    have hpow : (0 : ℝ) < 2 ^ J := by positivity
+    have key : log (H m) / (2 ^ J * k) ≤
+        log (H (2 * m)) / (2 * (2 ^ J * k)) + (log C + a * log m) / (2 * (2 ^ J * k)) := by
+      rw [← add_div, le_div_iff₀ (by positivity)]
+      have : log (H m) / (2 ^ J * k) * (2 * (2 ^ J * k)) = 2 * log (H m) := by
+        field_simp
+      rw [this]
+      linarith
+    rw [hlm] at key
+    refine ih.trans ?_
+    have hfin : ((log C + a * log k) * (1 - (2 ^ J)⁻¹) + a * log 2 * (1 - (J + 1) * (2 ^ J)⁻¹))
+        / k + (log C + a * (J * log 2 + log k)) / (2 * (2 ^ J * k)) =
+        ((log C + a * log k) * (1 - (2 ^ (J + 1))⁻¹) +
+          a * log 2 * (1 - ((J + 1 : ℕ) + 1) * (2 ^ (J + 1))⁻¹)) / k := by
+      push_cast
+      field_simp
+      ring
+    linarith [key, hfin]
+
+/-- **Doubling gives an envelope, without submultiplicativity.** If `H > 0` satisfies the
+doubling inequality `H_m² ≤ C m^a H_{2m}` for every `m ≥ 1`, with `C ≥ 1` and `a ≥ 0`, then
+every point of a dyadic chain bounds the start: `H_k ≤ 2^a C k^a (H_{2^J k}^{1/(2^J k)})^k`. -/
+theorem le_mul_rpow_pow_of_doubling {H : ℕ → ℝ} (hH : ∀ n, 0 < H n) {C a : ℝ} (hC : 1 ≤ C)
+    (ha : 0 ≤ a) (hdbl : ∀ m, 1 ≤ m → H m ^ 2 ≤ C * (m : ℝ) ^ a * H (2 * m)) {k : ℕ}
+    (hk : 1 ≤ k) (J : ℕ) :
+    H k ≤ 2 ^ a * C * (k : ℝ) ^ a *
+      (H (2 ^ J * k) ^ ((2 ^ J * k : ℕ) : ℝ)⁻¹) ^ k := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hC0 : 0 < C := by linarith
+  have h := log_div_le_of_doubling hH hC0 hdbl hk J
+  have hlk : 0 ≤ log (k : ℝ) := log_nonneg (by exact_mod_cast hk)
+  have hc0 : 0 ≤ log C + a * log k := add_nonneg (log_nonneg hC) (mul_nonneg ha hlk)
+  have hc1 : 0 ≤ a * log 2 := mul_nonneg ha (log_nonneg (by norm_num))
+  have hJ0 : (0 : ℝ) < (2 ^ J)⁻¹ := by positivity
+  have hJ1 : 0 ≤ ((J : ℝ) + 1) * (2 ^ J)⁻¹ := by positivity
+  have herr : ((log C + a * log k) * (1 - (2 ^ J)⁻¹) + a * log 2 * (1 - (J + 1) * (2 ^ J)⁻¹))
+      ≤ log C + a * log k + a * log 2 := by nlinarith
+  set N := 2 ^ J * k with hN
+  have hlogH : log (H k) ≤ k * (log (H N) / N) + (log C + a * log k + a * log 2) := by
+    have h1 := (div_le_div_iff_of_pos_right hk').2 herr
+    have h2 : log (H k) / k ≤ log (H N) / N + (log C + a * log k + a * log 2) / k :=
+      h.trans (by linarith)
+    rw [div_le_iff₀ hk'] at h2
+    rw [add_mul, div_mul_cancel₀ _ hk'.ne'] at h2
+    linarith
+  have hroot : (H N ^ (N : ℝ)⁻¹) ^ k = exp (k * (log (H N) / N)) := by
+    rw [rpow_inv_eq_exp_log_div (hH N), ← exp_nat_mul]
+  have hconst : 2 ^ a * C * (k : ℝ) ^ a = exp (log C + a * log k + a * log 2) := by
+    rw [exp_add, exp_add, exp_log hC0, ← log_rpow hk', exp_log (by positivity),
+      ← log_rpow (by norm_num : (0 : ℝ) < 2), exp_log (by positivity)]
+    ring
+  rw [hroot, hconst, ← exp_add]
+  calc H k = exp (log (H k)) := (exp_log (hH k)).symm
+    _ ≤ _ := exp_le_exp.2 (by linarith)
+
+/-- **The envelope from doubling.** Under the doubling inequality `H_m² ≤ C m^a H_{2m}`
+(`C ≥ 1`, `a ≥ 0`), if `λ` is at least the rate along the dyadic chain of `k` in the weak sense
+that every `μ > λ` bounds some `H_{2^J k}^{1/(2^J k)}` (for instance if
+`liminf_J H_{2^J k}^{1/(2^J k)} ≤ λ`), then `H_k ≤ 2^a C k^a λ^k`. No submultiplicativity is
+assumed. -/
+theorem le_envelope_of_doubling {H : ℕ → ℝ} (hH : ∀ n, 0 < H n) {C a : ℝ} (hC : 1 ≤ C)
+    (ha : 0 ≤ a) (hdbl : ∀ m, 1 ≤ m → H m ^ 2 ≤ C * (m : ℝ) ^ a * H (2 * m)) {k : ℕ}
+    (hk : 1 ≤ k) {lam : ℝ}
+    (hlam : ∀ μ, lam < μ → ∃ J : ℕ, H (2 ^ J * k) ^ ((2 ^ J * k : ℕ) : ℝ)⁻¹ ≤ μ) :
+    H k ≤ 2 ^ a * C * (k : ℝ) ^ a * lam ^ k := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hA : 0 < 2 ^ a * C * (k : ℝ) ^ a := by
+    have : (0 : ℝ) < C := by linarith
+    positivity
+  have hlam0 : 0 ≤ lam := by
+    by_contra hneg
+    push Not at hneg
+    obtain ⟨J, hJ⟩ := hlam (lam / 2) (by linarith)
+    have : 0 < H (2 ^ J * k) ^ ((2 ^ J * k : ℕ) : ℝ)⁻¹ := rpow_pos_of_pos (hH _) _
+    linarith
+  have hμ : ∀ μ, lam < μ → H k ≤ 2 ^ a * C * (k : ℝ) ^ a * μ ^ k := fun μ hμ => by
+    obtain ⟨J, hJ⟩ := hlam μ hμ
+    refine (le_mul_rpow_pow_of_doubling hH hC ha hdbl hk J).trans ?_
+    gcongr
+    exact (rpow_pos_of_pos (hH _) _).le
+  have hcont : Tendsto (fun μ : ℝ => 2 ^ a * C * (k : ℝ) ^ a * μ ^ k) (𝓝[>] lam)
+      (𝓝 (2 ^ a * C * (k : ℝ) ^ a * lam ^ k)) :=
+    ((continuous_const.mul (continuous_pow k)).tendsto lam).mono_left nhdsWithin_le_nhds
+  exact ge_of_tendsto hcont (eventually_nhdsWithin_of_forall fun μ hμ' => hμ μ hμ')
+
+/-- The dyadic chain `2^J k` tends to infinity with `J`. -/
+lemma tendsto_two_pow_mul_atTop {k : ℕ} (hk : 1 ≤ k) :
+    Tendsto (fun J : ℕ => 2 ^ J * k) atTop atTop := by
+  refine tendsto_atTop_atTop.2 fun b => ⟨b, fun J hJ => ?_⟩
+  calc b ≤ J := hJ
+    _ ≤ 2 ^ J := (Nat.lt_two_pow_self).le
+    _ ≤ 2 ^ J * k := Nat.le_mul_of_pos_right _ hk
+
+/-- **The envelope at the rate.** If `H > 0` satisfies the doubling inequality
+`H_m² ≤ C m^a H_{2m}` (`C ≥ 1`, `a ≥ 0`) and `H_n^{1/n} → λ`, then `H_k ≤ 2^a C k^a λ^k` for
+every `k ≥ 1`. -/
+theorem le_envelope_of_doubling_of_tendsto {H : ℕ → ℝ} (hH : ∀ n, 0 < H n) {C a : ℝ}
+    (hC : 1 ≤ C) (ha : 0 ≤ a) (hdbl : ∀ m, 1 ≤ m → H m ^ 2 ≤ C * (m : ℝ) ^ a * H (2 * m))
+    {lam : ℝ} (hlim : Tendsto (fun n : ℕ => H n ^ (n : ℝ)⁻¹) atTop (𝓝 lam)) {k : ℕ}
+    (hk : 1 ≤ k) : H k ≤ 2 ^ a * C * (k : ℝ) ^ a * lam ^ k := by
+  refine le_envelope_of_doubling hH hC ha hdbl hk fun μ hμ => ?_
+  have h := (hlim.comp (tendsto_two_pow_mul_atTop hk)).eventually (gt_mem_nhds hμ)
+  obtain ⟨J, hJ⟩ := h.exists
+  exact ⟨J, hJ.le⟩
+
+/-- **The converse, under submultiplicativity.** If `H ≥ 0` satisfies `H_{m+n} ≤ K H_m H_n`
+(`K > 0`), has rate `λ = lim H_n^{1/n}`, and has the polynomial envelope `H_k ≤ B k^s λ^k` for
+`k ≥ 1`, then the doubling inequality `H_k² ≤ K B² k^{2s} H_{2k}` holds for `k ≥ 1`. The witness
+`m^n 2^{⌈√n⌉}` (`sqrtWitness_doubling`, `not_exists_poly_envelope_sqrtWitness`) shows that the
+envelope cannot be dropped. -/
+theorem doubling_of_envelope {H : ℕ → ℝ} {K : ℝ} (hK : 0 < K) (hH : ∀ n, 0 ≤ H n)
+    (hsub : ∀ m n, H (m + n) ≤ K * H m * H n) {lam : ℝ}
+    (hlim : Tendsto (fun n : ℕ => H n ^ (n : ℝ)⁻¹) atTop (𝓝 lam)) {B s : ℝ}
+    (henv : ∀ k : ℕ, 1 ≤ k → H k ≤ B * (k : ℝ) ^ s * lam ^ k) {k : ℕ} (hk : 1 ≤ k) :
+    H k ^ 2 ≤ K * B ^ 2 * (k : ℝ) ^ (2 * s) * H (2 * k) := by
+  obtain ⟨ρ, hρ, hcert, -⟩ := exists_rate_of_submul hK hH hsub
+  have hρl : ρ = lam := tendsto_nhds_unique hρ hlim
+  subst hρl
+  have hρ0 : 0 ≤ ρ := ge_of_tendsto' hρ fun n => rpow_nonneg (hH n) _
+  have h2k : ρ ^ (2 * k) ≤ K * H (2 * k) := pow_rate_le hK hH hcert hρ0 (by omega)
+  have hk' : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have hsq : H k ^ 2 ≤ (B * (k : ℝ) ^ s * ρ ^ k) ^ 2 := pow_le_pow_left₀ (hH k) (henv k hk) 2
+  have e : (B * (k : ℝ) ^ s * ρ ^ k) ^ 2 = B ^ 2 * (k : ℝ) ^ (2 * s) * ρ ^ (2 * k) := by
+    rw [mul_comm 2 s, rpow_mul hk', rpow_two, pow_mul]
+    ring
+  rw [e] at hsq
+  calc H k ^ 2 ≤ B ^ 2 * (k : ℝ) ^ (2 * s) * ρ ^ (2 * k) := hsq
+    _ ≤ B ^ 2 * (k : ℝ) ^ (2 * s) * (K * H (2 * k)) := by
+        gcongr
+    _ = K * B ^ 2 * (k : ℝ) ^ (2 * s) * H (2 * k) := by ring
+
+/-- **The dyadic two-sided bound.** If `H > 0` satisfies `H_{m+n} ≤ K H_m H_n` (`K > 0`) and the
+doubling inequality `H_m² ≤ C m^a H_{2m}` (`C ≥ 1`, `a ≥ 0`), its rate `λ = lim H_n^{1/n}` exists
+and every `k ≥ 1` brackets it: `(H_k / (C (2k)^a))^{1/k} ≤ λ ≤ (K H_k)^{1/k}`. The lower bound is
+the envelope from doubling, the upper bound Fekete's lemma. -/
+theorem exists_rate_bracket_of_doubling {H : ℕ → ℝ} (hH : ∀ n, 0 < H n) {K C a : ℝ}
+    (hK : 0 < K) (hsub : ∀ m n, H (m + n) ≤ K * H m * H n) (hC : 1 ≤ C) (ha : 0 ≤ a)
+    (hdbl : ∀ m, 1 ≤ m → H m ^ 2 ≤ C * (m : ℝ) ^ a * H (2 * m)) :
+    ∃ lam : ℝ, Tendsto (fun n : ℕ => H n ^ (n : ℝ)⁻¹) atTop (𝓝 lam) ∧
+      ∀ k : ℕ, 1 ≤ k → (H k / (C * (2 * k : ℝ) ^ a)) ^ (k : ℝ)⁻¹ ≤ lam ∧
+        lam ≤ (K * H k) ^ (k : ℝ)⁻¹ := by
+  obtain ⟨lam, hlim, hcert, -⟩ := exists_rate_of_submul hK (fun n => (hH n).le) hsub
+  refine ⟨lam, hlim, fun k hk => ⟨?_, hcert k (by omega)⟩⟩
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hlam0 : 0 ≤ lam := ge_of_tendsto' hlim fun n => rpow_nonneg (hH n).le _
+  have henv := le_envelope_of_doubling_of_tendsto hH hC ha hdbl hlim hk
+  have hC0 : 0 < C := by linarith
+  have hden : 0 < C * (2 * k : ℝ) ^ a := by positivity
+  have h1 : H k / (C * (2 * k : ℝ) ^ a) ≤ lam ^ k := by
+    rw [div_le_iff₀ hden, mul_rpow (by norm_num) hk'.le]
+    calc H k ≤ 2 ^ a * C * (k : ℝ) ^ a * lam ^ k := henv
+      _ = lam ^ k * (C * (2 ^ a * (k : ℝ) ^ a)) := by ring
+  calc (H k / (C * (2 * k : ℝ) ^ a)) ^ (k : ℝ)⁻¹ ≤ (lam ^ k) ^ (k : ℝ)⁻¹ :=
+        rpow_le_rpow (div_nonneg (hH k).le hden.le) h1 (by positivity)
+    _ = lam := pow_rpow_inv_natCast hlam0 (by omega)
+
+/-! ### The prefix lemma -/
+
+/-- The sequence `2^{min(k, n)}`: it agrees with `2^k` on `[0, n]` and is constant after. -/
+noncomputable def prefixPow (n k : ℕ) : ℝ := 2 ^ min k n
+
+lemma prefixPow_pos (n k : ℕ) : 0 < prefixPow n k := by unfold prefixPow; positivity
+
+/-- `2^{min(k, n)}` agrees with `2^k` on `[0, n]`. -/
+lemma prefixPow_of_le {n k : ℕ} (hk : k ≤ n) : prefixPow n k = 2 ^ k := by
+  rw [prefixPow, min_eq_left hk]
+
+/-- `2^{min(k, n)}` is submultiplicative. -/
+lemma prefixPow_add_le (n k l : ℕ) : prefixPow n (k + l) ≤ prefixPow n k * prefixPow n l := by
+  unfold prefixPow
+  rw [← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+/-- `2^{min(k, n)}` satisfies the doubling inequality with `a = 0` and `C = 2^n`. -/
+lemma prefixPow_doubling (n k : ℕ) : prefixPow n k ^ 2 ≤ 2 ^ n * prefixPow n (2 * k) := by
+  unfold prefixPow
+  rw [← pow_mul, ← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+/-- `2^{min(k, n)}` has rate one. -/
+lemma tendsto_prefixPow (n : ℕ) :
+    Tendsto (fun k : ℕ => prefixPow n k ^ (k : ℝ)⁻¹) atTop (𝓝 1) := by
+  refine (tendsto_const_rpow_inv (by positivity : (0 : ℝ) < 2 ^ n)).congr' ?_
+  filter_upwards [eventually_ge_atTop n] with k hk
+  rw [prefixPow, min_eq_right hk]
+
+/-- `2^k` is submultiplicative, satisfies the doubling inequality with `a = 0` and `C = 1`, and
+has rate two. -/
+lemma tendsto_two_pow_rpow_inv :
+    Tendsto (fun k : ℕ => ((2 : ℝ) ^ k) ^ (k : ℝ)⁻¹) atTop (𝓝 2) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [eventually_ne_atTop 0] with k hk
+  exact (pow_rpow_inv_natCast (by norm_num) hk).symm
+
+/-- **The prefix lemma.** For every `n`, the sequences `2^{min(k, n)}` and `2^k` agree on
+`[0, n]`, are submultiplicative, satisfy the doubling inequality `H_k² ≤ C H_{2k}` with `a = 0`
+(the first with `C = 2^n`, the second with `C = 1`), and have rates `1` and `2`. -/
+theorem prefixPow_spec (n : ℕ) :
+    (∀ k ≤ n, prefixPow n k = 2 ^ k) ∧
+      (∀ k l, prefixPow n (k + l) ≤ prefixPow n k * prefixPow n l) ∧
+      (∀ k l : ℕ, (2 : ℝ) ^ (k + l) ≤ 2 ^ k * 2 ^ l) ∧
+      (∀ k, prefixPow n k ^ 2 ≤ 2 ^ n * prefixPow n (2 * k)) ∧
+      (∀ k : ℕ, ((2 : ℝ) ^ k) ^ 2 ≤ 1 * 2 ^ (2 * k)) ∧
+      Tendsto (fun k : ℕ => prefixPow n k ^ (k : ℝ)⁻¹) atTop (𝓝 1) ∧
+      Tendsto (fun k : ℕ => ((2 : ℝ) ^ k) ^ (k : ℝ)⁻¹) atTop (𝓝 2) :=
+  ⟨fun _ hk => prefixPow_of_le hk, prefixPow_add_le n, fun k l => (pow_add 2 k l).le,
+    prefixPow_doubling n, fun k => by rw [one_mul, ← pow_mul, mul_comm], tendsto_prefixPow n,
+    tendsto_two_pow_rpow_inv⟩
+
+/-- **No rule that reads finitely many values decides the rate.** For every `n` and every rule
+`F` that reads the values `H_0, …, H_n`, some positive submultiplicative sequence with the doubling
+inequality `H_k² ≤ 2^n H_{2k}` (`a = 0`, `C = 2^n`) has a rate other than `F(H_0, …, H_n)`. So a
+rule that decides the rate of such sequences from a prefix and the doubling constant `C` must read
+more than `log₂ C` values. -/
+theorem exists_rate_ne_of_prefix (n : ℕ) (F : (Fin (n + 1) → ℝ) → ℝ) :
+    ∃ H : ℕ → ℝ, (∀ k, 0 < H k) ∧ (∀ k l, H (k + l) ≤ H k * H l) ∧
+      (∀ k, H k ^ 2 ≤ 2 ^ n * H (2 * k)) ∧
+      ∃ lam, Tendsto (fun k : ℕ => H k ^ (k : ℝ)⁻¹) atTop (𝓝 lam) ∧
+        lam ≠ F fun i => H i := by
+  have hpre : (fun i : Fin (n + 1) => prefixPow n i) = fun i : Fin (n + 1) => (2 : ℝ) ^ (i : ℕ) :=
+    funext fun i => prefixPow_of_le (Nat.lt_succ_iff.1 i.2)
+  by_cases hF : F (fun i : Fin (n + 1) => (2 : ℝ) ^ (i : ℕ)) = 1
+  · refine ⟨fun k => 2 ^ k, fun k => by positivity, fun k l => (pow_add 2 k l).le,
+      fun k => ?_, 2, tendsto_two_pow_rpow_inv, ?_⟩
+    · rw [← pow_mul, mul_comm 2 k]
+      exact le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by norm_num))
+    · rw [hF]; norm_num
+  · refine ⟨prefixPow n, prefixPow_pos n, prefixPow_add_le n, prefixPow_doubling n, 1,
+      tendsto_prefixPow n, ?_⟩
+    rw [hpre]
+    exact Ne.symm hF
+
+/-- `log(1 + q) ≤ 2√q` for `q ≥ 0`, from `1 + x + x²/2 ≤ eˣ` at `x = 2√q`. -/
+theorem log_one_add_le_two_sqrt {q : ℝ} (hq : 0 ≤ q) : log (1 + q) ≤ 2 * √q := by
+  have h := Real.quadratic_le_exp_of_nonneg (by positivity : 0 ≤ 2 * √q)
+  have hs : √q ^ 2 = q := sq_sqrt hq
+  rw [← exp_le_exp, exp_log (by linarith)]
+  nlinarith [sqrt_nonneg q]
 
 end Real

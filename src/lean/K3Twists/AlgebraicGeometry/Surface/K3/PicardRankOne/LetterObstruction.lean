@@ -2,6 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
+import K3Twists.GroupTheory.GroupAction.CountCocycle.UnitTest
 import K3Twists.LinearAlgebra.Matrix.SingularReduction
 import K3Twists.NumberTheory.SUnitSpectral
 import K3Twists.RingTheory.Polynomial.DoublePlaneCubics
@@ -46,14 +47,18 @@ An integer matrix of determinant `±1` has eigenvalue moduli that are algebraic 
 reproduces `λ(W_s)` (`spectralRadius_ne_of_isUnit_det`): neither the action on the numerical
 lattice, which is unimodular, nor a product of integer transvections. Given the lower bound
 `ρ(W on N(X)) ≤ λ(W)` (Kikuta–Shiraishi–Takahashi; Ikeda), the inequality is strict
-(`spectralRadius_lt_of_isUnit_det`). A non-unit excludes only unimodular models: `M_s` is an exact
-integer model with determinant `16s - 1`.
+(`spectralRadius_lt_of_isUnit_det`). Nor does a count cocycle of any rank with integer signed
+letters of determinant `±1`, sign coherence and a tight seed, or a sequence comparable with its
+counts such as the masses of a generator (`not_tendsto_tight_of_root`,
+`not_tendsto_of_comparison_of_root`). A non-unit excludes only unimodular models: `M_s` is an
+exact integer model with determinant `16s - 1`.
 
 ## Main results
 
 * `no_invertible_letter_matrices`, `no_letter_matrices`.
 * `not_isIntegral_inv_of_root`, `spectralRadius_ne_of_isUnit_det`,
-  `spectralRadius_lt_of_isUnit_det`.
+  `spectralRadius_lt_of_isUnit_det`, `not_tendsto_tight_of_root`,
+  `not_tendsto_of_comparison_of_root`.
 -/
 
 open Polynomial Polynomial.DoublePlane
@@ -147,5 +152,35 @@ theorem spectralRadius_lt_of_isUnit_det {n : Type*} [Fintype n] [DecidableEq n]
     (hle : spectralRadius ℂ (M.map (Int.cast : ℤ → ℂ)) ≤ ENNReal.ofReal x) :
     spectralRadius ℂ (M.map (Int.cast : ℤ → ℂ)) < ENNReal.ofReal x :=
   lt_of_le_of_ne hle (spectralRadius_ne_of_isUnit_det hM hs hx)
+
+/-- **No unimodular count cocycle realizes `W_s`.** For `s ≥ 1` and a real root `x` of `P_s`, a
+count cocycle of any rank whose signed letters are integer matrices of determinant `±1`, with sign
+coherence and a tight seed whose counts are bounded below, has no word whose counts grow at the
+rate `x`. -/
+theorem not_tendsto_tight_of_root {M Obj ι α : Type*} [Monoid M] [MulAction M Obj] [Fintype ι]
+    [DecidableEq ι] (C : CountCocycleHypotheses M Obj ι α) (A : α → Matrix ι ι ℤ)
+    (hA : ∀ a, C.E a = (A a).map (Int.cast : ℤ → ℝ)) (hdet : ∀ a, IsUnit (A a).det)
+    {d : ι → ℝ} (hd : C.SignCoherent d) {Y : Obj} (hY : C.IsTight d Y) {m : ℝ} (hm : 0 < m)
+    (hc : ∀ i, m ≤ C.count Y i) (w : List α) {s : ℕ} (hs : 1 ≤ s) {x : ℝ}
+    (hx : aeval x (cubic s) = 0) :
+    ¬ Filter.Tendsto (fun n : ℕ => ‖C.count (C.word w ^ n • Y)‖ ^ (n : ℝ)⁻¹) Filter.atTop
+      (nhds x) := fun h =>
+  not_isIntegral_inv_of_root hs hx (C.isIntegral_inv_of_tendsto_tight A hA hdet hd hY hm hc w h)
+
+/-- **No unimodular count cocycle with generator comparison realizes `W_s`.** Under the hypotheses
+of `not_tendsto_tight_of_root`, a sequence `μ` comparable with the tight counts along a word,
+`c₁ μ_n ≤ ‖c(Wⁿ Y)‖ ≤ c₂ μ_n` (for instance the masses of a generator along `W_s`), does not grow
+at the rate `x` of a real root of `P_s`. -/
+theorem not_tendsto_of_comparison_of_root {M Obj ι α : Type*} [Monoid M] [MulAction M Obj]
+    [Fintype ι] [DecidableEq ι] (C : CountCocycleHypotheses M Obj ι α) (A : α → Matrix ι ι ℤ)
+    (hA : ∀ a, C.E a = (A a).map (Int.cast : ℤ → ℝ)) (hdet : ∀ a, IsUnit (A a).det)
+    {d : ι → ℝ} (hd : C.SignCoherent d) {Y : Obj} (hY : C.IsTight d Y) {m : ℝ} (hm : 0 < m)
+    (hc : ∀ i, m ≤ C.count Y i) (w : List α) {μ : ℕ → ℝ} (hμ : ∀ n, 0 ≤ μ n) {c₁ c₂ : ℝ}
+    (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hlow : ∀ n, c₁ * μ n ≤ ‖C.count (C.word w ^ n • Y)‖)
+    (hup : ∀ n, ‖C.count (C.word w ^ n • Y)‖ ≤ c₂ * μ n) {s : ℕ} (hs : 1 ≤ s) {x : ℝ}
+    (hx : aeval x (cubic s) = 0) :
+    ¬ Filter.Tendsto (fun n : ℕ => μ n ^ (n : ℝ)⁻¹) Filter.atTop (nhds x) := fun h =>
+  not_isIntegral_inv_of_root hs hx
+    (C.isIntegral_inv_of_comparison A hA hdet hd hY hm hc w hμ hc₁ hc₂ hlow hup h)
 
 end AlgebraicGeometry.K3.PicardRankOne.DoublePlane
