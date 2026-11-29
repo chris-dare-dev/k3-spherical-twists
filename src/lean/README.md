@@ -581,7 +581,9 @@ count. The ungraded action `[T_S Y] = [Y] - χ(S, Y)[S]` is the class of the twi
 (Seidel–Thomas, arXiv:math/0001043), and the intended instance has a formal `Ext`-algebra of the two
 centres when they are stable of one phase (Davison, arXiv:2106.07692, Proposition 7.8); the
 auxiliary parity grading of that algebra, on which the three action and pairing fields rest, has no
-published proof and no human review.
+published proof and no human review. These three fields have no geometric instance in the library,
+which has no 2-Calabi–Yau category with twist functors; the lattice model below is their model-level
+instance.
 
 The real-object instance is `eulerTwistSystem`: on a K3 surface with `Pic X = ℤH`, `H² = 2d`,
 the classes `v(𝒪_X)`, `v(𝒪_X(H))` in the Mukai lattice, the reflections by which the two twists

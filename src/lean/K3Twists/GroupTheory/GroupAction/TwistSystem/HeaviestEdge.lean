@@ -31,6 +31,15 @@ coupling `[[0, s], [s, 0]]` with the sign diagonal `1`, so the orbit is a count 
 in the two letters with a tight seed, and `HomTwistSystem₀.gelfandRadius_countWord_le_exp` bounds
 `η` from below by the rate `ρ(U_s V_s)^{1/2} = ρ_s` of the word `T_a T_b`.
 
+## Real objects
+
+The fields `cls_smul_left`, `cls_smul_right` and `abs_pairing_le` have no geometric instance in the
+library. They need a 2-Calabi–Yau triangulated category with spherical twist functors, in which two
+stable spheres of one phase have a formal `Ext`-algebra, and an auxiliary parity grading of that
+algebra, which has no published proof. The library has neither. The model-level instance is the
+skew lattice twist system of `K3TwistsTest/HeaviestEdgeModel.lean`, where the skew form plays the
+role of the parity-graded Euler form.
+
 ## Main definitions
 
 * `HomTwistSystem₀.edgeForm s`, `HomTwistSystem₀.edgeCoupling s`: the parity-graded form and the
