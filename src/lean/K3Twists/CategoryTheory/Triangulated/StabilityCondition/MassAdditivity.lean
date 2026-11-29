@@ -3,6 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.ConeHN
 
 /-!
@@ -28,16 +29,20 @@ nonnegative multiple of `exp(iπψ)`, and the mass is the sum of the norms of th
 (`mass_eq_sum_norm_jump`). The jumps of `E` are the sums of those of `U` and `Q`, which lie on one
 ray, so their norms add.
 
-## The converse and the defect identity
+## The converse
 
-The converse, `m(E) = m(U) + m(Q) ⟹ d_t = 0` for every `t`, is the vanishing case of the mass
-defect identity on the family of hearts `P((a, a + 1])`: the defect `m(U) + m(Q) - m(E)` is an
-integral over `a` of the lengths `Im(e^{-iπa} Z)` of the images of the connecting maps of the
-long exact sequences of heart cohomology. The library has the hearts `P((a, a + 1])` as
-t-structures (`Slicing.toTStructure`) but not their cohomology functors `H⁰` as homological
-functors (Beilinson–Bernstein–Deligne, *Faisceaux pervers*, 1.3.6), so neither the defect
-identity nor the converse is proved here. Ikeda subadditivity (`MassSubadditive`), its inequality
-case, stays a hypothesis wherever it is used.
+The converse also holds: `m(E) = m(U) + m(Q) ⟹ d_t = 0` for every `t`
+(`PreStabilityCondition.WithClassMap.forall_cutVanishes_of_mass_eq_add`), so flag reassembly and
+additivity of the mass are equivalent
+(`PreStabilityCondition.WithClassMap.forall_cutVanishes_iff_mass_eq_add`). It is the vanishing case
+of the mass defect identity on the family of hearts `P((a, a + 1])`
+(`PreStabilityCondition.WithClassMap.mass_add_sub_eq_integral`): equality of masses puts the image
+`I⁰_r` of each connecting morphism `H⁰_r Q → H¹_r U` in phase `r + 1`. Cut `Q` just below `t` at
+`r`, and `U` slightly lower. Then `H⁰_r` of the cut composite factors through `I⁰_r` into an object
+that receives no map from phase `r + 1`, and a morphism from degrees `≤ 0` to degrees `≥ 0` of the
+t-structure at `r` vanishes with its `H⁰` (`TStructure.eq_zero_of_homology₀_map_eq_zero`). The
+converse uses that `Z` vanishes on no nonzero semistable object; Bapat–Deopurkar–Licata prove it for
+a semistable middle term (arXiv:2011.07908, Proposition 3.3).
 
 ## Main definitions
 
@@ -52,6 +57,9 @@ case, stays a hypothesis wherever it is used.
 * `PreStabilityCondition.WithClassMap.mass_eq_sum_norm_jump`: the mass from the jumps.
 * `PreStabilityCondition.WithClassMap.mass_eq_add_of_forall_cutVanishes`: flag reassembly gives
   additive mass.
+* `PreStabilityCondition.WithClassMap.forall_cutVanishes_of_mass_eq_add`,
+  `PreStabilityCondition.WithClassMap.forall_cutVanishes_iff_mass_eq_add`: the converse, and the
+  equivalence.
 
 ## References
 
@@ -274,6 +282,134 @@ theorem mass_eq_add_of_forall_cutVanishes {U E Q : C} {u : U ⟶ E} {e : E ⟶ Q
     Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hr, abs_of_nonneg hr',
     abs_of_nonneg (add_nonneg hr hr')]
   ring
+
+/-! ### The converse: additive mass gives flag reassembly -/
+
+/-- Below a phase `ψ`, the finitely many phases of a finite set leave a gap. -/
+private lemma exists_gap_below (S : Finset ℝ) (ψ : ℝ) :
+    ∃ ε > 0, ∀ φ ∈ S, φ < ψ → φ ≤ ψ - ε := by
+  obtain ⟨ε, hε, h⟩ := exists_gap_above (S.image Neg.neg) (-ψ)
+  exact ⟨ε, hε, fun φ hφ hlt ↦ by
+    have := h (-φ) (Finset.mem_image_of_mem _ hφ) (by linarith)
+    linarith⟩
+
+omit [IsTriangulated C] in
+/-- The part of an HN filtration above a cut `r` has phases at least `t` when the filtration has
+no phase in `[r, t)`. -/
+private lemma geProp_of_split {t r : ℝ} {X U : C} (FU : HNFiltration C σ.slicing.P U)
+    (GX : HNFiltration C σ.slicing.P X) (hgt : ∀ j, r < GX.φ j)
+    (horig : ∀ j : Fin GX.n, ∃ i : Fin FU.n, GX.φ j = FU.φ i)
+    (hgap : ∀ i, FU.φ i < t → FU.φ i < r) : σ.slicing.geProp C t X := by
+  by_cases hn : 0 < GX.n
+  · refine σ.slicing.geProp_of_hn C GX t (fun j ↦ ?_) hn
+    obtain ⟨i, hi⟩ := horig j
+    by_contra hlt
+    have := hgap i (hi ▸ not_le.mp hlt)
+    have := hgt j
+    rw [hi] at this
+    linarith
+  · exact Or.inl (GX.isZero_of_length_zero (by omega))
+
+omit [IsTriangulated C] in
+private lemma leProp_of_hn_le {r : ℝ} {Y : C} (GY : HNFiltration C σ.slicing.P Y)
+    (hle : ∀ j, GY.φ j ≤ r) : σ.slicing.leProp C r Y := by
+  by_cases hn : 0 < GY.n
+  · exact σ.slicing.leProp_of_hn C GY r hle hn
+  · exact Or.inl (GY.isZero_of_length_zero (by omega))
+
+omit [IsTriangulated C] in
+private lemma ltProp_of_leProp_of_lt {r t : ℝ} (hrt : r < t) {Y : C}
+    (hY : σ.slicing.leProp C r Y) : σ.slicing.ltProp C t Y := by
+  rcases hY with hY | ⟨F, hn, hle⟩
+  · exact Or.inl hY
+  · exact Or.inr ⟨F, hn, hle.trans_lt hrt⟩
+
+/-- **Additive mass gives flag reassembly** (the converse of
+`PreStabilityCondition.WithClassMap.mass_eq_add_of_forall_cutVanishes`). Let `U → E → Q →δ U⟦1⟧`
+be distinguished. If `m(E) = m(U) + m(Q)`, then the cut composite
+`d_t : Q_{≥t} → U_{<t}⟦1⟧` vanishes for every `t`.
+
+The mass defect identity (`PreStabilityCondition.WithClassMap.mass_add_sub_eq_integral`) makes the
+image `I⁰_r` of the connecting morphism `H⁰_r Q → H¹_r U` of every heart `P((r, r + 1])` an object
+of phase `r + 1`. Cut `Q` at `r` and `U` at `r' < r`, both just below `t` with no phase of `Q` in
+`[r, t)` and none of `U` in `[r', t)`. Then `H⁰_r` of the lower part of `U⟦1⟧` admits no map from
+phase `r + 1`, so `H⁰_r(d_t) = 0`; since `Q_{≥t}` lies in degrees `≤ 0` and `U_{<t}⟦1⟧` in degrees
+`≥ 0` for the heart at `r`, `d_t = 0`. The hypothesis that `Z` vanishes on no nonzero semistable
+object is used: it makes `Im(e^{-iπr} Z) = 0` cut out phase `r + 1` in the heart. -/
+theorem forall_cutVanishes_of_mass_eq_add {U E Q : C} {u : U ⟶ E} {e : E ⟶ Q}
+    {δ : Q ⟶ U⟦(1 : ℤ)⟧} (hT : Triangle.mk u e δ ∈ distTriang C)
+    (hm : σ.mass E = σ.mass U + σ.mass Q) (t : ℝ) : σ.slicing.CutVanishes t δ := by
+  classical
+  obtain ⟨FU⟩ := σ.slicing.hn_exists U
+  obtain ⟨FQ⟩ := σ.slicing.hn_exists Q
+  obtain ⟨ε, hε, hgap⟩ :=
+    exists_gap_below (Finset.univ.image FU.φ ∪ Finset.univ.image FQ.φ) t
+  let r' := t - ε / 2
+  let r := t - ε / 4
+  have hU : ∀ i, FU.φ i < t → FU.φ i < r' := fun i hi ↦ by
+    have := hgap _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))) hi
+    simp only [r']
+    linarith
+  have hQ : ∀ i, FQ.φ i < t → FQ.φ i < r := fun i hi ↦ by
+    have := hgap _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))) hi
+    simp only [r]
+    linarith
+  have hr't : r' < t := by simp only [r']; linarith
+  have hrt : r < t := by simp only [r]; linarith
+  have hr'r : r' < r := by simp only [r, r']; linarith
+  obtain ⟨U₁, U₂, GU₁, GU₂, f, g, h, hTU, hGU₁, hGU₂, -, hGU₁orig⟩ := FU.exists_split_at_cutoff C r'
+  obtain ⟨Q₁, Q₂, GQ₁, GQ₂, fQ, gQ, hQ', hTQ, hGQ₁, hGQ₂, -, hGQ₁orig⟩ :=
+    FQ.exists_split_at_cutoff C r
+  have hU₂ := σ.leProp_of_hn_le GU₂ hGU₂
+  have hQ₂ := σ.leProp_of_hn_le GQ₂ hGQ₂
+  have hQ₁ := σ.geProp_of_split FQ GQ₁ hGQ₁ hGQ₁orig hQ
+  refine ⟨U₁, U₂, f, g, h, Q₁, fQ, hTU, σ.geProp_of_split FU GU₁ hGU₁ hGU₁orig hU,
+    σ.ltProp_of_leProp_of_lt hr't hU₂, σ.slicing.isCoreflection_geProp_of_top hTQ hQ₁
+      (σ.ltProp_of_leProp_of_lt hrt hQ₂), ?_⟩
+  -- the cut composite is a map from degrees `≤ 0` to degrees `≥ 0` for the heart at `r`
+  let tr := σ.slicing.toTStructure C r
+  have hQ₁gt : σ.slicing.gtProp C r Q₁ := by
+    by_cases hn : 0 < GQ₁.n
+    · exact σ.slicing.gtProp_of_hn C GQ₁ r hGQ₁ hn
+    · exact Or.inl (GQ₁.isZero_of_length_zero (by omega))
+  have : tr.IsLE Q₁ 0 := (σ.slicing.toTStructure_isLE_iff C r Q₁ 0).2 (by simpa using hQ₁gt)
+  have hU₂sh : σ.slicing.ltProp C (r + 1) (U₂⟦(1 : ℤ)⟧) := by
+    simpa using σ.slicing.ltProp_shift C r U₂ 1 (σ.ltProp_of_leProp_of_lt hr'r hU₂)
+  have : tr.IsGE (U₂⟦(1 : ℤ)⟧) 0 := (σ.slicing.toTStructure_isGE_iff C r _ 0).2 (by
+    simpa using σ.slicing.leProp_of_ltProp C _ hU₂sh)
+  apply tr.eq_zero_of_homology₀_map_eq_zero (σ.slicing.HeartCat C r)
+  -- `H⁰_r(δ)` factors through `I⁰_r`, an object of phase `r + 1`
+  let T := Triangle.mk u e δ
+  let H := σ.slicing.heartHomology C r
+  have hI : σ.slicing.P (r + 1) (σ.slicing.connectingImage C r T 0).obj :=
+    (σ.slicing.weight_eq_zero_iff_of_heartProp (σ.heartWeight r)
+      (fun _ _ h₁ h₂ hP hE ↦ σ.heartWeight_pos h₁ h₂ hP hE)
+      (fun _ hP ↦ σ.heartWeight_eq_zero_of_top hP)
+      (σ.slicing.connectingImage C r T 0).property).1
+      (σ.heartWeight_connectingImage_eq_zero_of_mass_eq T hT
+        (by simpa [T, add_comm] using hm) r 0)
+  have h0 : image.ι (H.homologySequenceδ T 0 1 rfl) ≫ (H.shift 1).map g = 0 :=
+    σ.slicing.heartHomology_hom_eq_zero C hI hU₂sh _
+  have hz : H.homologySequenceδ T 0 1 rfl ≫ (H.shift 1).map g = 0 := by
+    rw [← image.fac (H.homologySequenceδ T 0 1 rfl), Category.assoc, h0, comp_zero]
+  have hz' : H.map ((shiftFunctorZero C ℤ).hom.app Q ≫ δ) ≫ H.map (g⟦(1 : ℤ)⟧') = 0 := by
+    have := hz
+    rwa [Slicing.homologySequenceδ_zero] at this
+  change H.map (fQ ≫ δ ≫ g⟦(1 : ℤ)⟧') = 0
+  calc H.map (fQ ≫ δ ≫ g⟦(1 : ℤ)⟧') = H.map fQ ≫ H.map ((shiftFunctorZero C ℤ).inv.app Q) ≫
+        (H.map ((shiftFunctorZero C ℤ).hom.app Q ≫ δ) ≫ H.map (g⟦(1 : ℤ)⟧')) := by
+        simp only [← Functor.map_comp]
+        congr 1
+        simp
+    _ = 0 := by rw [hz', comp_zero, comp_zero]
+
+/-- **Flag reassembly iff mass additivity**: for a distinguished
+triangle `U → E → Q →δ U⟦1⟧`, the cut composites `d_t` vanish for every `t` exactly when
+`m(E) = m(U) + m(Q)`. -/
+theorem forall_cutVanishes_iff_mass_eq_add {U E Q : C} {u : U ⟶ E} {e : E ⟶ Q}
+    {δ : Q ⟶ U⟦(1 : ℤ)⟧} (hT : Triangle.mk u e δ ∈ distTriang C) :
+    (∀ t, σ.slicing.CutVanishes t δ) ↔ σ.mass E = σ.mass U + σ.mass Q :=
+  ⟨σ.mass_eq_add_of_forall_cutVanishes hT, σ.forall_cutVanishes_of_mass_eq_add hT⟩
 
 end PreStabilityCondition.WithClassMap
 

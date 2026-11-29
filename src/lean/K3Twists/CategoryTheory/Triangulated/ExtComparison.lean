@@ -194,18 +194,23 @@ private theorem shift_mk_distinguished (T : Triangle C) (hT : T ∈ distTriang C
       (n.negOnePow • T.mor₃⟦n⟧' ≫ (shiftFunctorComm C 1 n).hom.app T.obj₁) ∈ distTriang C :=
   Triangle.shift_distinguished T hT n
 
-private theorem coyoneda_exact₂_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C} (n : ℤ)
+/-- Exactness of `Hom(X, T₁⟦n⟧) → Hom(X, T₂⟦n⟧) → Hom(X, T₃⟦n⟧)` at the middle term, as an
+existence statement: a map `X ⟶ T₂⟦n⟧` killed by `T.mor₂⟦n⟧` factors through `T.mor₁⟦n⟧`. -/
+theorem coyoneda_exact₂_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C} (n : ℤ)
     (u : X ⟶ T.obj₂⟦n⟧) (hu : u ≫ T.mor₂⟦n⟧' = 0) : ∃ v, u = v ≫ T.mor₁⟦n⟧' := by
   obtain ⟨v, hv⟩ := Triangle.coyoneda_exact₂ _ (shift_mk_distinguished T hT n) u (by simp [hu])
   exact ⟨n.negOnePow • v, by simpa using hv⟩
 
-private theorem coyoneda_exact₃_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C} (n : ℤ)
+/-- A map `X ⟶ T₃⟦n⟧` killed by `T.mor₃⟦n⟧` factors through `T.mor₂⟦n⟧`. -/
+theorem coyoneda_exact₃_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C} (n : ℤ)
     (w : X ⟶ T.obj₃⟦n⟧) (hw : w ≫ T.mor₃⟦n⟧' = 0) : ∃ u, w = u ≫ T.mor₂⟦n⟧' := by
   obtain ⟨u, hu⟩ := Triangle.coyoneda_exact₃ _ (shift_mk_distinguished T hT n) w
     (by simp [reassoc_of% hw])
   exact ⟨n.negOnePow • u, by simpa using hu⟩
 
-private theorem coyoneda_exact₁_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C}
+/-- A map `X ⟶ T₁⟦n'⟧` killed by `T.mor₁⟦n'⟧`, for `1 + n = n'`, factors through the shifted
+third morphism `T.mor₃⟦n⟧ ≫ (T₁⟦1⟧⟦n⟧ ≅ T₁⟦n'⟧)`. -/
+theorem coyoneda_exact₁_shift (T : Triangle C) (hT : T ∈ distTriang C) {X : C}
     (n n' : ℤ) (h : 1 + n = n') (v : X ⟶ T.obj₁⟦n'⟧) (hv : v ≫ T.mor₁⟦n'⟧' = 0) :
     ∃ w, v = w ≫ T.mor₃⟦n⟧' ≫ (shiftFunctorAdd' C 1 n n' h).inv.app T.obj₁ := by
   have hR : Triangle.mk T.mor₂ T.mor₃ (-T.mor₁⟦(1 : ℤ)⟧') ∈ distTriang C := rot_of_distTriang _ hT

@@ -20,7 +20,9 @@ filtrations of `E` (`HNFiltration.sum_factor_eq`).
 * `PreStabilityCondition.WithClassMap.mass σ E`: the mass.
 * `PreStabilityCondition.WithClassMap.MassSubadditive σ`: `m_σ(B) ≤ m_σ(A) + m_σ(C)` on every
   distinguished triangle `A → B → C → A[1]`. For a stability condition this is Ikeda
-  (arXiv:1612.00995, Proposition 3.3); it is an input here, not a theorem.
+  (arXiv:1612.00995, Proposition 3.3). It holds for every prestability condition by the mass defect
+  identity (`PreStabilityCondition.WithClassMap.massSubadditive`); results that only need the
+  inequality take it as a hypothesis.
 
 ## Main results
 
@@ -322,8 +324,9 @@ theorem exists_mass_split [IsTriangulated C] (t : ℝ) (E : C) :
 /-! ### Ikeda subadditivity -/
 
 /-- **Ikeda subadditivity**: `m_σ(B) ≤ m_σ(A) + m_σ(C)` on every distinguished triangle
-`A → B → C → A[1]`. For a stability condition this is Ikeda, arXiv:1612.00995, Proposition 3.3;
-the library does not prove it, so it is a hypothesis wherever it is used. -/
+`A → B → C → A[1]`. For a stability condition this is Ikeda, arXiv:1612.00995, Proposition 3.3.
+It holds for every prestability condition (`PreStabilityCondition.WithClassMap.massSubadditive`,
+from the mass defect identity); results that only need the inequality take it as a hypothesis. -/
 def MassSubadditive : Prop :=
   ∀ T ∈ distTriang C, σ.mass T.obj₂ ≤ σ.mass T.obj₁ + σ.mass T.obj₃
 

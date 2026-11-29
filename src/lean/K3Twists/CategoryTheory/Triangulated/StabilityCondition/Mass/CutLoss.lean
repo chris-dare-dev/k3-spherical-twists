@@ -37,8 +37,9 @@ phase above `s` there is no loss: `m(F) = m(E) + m(G)`. The same argument makes 
 on split triangles and on finite biproducts.
 
 The inequalities use Ikeda subadditivity, `m(F) ≤ m(E) + m(G)` on every distinguished triangle,
-which for a stability condition is Ikeda, arXiv:1612.00995, Proposition 3.3. The library does not
-prove it: it is the hypothesis `PreStabilityCondition.WithClassMap.MassSubadditive`. The
+which for a stability condition is Ikeda, arXiv:1612.00995, Proposition 3.3. They take it as the
+hypothesis `PreStabilityCondition.WithClassMap.MassSubadditive`, which holds for every prestability
+condition by the mass defect identity (`PreStabilityCondition.WithClassMap.massSubadditive`). The
 identities do not use it.
 
 ## Twist ladders
