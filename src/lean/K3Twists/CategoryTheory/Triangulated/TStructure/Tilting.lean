@@ -25,8 +25,11 @@ Polishchuk, arXiv:math/0606013, Lemma 1.1.2, there stated up to a shift as
   `E` lies in `t`-degrees `[-1, 0]`, `τ_{≥0} E ∈ D_{t'}^{≤0}` and `τ_{<0} E ∈ D_{t'}^{≥0}`, i.e.
   `H⁰_t(E)` is torsion and `H⁻¹_t(E)` is torsion-free.
 
-The hypothesis is the inclusion of aisles. For bounded t-structures it is equivalent to
-`A' ⊆ D_t^{[-1, 0]}`; that equivalence is not proved here.
+The hypothesis is the inclusion of aisles. For a bounded `t'` it is equivalent to
+`A' ⊆ D_t^{[-1, 0]}`: the inclusion of hearts gives the inclusion of aisles by
+`le_le_of_heart_le` and `le_neg_one_le_of_heart_le` (in `Bounded.lean`, with the torsion triangle
+`exists_distTriang_heart_of_heart_le`), and the converse is the first part of
+`mem_heart_iff_of_le`.
 
 ## Tags
 
