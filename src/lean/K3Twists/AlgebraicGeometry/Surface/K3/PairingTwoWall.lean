@@ -8,7 +8,8 @@ import Mathlib.Basic.Real.Basic
 /-!
 # The semirigid length-three object at a wall of pairing two
 
-Let `A`, `B` be spherical objects of a K3 surface, stable of one phase at a wall of a stability
+Let `A`, `B` be spherical objects of a `2`-Calabi–Yau category, a K3 surface for instance, stable
+of one phase at a wall of a stability
 condition, with `dim Ext¹(B, A) = 2`; for instance `A = 𝒪_C`, `B = 𝒪_C(-1)[1]` at the wall
 where a smooth rational curve `C` is contracted. In the abelian category of semistable objects
 of that phase, `A` and `B` are simple. A nonzero `α ∈ Ext¹(B, A)` gives `0 → A → P → B → 0`; a
@@ -74,8 +75,9 @@ and the length-three object `M` glued from them:
   (`k`, `l`), the pushout of `M` along `q`, compatible with `p` (`π ≫ l = p`). It is nonsplit
   because `Ext¹(A, A) = 0` makes `Ext¹(A, P) → Ext¹(A, B)` injective.
 
-The `Ext` computations use Serre duality on the K3 surface and the stability of `A`, `B`; they
-are the inputs here, not formalized. -/
+The `Ext` computations use Serre duality in the `2`-Calabi–Yau category and the stability of `A`,
+`B`; they are the inputs here, not formalized. The proofs from these fields are abelian and use
+nothing about a K3 surface. -/
 structure PairingTwoWallHypotheses (C : Type*) [Category C] [Abelian C] where
   /-- The first simple, `𝒪_C` at a curve wall. -/
   A : C

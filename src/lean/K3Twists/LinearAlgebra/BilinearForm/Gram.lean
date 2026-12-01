@@ -17,7 +17,9 @@ of the family through it:
 B(Σ aᵢ sᵢ, Σ aᵢ sᵢ) = aᵀ G a.
 ```
 
-With the K3 sign convention `χ(E, F) = -⟨v(E), v(F)⟩`, if the classes `vᵢ` of the simple objects
+With Mukai's sign convention `χ(E, F) = -⟨v(E), v(F)⟩`, which holds for the numerical lattice of
+any `2`-Calabi–Yau category with its Mukai pairing (the Mukai lattice of a K3 surface, for
+instance), if the classes `vᵢ` of the simple objects
 of a wall have `-⟨vᵢ, vⱼ⟩ = Aᵢⱼ`, then the class of an object of multiplicities `a` has square
 `-aᵀ A a`: minus the Tits form of the quiver of the wall
 (`apply_sum_smul_sum_smul_of_apply_eq_neg`). For two simples it is the binary case
@@ -52,7 +54,7 @@ theorem apply_sum_smul_sum_smul (s : ι → M) (a : ι → R) :
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- **The Tits identity with the K3 sign.** If `B(s i, s j) = -A i j`, then
+/-- **The Tits identity with Mukai's sign.** If `B(s i, s j) = -A i j`, then
 `B(Σ aᵢ sᵢ, Σ aᵢ sᵢ) = -aᵀ A a`. -/
 theorem apply_sum_smul_sum_smul_of_apply_eq_neg (s : ι → M) (A : Matrix ι ι R)
     (hA : ∀ i j, B (s i) (s j) = -A i j) (a : ι → R) :

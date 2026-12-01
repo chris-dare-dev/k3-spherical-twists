@@ -167,6 +167,16 @@ theorem self_reflect (hb : ∀ x y : M, B x y = B y x) (s : M) (hs : B s s = -2)
     (v : M) : B (reflect B s v) (reflect B s v) = B v v :=
   apply_reflect_reflect B hb s hs v v
 
+/-- **Conjugate reflections.** `ρ_{ρ_s(t)} = ρ_s ρ_t ρ_s`: on classes, the twist along `T_S(Y)` is
+`T_S T_Y T_S⁻¹`. -/
+theorem reflect_reflect_conj (hb : ∀ x y : M, B x y = B y x) (s : M) (hs : B s s = -2)
+    (t v : M) : reflect B (reflect B s t) v = reflect B s (reflect B t (reflect B s v)) := by
+  rw [reflect_apply B t (reflect B s v), reflect_add, reflect_smul, reflect_reflect B s hs,
+    reflect_apply B (reflect B s t) v]
+  have := apply_reflect_reflect B hb s hs v (reflect B s t)
+  rw [reflect_reflect B s hs] at this
+  rw [this]
+
 /-- `ρ_s` as an isometry of `B`. This is the first statement to need symmetry
 of `B` as well as `B s s = -2`. -/
 def reflectIsometry (hb : ∀ x y : M, B x y = B y x) (s : M) (hs : B s s = -2) :
