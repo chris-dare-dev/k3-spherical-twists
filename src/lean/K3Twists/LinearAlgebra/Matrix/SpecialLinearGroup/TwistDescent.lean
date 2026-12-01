@@ -28,7 +28,8 @@ twists along spherical objects with `dim Ext*(S₁, S₂) = n`:
 On a K3 surface of Picard rank one these vectors are the classes in the orbit of `𝒪` and `𝒪(H)`
 under the two twists, written in the basis of the two spherical objects; the statement that they
 are the spherical objects of the orbit is not formalized. The lower bound `c X log X` for the
-number of these vectors of weight at most `X` is not here.
+number of these vectors of weight at most `X` is `Matrix.exists_mul_log_le_orbitCount` in
+`LinearAlgebra/Matrix/SpecialLinearGroup/TwistCount.lean`.
 -/
 
 open Matrix

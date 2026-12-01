@@ -65,6 +65,7 @@ import K3Twists.Analysis.Complex.PhaseGap
 import K3Twists.Analysis.Complex.PolygonLength
 import K3Twists.Analysis.Complex.QuadraticModulus
 import K3Twists.Analysis.Complex.Sector
+import K3Twists.Analysis.Complex.UpperHalfPlane.PairOfPoints
 import K3Twists.Analysis.Complex.UpperHalfPlane.ProjectiveModel
 import K3Twists.Analysis.Convex.Birkhoff2
 import K3Twists.Analysis.Convex.HilbertMetric
@@ -85,6 +86,7 @@ import K3Twists.Analysis.Matrix.StarWord
 import K3Twists.Analysis.Matrix.Variational
 import K3Twists.Analysis.Normed.Algebra.PowerBound
 import K3Twists.Analysis.Quaternion.Hyperkahler
+import K3Twists.Analysis.SpecialFunctions.ClassRatio
 import K3Twists.Analysis.SpecialFunctions.CoshChain
 import K3Twists.Analysis.SpecialFunctions.Integrals.RotatedHeart
 import K3Twists.Analysis.SpecialFunctions.SinhRatio
@@ -134,6 +136,7 @@ import K3Twists.CategoryTheory.Triangulated.PostnikovTower
 import K3Twists.CategoryTheory.Triangulated.SerreClosure
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.PhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
@@ -232,6 +235,7 @@ import K3Twists.GroupTheory.Coxeter.RealRoots
 import K3Twists.GroupTheory.Coxeter.TypeA
 import K3Twists.GroupTheory.FreeGroup.CyclicConjugacy
 import K3Twists.GroupTheory.FreeGroup.PairCount
+import K3Twists.GroupTheory.FreeGroup.ShiftNumber
 import K3Twists.GroupTheory.GroupAction.CountCocycle
 import K3Twists.GroupTheory.GroupAction.CountCocycle.UnitTest
 import K3Twists.GroupTheory.GroupAction.FillingProfile
@@ -251,6 +255,7 @@ import K3Twists.GroupTheory.GroupAction.TwistSystem.RunBound
 import K3Twists.GroupTheory.GroupAction.TwistSystem.TightSeed
 import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProduct
 import K3Twists.GroupTheory.Quasimorphism
+import K3Twists.GroupTheory.Quasimorphism.Defect
 import K3Twists.LinearAlgebra.BilinearForm.Eichler
 import K3Twists.LinearAlgebra.BilinearForm.Gram
 import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
@@ -318,8 +323,11 @@ import K3Twists.LinearAlgebra.Matrix.SingularReduction
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.CountRepTrace
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.DeckRepresentation
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.EntropyGap
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.LayerRecursion
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.PeriodMatrix
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.QTwistCountRep
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TraceGap
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TwistCount
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TwistDescent
 import K3Twists.LinearAlgebra.Matrix.UnitSpectrum
 import K3Twists.LinearAlgebra.Matrix.ZMatrix
