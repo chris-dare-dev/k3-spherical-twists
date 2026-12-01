@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Order.MonotoneContinuity
+import K3Twists.LinearAlgebra.Matrix.IsotropicRankTwo
 
 /-!
 # The quotient of two positive definite binary quadratic forms
@@ -38,12 +39,6 @@ open Real Set Filter Topology
 namespace Matrix
 
 variable (Q Q' : Matrix (Fin 2) (Fin 2) ℝ)
-
-/-- The value `zᵀ Q z` of the quadratic form of `Q`, written out. -/
-lemma dotProduct_mulVec_fin_two (z : Fin 2 → ℝ) :
-    z ⬝ᵥ Q *ᵥ z = Q 0 0 * z 0 ^ 2 + (Q 0 1 + Q 1 0) * z 0 * z 1 + Q 1 1 * z 1 ^ 2 := by
-  simp only [dotProduct, mulVec, Fin.sum_univ_two]
-  ring
 
 /-- The middle coefficient of `det (Q' - t Q) = det Q · t² - b t + det Q'`. -/
 def pencilMid : ℝ := Q 0 0 * Q' 1 1 + Q 1 1 * Q' 0 0 - Q 0 1 * Q' 1 0 - Q 1 0 * Q' 0 1
@@ -77,28 +72,10 @@ lemma det_inv_mul_sub_smul_one (hQ : Q.det ≠ 0) (t : ℝ) :
 has `zᵀ A z = 0` for some `z ≠ 0`, then `det A ≤ 0`. -/
 theorem det_nonpos_of_isotropic {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A 1 0 = A 0 1)
     {z : Fin 2 → ℝ} (hz : z ≠ 0) (h0 : z ⬝ᵥ A *ᵥ z = 0) : A.det ≤ 0 := by
-  rw [dotProduct_mulVec_fin_two, hA] at h0
-  rw [det_fin_two, hA]
-  by_contra hpos
-  replace hpos := not_le.1 hpos
-  set a := A 0 0
-  set b := A 0 1
-  set c := A 1 1
-  have key : (a * z 0 + b * z 1) ^ 2 + (a * c - b * b) * z 1 ^ 2 = 0 := by
-    linear_combination a * h0
-  have h1 : z 1 = 0 := by
-    have : (a * c - b * b) * z 1 ^ 2 ≤ 0 := by nlinarith [sq_nonneg (a * z 0 + b * z 1)]
-    have : z 1 ^ 2 ≤ 0 := nonpos_of_mul_nonpos_right (by linarith) hpos
-    exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm this (sq_nonneg _))
-  have ha : a ≠ 0 := by
-    rintro ha
-    rw [ha] at hpos
-    nlinarith [sq_nonneg b]
-  have h0' : z 0 = 0 := by
-    rw [h1] at key
-    have : (a * z 0) ^ 2 = 0 := by linarith
-    exact (mul_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this)).resolve_left ha
-  exact hz (funext fun i ↦ by fin_cases i <;> simp [h0', h1])
+  have hS : A.IsSymm := IsSymm.ext fun i j ↦ by
+    fin_cases i <;> fin_cases j <;> simp [hA]
+  obtain ⟨r, hr⟩ := isSquare_neg_det_of_isotropic hS hz h0
+  nlinarith [mul_self_nonneg r]
 
 variable {Q Q'}
 

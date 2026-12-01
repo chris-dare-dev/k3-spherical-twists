@@ -58,7 +58,8 @@ theorem share_far_le_exp {ι : ℕ → Type*} [∀ N, Fintype (ι N)] {w x : (N 
     {τ s₀ K : ℝ} (hs₀ : 0 < s₀) (hloc : ∀ s, |s| ≤ s₀ → log (lam s / lam 0) ≤ s * τ + K * s ^ 2)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ C' c' : ℝ, 0 < c' ∧ ∀ N : ℕ,
-      (∑ i ∈ univ.filter fun i ↦ ε ≤ |x N i / N - τ|, w N i) / ∑ i, w N i ≤ C' * exp (-(c' * N)) := by
+      (∑ i ∈ univ.filter fun i ↦ ε ≤ |x N i / N - τ|, w N i) / ∑ i, w N i ≤
+        C' * exp (-(c' * N)) := by
   -- the choice of `s`
   set K' := max K 1
   have hK' : 0 < K' := lt_of_lt_of_le one_pos (le_max_right _ _)

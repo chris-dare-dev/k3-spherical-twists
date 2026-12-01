@@ -100,7 +100,8 @@ def conjSignDiag : SpecialLinearGroup (Fin 2) R →* SpecialLinearGroup (Fin 2) 
     change signDiag * (1 : Matrix (Fin 2) (Fin 2) R) * signDiag = 1
     rw [Matrix.mul_one, signDiag_mul_self])
   map_mul' A B := Subtype.ext (by
-    change signDiag * (A.1 * B.1) * signDiag = (signDiag * A.1 * signDiag) * (signDiag * B.1 * signDiag)
+    change signDiag * (A.1 * B.1) * signDiag =
+      (signDiag * A.1 * signDiag) * (signDiag * B.1 * signDiag)
     rw [show signDiag * A.1 * signDiag * (signDiag * B.1 * signDiag) =
         signDiag * A.1 * (signDiag * signDiag) * B.1 * signDiag by simp only [Matrix.mul_assoc],
       signDiag_mul_self, Matrix.mul_one]
@@ -208,28 +209,34 @@ lemma det_mul_trace_eq_of_mul_eq {C P Q : Matrix (Fin 2) (Fin 2) R} (h : C * P =
 `tr ψ_{s⁻¹}(g) = tr ψ_s(g)`. -/
 theorem trace_qTwistCountRep_inv [IsDomain R] (s : Rˣ) (n : R)
     (hC : ((s : R) - (s⁻¹ : Rˣ)) ^ 2 + n ^ 2 ≠ 0) (g : FreeGroup (Fin 2)) :
-    ((qTwistCountRep s⁻¹ n g : Matrix (Fin 2) (Fin 2) R)).trace = ((qTwistCountRep s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
+    ((qTwistCountRep s⁻¹ n g : Matrix (Fin 2) (Fin 2) R)).trace =
+      ((qTwistCountRep s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
   -- `tr ψ_{s⁻¹}(g) = tr ψ_s(ι g)`
-  have h1 : ((qTwistCountRep s⁻¹ n g : Matrix (Fin 2) (Fin 2) R)).trace = ((qTwistCountRep s n (invertGens g) : Matrix (Fin 2) (Fin 2) R)).trace := by
+  have h1 : ((qTwistCountRep s⁻¹ n g : Matrix (Fin 2) (Fin 2) R)).trace =
+      ((qTwistCountRep s n (invertGens g) : Matrix (Fin 2) (Fin 2) R)).trace := by
     rw [qTwistCountRep_inv_eq, MonoidHom.comp_apply, coe_conjSignDiag, Matrix.trace_mul_comm,
       ← Matrix.mul_assoc, signDiag_mul_self, Matrix.one_mul]
     rfl
   -- `tr ψ_s(ι g) = tr ψ_s(ι g⁻¹)ᵀ`
-  have h2 : ((qTwistCountRep s n (invertGens g) : Matrix (Fin 2) (Fin 2) R)).trace = ((qTwistCountRepRev s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
+  have h2 : ((qTwistCountRep s n (invertGens g) : Matrix (Fin 2) (Fin 2) R)).trace =
+      ((qTwistCountRepRev s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
     change _ = (((qTwistCountRep s n (invertGens g⁻¹) : Matrix (Fin 2) (Fin 2) R)))ᵀ.trace
     rw [Matrix.trace_transpose, _root_.map_inv, _root_.map_inv, trace_inv_sl]
   -- the intertwining by `C`
   set C := qTwistCountMatrix s n
   have hdet : C.det ≠ 0 := by rw [det_qTwistCountMatrix]; exact neg_ne_zero.2 hC
-  have h3 : C.det * ((qTwistCountRep s n g : Matrix (Fin 2) (Fin 2) R)).trace = C.det * ((qTwistCountRepRev s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
+  have h3 : C.det * ((qTwistCountRep s n g : Matrix (Fin 2) (Fin 2) R)).trace =
+      C.det * ((qTwistCountRepRev s n g : Matrix (Fin 2) (Fin 2) R)).trace := by
     exact det_mul_trace_eq_of_mul_eq (qTwistCountMatrix_mul_eq s n g)
   rw [h1, h2]
   exact (mul_left_cancel₀ hdet h3).symm
 
 /-- **For real `s = eᵗ` the trace is even in `t`**, for `n ≠ 0`. -/
 theorem trace_qTwistCountRep_exp_neg {n : ℝ} (hn : n ≠ 0) (t : ℝ) (g : FreeGroup (Fin 2)) :
-    ((qTwistCountRep (Units.mk0 (Real.exp (-t)) (Real.exp_pos _).ne') n g : Matrix (Fin 2) (Fin 2) ℝ)).trace =
-      ((qTwistCountRep (Units.mk0 (Real.exp t) (Real.exp_pos _).ne') n g : Matrix (Fin 2) (Fin 2) ℝ)).trace := by
+    ((qTwistCountRep (Units.mk0 (Real.exp (-t)) (Real.exp_pos _).ne') n g :
+        Matrix (Fin 2) (Fin 2) ℝ)).trace =
+      ((qTwistCountRep (Units.mk0 (Real.exp t) (Real.exp_pos _).ne') n g :
+        Matrix (Fin 2) (Fin 2) ℝ)).trace := by
   have hinv : Units.mk0 (Real.exp (-t)) (Real.exp_pos _).ne' =
       (Units.mk0 (Real.exp t) (Real.exp_pos _).ne')⁻¹ := by
     ext; simp [Real.exp_neg]

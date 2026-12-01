@@ -163,7 +163,8 @@ lemma pairSign_invRev (x y : α × Bool) :
     simp [h, h']
 
 /-- **The count of an inverse word is the negative count.** -/
-theorem wordPairCount_invRev (L : List (α × Bool)) : wordPairCount (invRev L) = -wordPairCount L := by
+theorem wordPairCount_invRev (L : List (α × Bool)) :
+    wordPairCount (invRev L) = -wordPairCount L := by
   induction L with
   | nil => simp
   | cons x L ih =>
@@ -298,7 +299,8 @@ theorem shiftNumber_conj (k g : FreeGroup (Fin 2)) : shiftNumber (k * g * k⁻¹
   rw [shiftNumber, isQuasimorphism_pairCount.homogenization_conj, shiftNumber]
 
 /-- `τ` is homogeneous: `τ(gᵏ) = k τ(g)` for `k ∈ ℤ`. -/
-theorem shiftNumber_zpow (g : FreeGroup (Fin 2)) (k : ℤ) : shiftNumber (g ^ k) = k * shiftNumber g := by
+theorem shiftNumber_zpow (g : FreeGroup (Fin 2)) (k : ℤ) :
+    shiftNumber (g ^ k) = k * shiftNumber g := by
   rw [shiftNumber, isQuasimorphism_pairCount.homogenization_zpow, shiftNumber]
   ring
 
@@ -355,7 +357,8 @@ theorem shiftNumber_not_hom :
   · rw [← zpow_natCast, ← zpow_natCast, shiftNumber_zpow, shiftNumber_zpow, shiftNumber_of_zero,
       shiftNumber_of_one]
     norm_num
-  · rw [shiftNumber_of_isCyclicallyReduced (by rw [toWord_sq_mul_sq]; simp [isCyclicallyReduced_iff]),
+  · rw [shiftNumber_of_isCyclicallyReduced
+        (by rw [toWord_sq_mul_sq]; simp [isCyclicallyReduced_iff]),
       toWord_sq_mul_sq]
     simp [cyclicPairCount, pairSign, wordPairCount]
 
