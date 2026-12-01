@@ -20,7 +20,8 @@ For the mirror of a K3 surface (`L = H²(Y, ℤ)` of signature `(3, 19)` and `κ
 signature `(2, 19)` and `N_κ` signature `(2, ρ)`, so `K` is negative definite of dimension
 `19 - ρ`. That arithmetic is not repeated here.
 
-The statement for a saturated sublattice with a degenerate form (by ranks over `ℚ`) is not here.
+The statements for a saturated sublattice with a degenerate form (by ranks over `ℚ`) are in
+`LinearAlgebra/Lattice/Arithmetic/RationalModel.lean`.
 -/
 
 open QuadraticForm
