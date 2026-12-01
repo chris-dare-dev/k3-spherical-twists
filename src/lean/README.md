@@ -1042,6 +1042,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/PolygonLength.lean` | polygon lengths `Σ ‖ρ + κθτ‖` of HN vectors: the error bound at large volume, shears as Möbius maps and their iterates, merging, the rim, continuity and the limit at infinity | `Complex`, `Multiset` |
 | `Analysis/Complex/ClosedDisc.lean` | the closed disc `ℍ ∪ ℝ ∪ {∞}` as the unit disc through the Cayley map, polygon lengths on it, and the closed embedding by three values | `Complex` |
 | `Analysis/Complex/LargeVolumeExpansion.lean` | the second-order expansion `Σ_j ‖a r_j - ς_j + itδ_j‖ = R a + L t + C + O(1/t)` | `Complex` |
+| `Analysis/Complex/ConformalShift.lean` | the stable-class inequality `\|ς\| ≤ 4(1 + \|u\|/w)\|Z\|` above a height, the map `g̃` of a shift of the B-field along `ω`, its determinant and its distortion bound | `Complex` |
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
@@ -1141,6 +1142,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/CuspParameters.lean` | the parameters `P`, `Q`, `τ_eff` of the moved geometric stability conditions, `Im(P̄Q)`, the Möbius form of `τ_eff`, the growth of `‖P‖ + ‖Q‖` | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LargeVolumeDisc.lean` | the instances of `LargeVolumeDiscHypotheses` and `StabilizedFiltrationHypotheses` on the classes of Picard rank one | same |
 | `AlgebraicGeometry/Surface/K3/HeightArithmetic.lean` | the real inequalities behind stability above a height, `χ` of two roots of Picard rank one, the quadratic forms vanishing on line bundles | `HeightArithmetic`, `MukaiVector`, `PeriodForm` |
+| `LinearAlgebra/Lattice/Mukai/ReducedClass.lean` | reduced classes `(r, δ_β, ς_β)`, the support inequality from the Hodge index theorem, shifts of the B-field along `ω` and orthogonal to `H`, the discrepancy of a shifted class | `Mukai` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/TwistWords.lean` | standard words and the words `Θ`, `Ψ` of the mass section | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/EulerTwistSystem.lean` | the twist system of `𝒪_X` and `𝒪_X(H)` read through the Euler pairing, with positive exponent | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PeriodicWitness.lean` | the periodic witness `(T_S T_B)ⁿ` and the bound `η ≥ log(d + 1)` for the Euler-pairing system | same |
@@ -1286,6 +1288,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/CutLoss.lean` | additivity at equal phases and on biproducts; the cut-loss lemma and its dual; the cell count |
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
 | `Triangulated/StabilityCondition/Mass/Conformal.lean` | masses along a conformal orbit: `τ ↦ M_{σ,p_τ}(E)` is an orbit mass, convex and Lipschitz | `CategoryTheory.Triangulated` |
+| `Triangulated/StabilityCondition/Mass/Comparison.lean` | subadditivity along Postnikov towers; the masses of two stability conditions with nearby slicings and charges are comparable | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
 | `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |
