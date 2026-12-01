@@ -5,6 +5,7 @@ Released under the MIT license.
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.CuspParameters
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolume
 import K3Twists.CategoryTheory.MassProfile.LargeVolumeDisc
+import K3Twists.CategoryTheory.MassProfile.StabilizedFiltration
 
 /-!
 # The large-volume disc on the classes of Picard rank one
@@ -37,6 +38,11 @@ published proof and no human review.
 
 * `AlgebraicGeometry.K3.PicardRankOne.orbitCharge`: the charge `rP + cQ - s`.
 * `AlgebraicGeometry.K3.PicardRankOne.largeVolumeDisc`: the instance.
+* `AlgebraicGeometry.K3.PicardRankOne.stabilizedFiltration`: the instance of
+  `StabilizedFiltrationHypotheses` on the same classes along the ray `z = it`, with `κ = 1/d`, the
+  reduced class `(r, 2dc, s)` of a summand `(r, c, s)`, `R` the sum of the absolute ranks and `L`
+  the sum of `2d|c|` over the summands of rank zero. With `LargeVolumeHypotheses.ofStabilized` it
+  gives `largeVolume` again, with `tendsto_mass` derived rather than checked by hand.
 -/
 
 noncomputable section
@@ -126,5 +132,32 @@ def largeVolumeDisc (hd : 0 < d) {α : Type*} {l : Filter α} (b t : α → ℝ)
       positivity
     have := mul_left_cancel₀ hd' h
     exact Fin.ext (by exact_mod_cast this)
+
+/-- The reduced class `(r, δ, ς) = (r, 2dc, s)` of a class `(r, c, s)` at `β = 0`. -/
+def reducedClass (x : MukaiVector ℤ) : ℝ × ℝ × ℝ := ((x.r : ℝ), 2 * d * x.c, (x.s : ℝ))
+
+/-- The norm of the ray charge is the large-volume norm of the reduced class, with `κ = 1/d`. -/
+lemma norm_rayCharge (hd : 0 < d) (t : ℝ) (x : MukaiVector ℤ) :
+    ‖rayCharge d t x‖ = Complex.largeVolumeNorm (1 / d) t (reducedClass d x) := by
+  have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  rw [Complex.largeVolumeNorm, rayCharge_apply, reducedClass]
+  congr 1
+  push_cast
+  field_simp
+
+/-- **The stabilized filtration on classes.** Along the ray `z = it` of Picard rank one, the
+classes of the summands are the limit factors, for every `t`. -/
+def stabilizedFiltration (hd : 0 < d) : StabilizedFiltrationHypotheses ClassSum where
+  κ := 1 / d
+  κ_pos := one_div_pos.2 (by exact_mod_cast hd)
+  mass t U := sumMass (rayCharge d t) U
+  factors U := U.toMultiset.map (reducedClass d)
+  mass_eq U := Eventually.of_forall fun t ↦ by
+    rw [coe_sumMass, Multiset.map_map]
+    exact congrArg Multiset.sum (Multiset.map_congr rfl fun x _ ↦ norm_rayCharge d hd t x)
+  rank U := (U.toMultiset.map fun x ↦ |(x.r : ℝ)|).sum
+  torsionDegree U := (U.toMultiset.map fun x ↦ if (x.r : ℝ) = 0 then |2 * d * (x.c : ℝ)| else 0).sum
+  sum_abs_rank U := by simp [Multiset.map_map, Function.comp_def, reducedClass]
+  sum_abs_torsion U := by simp [Multiset.map_map, reducedClass]
 
 end AlgebraicGeometry.K3.PicardRankOne
