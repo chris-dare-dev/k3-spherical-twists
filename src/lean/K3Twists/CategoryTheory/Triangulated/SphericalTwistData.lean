@@ -35,8 +35,10 @@ The library has no spherical twist functor: the missing input is a 2-Calabi–Ya
 category such as `D^b(X)` of a K3 surface with its twist functors. The triangle with its cells is
 the filtration of the cone of `D → T_SⁿD` by strings of copies of `S`, and the count
 `h(E, P_n) = n h(E, S) h(S, D)` comes from the notes: it has no published proof and no human
-review. The monotonicity of `r_n` in `n` is not stated. `K3TwistsTest/HempelChainModel.lean`
-gives the consistency model with `S = 0`, in any such category.
+review. The monotonicity of `r_n` in `n` follows from the units of the twist
+(`CategoryTheory/Triangulated/SphericalTwistData/Units.lean`).
+`K3TwistsTest/HempelChainModel.lean` gives the consistency model with `S = 0`, in any such
+category.
 -/
 
 noncomputable section
