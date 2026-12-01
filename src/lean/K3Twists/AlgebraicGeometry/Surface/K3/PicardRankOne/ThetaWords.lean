@@ -195,7 +195,8 @@ local notation "s₁[" δ "]" => BilinearForm.reflectHom (mukaiForm (1 : R)) δ
 /-- In degree two `s₀s₁s₂ = -(⊗𝒪(-3H))` for the reflections `sᵢ` in `v(𝒪(iH))`: so `-s₀s₁s₂` is
 unipotent with one Jordan block, the translation `z ↦ z - 3` of the model. -/
 theorem reflect_zero_one_two :
-    s₁[lineBundle 1 0] * s₁[lineBundle 1 1] * s₁[lineBundle 1 2] = -tensorLineBundle (1 : R) (-3) := by
+    s₁[lineBundle 1 0] * s₁[lineBundle 1 1] * s₁[lineBundle 1 2] =
+      -tensorLineBundle (1 : R) (-3) := by
   ext1 v; ext <;> simp [mul_apply_eq_comp, bilinearFormReflect_apply, pairing, lineBundle] <;>
     ring
 

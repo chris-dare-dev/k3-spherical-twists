@@ -61,7 +61,8 @@ theorem r_pos_iff_pairing_neg (hd : 0 < d) {v u : MukaiVector ℝ} (hv : pairing
 square and positive rank (every root of positive rank, for instance) the sign of `⟨v, u⟩` is
 `-sign(r(v))`. -/
 theorem sign_pairing_eq_neg_sign_r (hd : 0 < d) {v u : MukaiVector ℝ} (hv : pairing d v v < 0)
-    (hu : pairing d u u ≤ 0) (hur : 0 < u.r) : SignType.sign (pairing d v u) = -SignType.sign v.r := by
+    (hu : pairing d u u ≤ 0) (hur : 0 < u.r) :
+    SignType.sign (pairing d v u) = -SignType.sign v.r := by
   rcases lt_trichotomy v.r 0 with hvr | hvr | hvr
   · rw [sign_pos (pairing_pos_of_rank_neg hd hv hu hvr hur), sign_neg hvr, neg_neg]
   · exact absurd hvr (r_ne_zero_of_pairing_self_neg hd.le hv)

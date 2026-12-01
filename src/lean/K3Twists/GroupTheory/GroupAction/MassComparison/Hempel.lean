@@ -143,7 +143,8 @@ structure GeodesicChain (Obj : Type*) where
   /-- An integral turn at `A_j`, `j ≥ 1`: `c_j = c_{j-1}` and
   `x_{j+1} ≥ 2 cosh(c_j) x_j - x_{j-1}`. -/
   integral_step : ∀ j, 1 ≤ j → j < k → IsIntegral j →
-    c j = c (j - 1) ∧ 2 * cosh (c j) * hom (A 0) (A j) - hom (A 0) (A (j - 1)) ≤ hom (A 0) (A (j + 1))
+    c j = c (j - 1) ∧
+      2 * cosh (c j) * hom (A 0) (A j) - hom (A 0) (A (j - 1)) ≤ hom (A 0) (A (j + 1))
   /-- An integral turn at `A₁`: `x₂ = n h(A₀, A₁)²` with `n ≥ 1`. -/
   first_integral : 2 ≤ k → IsIntegral 1 → ∃ n : ℕ, 1 ≤ n ∧ hom (A 0) (A 2) = n * hom (A 0) (A 1) ^ 2
   /-- A fractional turn at `A₁`: `x₂ ≥ 2 cosh(c₁) x₁`. -/

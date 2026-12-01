@@ -61,7 +61,8 @@ lemma modelForm_self (p : ℝ × ℝ) : modelForm p p = 2 * height p := by
 theorem cosh_dist_hole (hd : 0 < d) {v w : MukaiVector ℝ} (hv : IsRoot d v) (hw : IsRoot d w)
     (hvr : 0 < v.r) (hwr : 0 < w.r) :
     cosh (dist (hole d v) (hole d w)) = -pairing d v w / 2 := by
-  rw [cosh_dist_eq_modelForm, projectiveModel_hole hd hv hvr.ne', projectiveModel_hole hd hw hwr.ne',
+  rw [cosh_dist_eq_modelForm, projectiveModel_hole hd hv hvr.ne',
+    projectiveModel_hole hd hw hwr.ne',
     modelForm_self, modelForm_self, height_toModel_of_isRoot hd.ne' hv hvr.ne',
     height_toModel_of_isRoot hd.ne' hw hwr.ne']
   have hsq : 2 * (1 / (d * v.r ^ 2)) * (2 * (1 / (d * w.r ^ 2))) = (2 / (d * v.r * w.r)) ^ 2 := by
@@ -90,7 +91,8 @@ theorem three_halves_le_cosh_dist_hole (hd : 0 < d) {δ δ' : MukaiVector ℤ} (
     (hδ' : IsRoot d δ') (hr : 0 < δ.r) (hr' : 0 < δ'.r) (hne : δ ≠ δ') :
     3 / 2 ≤ cosh (dist (hole d δ.toReal) (hole d δ'.toReal)) := by
   rw [cosh_dist_hole_toReal hd hδ hδ' hr hr']
-  have h : ((pairing d δ δ' : ℤ) : ℝ) ≤ -3 := by exact_mod_cast pairing_le_neg_three hd hδ hδ' hr hr' hne
+  have h : ((pairing d δ δ' : ℤ) : ℝ) ≤ -3 := by
+    exact_mod_cast pairing_le_neg_three hd hδ hδ' hr hr' hne
   linarith
 
 /-- Distinct holes of integral roots of positive rank are at distance at least `arcosh(3/2)`. -/

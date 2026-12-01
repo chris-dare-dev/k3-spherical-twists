@@ -209,7 +209,8 @@ lemma nine_mul_sq_sub_le_zero {μ : ℝ} (hμ : 1 / 3 < μ) (hμ' : μ ≤ (3 + 
     nlinarith
   nlinarith [mul_nonneg h1 h2]
 
-/-- **The chain bound `y_k ≥ μ^{k-1}`.** Let `μ ∈ (1/3, (3 + √5)/6]`, `g_j ≥ 3`, `y₁ = 1 ≤ y₂`, and at
+/-- **The chain bound `y_k ≥ μ^{k-1}`.** Let `μ ∈ (1/3, (3 + √5)/6]`, `g_j ≥ 3`, `y₁ = 1 ≤ y₂`, and
+at
 every `j ≥ 2` either `y_{j+1} ≥ μ y_j` (a fractional step under `(N_μ)`) or
 `y_{j+1} ≥ y_j - y_{j-1}/g_j²` (an integral step). Then `y_{j+1} ≥ μ y_j > 0` for every `j ≥ 1`. -/
 theorem mul_le_of_chainBound {g y : ℕ → ℝ} {μ : ℝ} (hμ : 1 / 3 < μ) (hμ' : μ ≤ (3 + √5) / 6)
