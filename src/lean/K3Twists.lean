@@ -73,6 +73,7 @@ import K3Twists.Analysis.Convex.ProjectiveJoin
 import K3Twists.Analysis.Convex.StarRescale
 import K3Twists.Analysis.Convex.SubSolution
 import K3Twists.Analysis.Convex.TwistCountCone
+import K3Twists.Analysis.InnerProductSpace.ArcSeparation
 import K3Twists.Analysis.Matrix.BipartiteCompression
 import K3Twists.Analysis.Matrix.BipartiteJointSpectralRadius
 import K3Twists.Analysis.Matrix.BlockTriangular
@@ -217,6 +218,7 @@ import K3Twists.Combinatorics.DT.TwoVertex
 import K3Twists.Combinatorics.Enumerative.PlanePartition
 import K3Twists.Combinatorics.Quiver.ChebyshevSeries
 import K3Twists.Combinatorics.Quiver.Kronecker.CartanMatrix
+import K3Twists.Combinatorics.Quiver.Kronecker.CentralCharge
 import K3Twists.Combinatorics.Quiver.Kronecker.RealRoots
 import K3Twists.Combinatorics.Quiver.TypeA.Roots
 import K3Twists.GroupTheory.Commutator.ForkWord
@@ -237,6 +239,7 @@ import K3Twists.GroupTheory.GroupAction.MassComparison.FixedWord
 import K3Twists.GroupTheory.GroupAction.MassComparison.Hempel
 import K3Twists.GroupTheory.GroupAction.MassGrowth
 import K3Twists.GroupTheory.GroupAction.TwistSystem
+import K3Twists.GroupTheory.GroupAction.TwistSystem.Adjoint
 import K3Twists.GroupTheory.GroupAction.TwistSystem.Bipartite
 import K3Twists.GroupTheory.GroupAction.TwistSystem.GeneratorNorm
 import K3Twists.GroupTheory.GroupAction.TwistSystem.HeaviestEdge
@@ -304,6 +307,7 @@ import K3Twists.LinearAlgebra.Matrix.QuadraticPencil
 import K3Twists.LinearAlgebra.Matrix.SignRule
 import K3Twists.LinearAlgebra.Matrix.SignatureTwoOne
 import K3Twists.LinearAlgebra.Matrix.SingularReduction
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.CountRepTrace
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.DeckRepresentation
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.EntropyGap
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.QTwistCountRep
