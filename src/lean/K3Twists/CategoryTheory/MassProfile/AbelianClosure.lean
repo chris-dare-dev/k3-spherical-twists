@@ -50,7 +50,9 @@ and line bundles), and normalize masses by their sum over `F` (`normalizedMass`)
 The hypothesis that the classes determine the form holds when they contain the null cone
 (`Mukai.determinesForm_of_subset`). For an abelian surface the classes of the semirigid objects
 are the primitive isotropic vectors, and that they determine the form is an argument about
-polynomials vanishing on a lattice, not formalized here: the theorems take it as a hypothesis.
+polynomials vanishing on a lattice: the theorems here take it as a hypothesis, and
+`CategoryTheory/MassProfile/AbelianClosure/LineBundles.lean` discharges it for coordinates
+containing one skyscraper and all line bundles.
 `model` is the consistency model: the stability conditions are the points of `U` themselves.
 -/
 
