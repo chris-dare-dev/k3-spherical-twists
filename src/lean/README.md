@@ -1172,7 +1172,13 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Combinatorics/DT/Inversion.lean` | injectivity in characteristic zero, the big Witt bijection over `ℤ`, recovering `Ω` from one framing, the framed DT statement | same |
 | `Combinatorics/DT/TwoVertex.lean` | coefficients of the multiplier of a two-vertex quiver by a computable table recursion | same |
 | `Combinatorics/DT/Quivers.lean` | the multiplier of the Jordan, type-`A_n` and affine Kronecker quivers | same |
+| `Combinatorics/DT/OneVertex.lean` | coefficients of the multiplier of a one-vertex quiver by a computable list recursion; `S_{ne} = S_e^n` | same |
+| `Combinatorics/DT/Jordan.lean` | the Jordan quiver against plane partitions in degrees at most six, constant invariants as powers, the values `6` and `9` at specified zero-cycles | same |
+| `Combinatorics/DT/PureBraid.lean` | the zero framing and framings blind to the support; framed multipliers and charge labels constant along the pure Artin group | same |
 | `Combinatorics/DT/BPS.lean` | the Kac data of a loopless quiver, its value `q + l` at the imaginary roots of a connected affine quiver, and the BPS interface of a wall block: `Ω = -A(1)` from its fields, Weyl descent, `Ω_{nδ} = -(l + 1)` | `Quiver` |
+| `Combinatorics/DT/RootIndicator.lean` | the root indicator at a wall of finite type: `Ω = -1` exactly at norm `-2`, the pair test, vanishing at twice a class | `Quiver` |
+| `Combinatorics/DT/RowSeries.lean` | the row series of a transported point: closed form, alternating class, cycles, transition under the deep reflection, changes of winding origin, normalized limits | `RowSeries` |
+| `Combinatorics/Enumerative/PlanePartition.lean` | a verified enumerator of plane partitions as finite lower sets of `ℕ³`; their numbers up to six | `PlanePartition` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/CentralCharge.lean` | central charges, the half-turn of a twist, the opening example | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallArithmetic.lean` | the integers of a wall with two spherical simples | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/ThetaWords.lean` | `⊗𝒪(mH)` in Picard rank one; the word `Θ = (- ⊗ 𝒪(H)) ∘ T_𝒪` in each degree | same |
@@ -1199,6 +1205,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Abelian/TorsionTheory/Radical.lean` | the radical as a coreflection: monic counit, existence on Noetherian objects or from coproducts, generators, `Ext¹`, a torsion pair from a potential | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Triangulated/TStructure/HeartAbelian.lean` | the heart of a t-structure is abelian; its short exact sequences are distinguished triangles | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Homology.lean` | the cohomology functor `H⁰` of a t-structure with values in a heart is homological | `CategoryTheory.Triangulated.TStructure` |
+| `CategoryTheory/Triangulated/TStructure/PrefixTower.lean` | the cohomology of a triangle with non-overlapping degrees and of a tower of such triangles, for any homological functor; split short exact sequences in a heart | `CategoryTheory.Functor`, `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Abelian/SerreClass/Additive.lean` | the kernel of a nonnegative additive function is a Serre class; a torsion pair from torsion sequences; a torsion sequence is a coreflection | `CategoryTheory.ObjectProperty`, `CategoryTheory.Abelian.TorsionTheory` |
 | `CategoryTheory/Triangulated/TStructure/Tilting.lean` | the converse of the tilting theorem: a heart between `A` and `A[1]` is a tilt of `A` | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Transport.lean` | reindexing a t-structure; its image under a triangulated equivalence; boundedness of both | `CategoryTheory.Triangulated.TStructure` |
@@ -1214,6 +1221,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Topology/Spectral/ConstructibleCover.lean` | finite and directed covers of a spectral space by constructible sets | `Topology` |
 | `RingTheory/Polynomial/Basic.lean` | multiplication by `X` enlarges every nonzero finite-dimensional subspace of `K[X]` | `Polynomial` |
 | `RingTheory/Polynomial/Chebyshev.lean` | powers under `x² = tx - 1` through Chebyshev polynomials; `2 × 2` Cayley–Hamilton | `Polynomial.Chebyshev`, `Matrix` |
+| `RingTheory/Polynomial/ContactOrder.lean` | the contact order of an element of `k[s]/(s^m)`: kernel and cokernel of multiplication, membership in `(s^j)`, the sum of indicators | `Polynomial.Truncated` |
 | `Combinatorics/Quiver/ChebyshevSeries.lean` | the matrix Chebyshev series, reachability at the graph distance, the Euler characteristic of the bar complex, the Koszul shadow for a simple `Ext` graph and for any `Ext¹` matrix | `Matrix`, `SimpleGraph` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PointMassEstimates.lean` | the inequalities inside Lemma A.1 and the constant `K` | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PointMass.lean` | the point-mass corollary from its inputs (`PointMassHypotheses` extends `MassComparisonHypotheses`) | same |
@@ -1258,6 +1266,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `RepresentationTheory/Quiver/Preprojective/Budget.lean` | extensions, Mukai's inequality, a subrepresentation as an extension, the budget along Hom-orthogonal flags | `Quiver.Preprojective` |
 | `RepresentationTheory/Quiver/Preprojective/Kronecker.lean` | the wall quiver of two stable objects; the Kronecker files as its case without loops; the wall that carries the point, with its loop | `Quiver.Preprojective` |
 | `RepresentationTheory/Quiver/Preprojective/WallModel.lean` | `FormalWallHypotheses`, `RealizationHypotheses` and the realization constructor | `Quiver.Preprojective` |
+| `RepresentationTheory/Quiver/Preprojective/Tripled.lean` | the tripled quiver: its potential and first variation, the critical locus (preprojective relations and commuting loops), nilpotency | `Quiver.Preprojective` |
 | `RepresentationTheory/Quiver/Preprojective/SingleVertex.lean` | the wall of one sphere from real objects: finite-dimensional vector spaces, their subspaces, the realization hypotheses and the formal wall model | `Quiver.Preprojective` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Visibility.lean` | punctures, clear sight lines, the lattice arguments of visibility on the cover, the finite search | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityOnCover.lean` | the lemma "Visibility on the cover" from its inputs | same |
@@ -1296,6 +1305,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/CurveWall.lean` | the charge of the curve wall, its phases, and the parity argument for the tails | same |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/MukaiCharge.lean` | the charge of the curve wall as a Mukai charge and a `GL₂⁺(ℝ)`-translate of an exponential charge | same |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/Braid.lean` | the `A₂` configuration `𝒪_X[1]`, `𝒪_C` on classes: the Artin group acting on the Mukai lattice through the Coxeter group | same |
+| `AlgebraicGeometry/Surface/K3/EllipticWithSection/FramedBraid.lean` | framed multipliers along pure braids of the `A₂` configuration | same |
 | `GroupTheory/Coxeter/ArtinGroup.lean` | the Artin group of a Coxeter matrix, the pure Artin group, braid relations from one conjugation identity per edge | `CoxeterMatrix` |
 | `GroupTheory/Coxeter/GeometricRepresentation.lean` | the reflection representation of `W(ofExt e)`, root-positive words, lengths from a finite root set, explicit longest words of `A_n` | `CoxeterMatrix`, `BilinearForm`, `CoxeterSystem` |
 | `GroupTheory/Coxeter/Deletion.lean` | the first sign change, deletion, positivity of minimal words and the trivial stabilizer, for words of reflections | `BilinearForm` |
@@ -1394,6 +1404,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/HallCharacter.lean` | `HallEvaluationHypotheses`: weighted HN products in a Hall algebra, the character on one-sign sectors, the opposite-sign obstruction |
 | `Triangulated/StabilityCondition/Mass/TwistLadder.lean` | the mass above a cut from any HN filtration; ladder families and `TwistLadderHypotheses`; the twist bound, uniformly in the power for both signs; signed twist words and the several-centre estimate; zero loss and the opening example |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
+| `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |

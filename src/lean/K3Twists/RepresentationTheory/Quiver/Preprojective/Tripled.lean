@@ -41,10 +41,10 @@ namespace Quiver.Preprojective
 
 open Module LinearMap
 
-/-- **The trace pairing is nondegenerate**: a map `X : N → M` of finite-dimensional spaces with
-`tr(f X) = 0` for every `f : M → N` is zero. -/
+/-- **The trace pairing is nondegenerate**: a map `X : N → M`, with `N` finite-dimensional, such
+that `tr(f X) = 0` for every `f : M → N` is zero. -/
 theorem eq_zero_of_forall_trace_comp_eq_zero {k M N : Type*} [Field k] [AddCommGroup M]
-    [Module k M] [FiniteDimensional k M] [AddCommGroup N] [Module k N] [FiniteDimensional k N]
+    [Module k M] [AddCommGroup N] [Module k N] [FiniteDimensional k N]
     (X : N →ₗ[k] M) (h : ∀ f : M →ₗ[k] N, trace k N (f ∘ₗ X) = 0) : X = 0 := by
   refine LinearMap.ext fun w => ?_
   rw [LinearMap.zero_apply, ← Module.forall_dual_apply_eq_zero_iff k]

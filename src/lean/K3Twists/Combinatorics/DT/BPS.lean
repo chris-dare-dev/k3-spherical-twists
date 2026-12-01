@@ -54,12 +54,17 @@ The fields, with their sources:
   Proposition 8.3), and Theorem B there relates the BPS sheaf of the tripled quiver with its
   potential to that of the preprojective algebra. Bozec, Schiffmann and Vasserot show that the
   nilpotent Kac polynomials agree with the Kac polynomials at `q = 1` (arXiv:1701.01797,
-  Proposition 1.2). That the numerical Behrend-weighted form follows from these is not checked
-  here. Only numerical values agree, so the field is never stated motivically.
+  Proposition 1.2). The numerical Behrend-weighted form does not follow from these as stated:
+  they are unframed statements about preprojective stacks, with no potential and no Behrend
+  function. Only numerical values agree (for the Jordan quiver the two Kac polynomials are `q`
+  and `1`, their §1.6.3), so the field is never stated motivically. The localization of the
+  framed series is an unpublished argument: **it has no published proof in the framed form and
+  no human review.**
 * `framed_eq_bps`, **the framed/unframed identity**: that the same series is the multiplier with
   exponents `(w·α) Ω^Q_α` for the nilpotent BPS invariants `Ω^Q` of the tripled quiver (Mozgovoy,
   arXiv:1104.4335, Corollary 4.17 = arXiv:1107.6044, Proposition 2.7, for all modules). Its
-  restriction to the nilpotent Serre subcategory is an adaptation of that statement.
+  restriction to the nilpotent Serre subcategory is an adaptation of that statement and
+  unpublished: **it has no published proof in the framed form and no human review.**
 * `localModel`, **the CY3 local model**. The local numerical BPS invariants `Ω_α` of the
   wall block, the Behrend-weighted invariants of the objects of class `α` on the threefold
   `X × 𝔸¹` supported over the block, equal the nilpotent BPS invariants of the tripled quiver of
@@ -235,15 +240,21 @@ theorem KacData.IsAffine.eval_one_kac_smul {e : σ → σ → ℕ} {K : KacData 
 nilpotent BPS invariants `bpsQ` of its tripled quiver, the framed series `framed w` for each
 framing, the local BPS invariants `Ω` of the block, Mozgovoy's formula localized to the nilpotent
 locus, the framed/unframed identity and the CY3 local model. See the module docstring for the
-sources; the CY3 local model `localModel` has no published proof and no human review. -/
+sources; the fields `framed_eq_kac` and `framed_eq_bps` have no published proof in the framed form
+and the CY3 local model `localModel` has no published proof, and none of the three has a human
+review. -/
 structure BPSHypotheses extends KacData e where
   /-- The nilpotent numerical BPS invariants of the tripled quiver. -/
   bpsQ : (σ →₀ ℕ) → ℤ
   /-- The nilpotent numerical framed series of the tripled quiver, in the geometric variables. -/
   framed : (σ → ℕ) → MvPowerSeries σ ℤ
-  /-- **Mozgovoy's formula, localized to the nilpotent locus.** -/
+  /-- **Mozgovoy's formula, localized to the nilpotent locus.** The localization of the framed
+  series to the nilpotent locus is an unpublished argument: **this statement has no published
+  proof in the framed form and no human review.** -/
   framed_eq_kac : ∀ w, framed w = Z w fun α => -(kac (dimVec α)).eval 1
-  /-- **The framed/unframed identity.** -/
+  /-- **The framed/unframed identity**, restricted to the nilpotent locus. The restriction is an
+  unpublished adaptation: **this statement has no published proof in the framed form and no human
+  review.** -/
   framed_eq_bps : ∀ w, framed w = Z w bpsQ
   /-- The local numerical BPS invariants of the wall block. -/
   Ω : (σ →₀ ℕ) → ℤ
