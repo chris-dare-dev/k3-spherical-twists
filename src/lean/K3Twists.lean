@@ -28,6 +28,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.EulerTwistSystem
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HNTower
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolume
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LetterObstruction
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LineNorms
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PeriodicWitness
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PointMass
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PointMassEstimates
@@ -50,6 +51,7 @@ import K3Twists.Analysis.Convex.IFS
 import K3Twists.Analysis.Convex.ProjectiveCocycle
 import K3Twists.Analysis.Convex.ProjectiveJoin
 import K3Twists.Analysis.Convex.SubSolution
+import K3Twists.Analysis.Convex.TwistCountCone
 import K3Twists.Analysis.Matrix.BipartiteCompression
 import K3Twists.Analysis.Matrix.BipartiteJointSpectralRadius
 import K3Twists.Analysis.Matrix.BlockTriangular
@@ -165,6 +167,7 @@ import K3Twists.GroupTheory.Coxeter.TypeA
 import K3Twists.GroupTheory.GroupAction.CountCocycle
 import K3Twists.GroupTheory.GroupAction.CountCocycle.UnitTest
 import K3Twists.GroupTheory.GroupAction.FillingProfile
+import K3Twists.GroupTheory.GroupAction.FourPointEnvelope
 import K3Twists.GroupTheory.GroupAction.MassComparison
 import K3Twists.GroupTheory.GroupAction.MassComparison.FixedWord
 import K3Twists.GroupTheory.GroupAction.MassGrowth
@@ -173,6 +176,7 @@ import K3Twists.GroupTheory.GroupAction.TwistSystem.Bipartite
 import K3Twists.GroupTheory.GroupAction.TwistSystem.HeaviestEdge
 import K3Twists.GroupTheory.GroupAction.TwistSystem.Orbit
 import K3Twists.GroupTheory.GroupAction.TwistSystem.TightSeed
+import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProduct
 import K3Twists.LinearAlgebra.BilinearForm.Eichler
 import K3Twists.LinearAlgebra.BilinearForm.Gram
 import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
@@ -197,12 +201,14 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl.SeveralFibres.Index
 import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl.SimpleReflection
 import K3Twists.LinearAlgebra.Lattice.Mukai.Basic
 import K3Twists.LinearAlgebra.Lattice.Mukai.CentralCharge
+import K3Twists.LinearAlgebra.Lattice.Mukai.DoublePlaneDeck
 import K3Twists.LinearAlgebra.Lattice.Mukai.Eichler
 import K3Twists.LinearAlgebra.Lattice.Mukai.PeriodRecovery
 import K3Twists.LinearAlgebra.Lattice.Mukai.PhaseGap
 import K3Twists.LinearAlgebra.Lattice.Mukai.PicardRankOne
 import K3Twists.LinearAlgebra.Lattice.Mukai.ProjectiveModel
 import K3Twists.LinearAlgebra.Lattice.Mukai.Reflection
+import K3Twists.LinearAlgebra.Lattice.Mukai.Rotation
 import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
 import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
@@ -211,6 +217,8 @@ import K3Twists.LinearAlgebra.Matrix.Cartan.Determinant
 import K3Twists.LinearAlgebra.Matrix.IsotropicRankTwo
 import K3Twists.LinearAlgebra.Matrix.SignRule
 import K3Twists.LinearAlgebra.Matrix.SingularReduction
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.DeckRepresentation
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TraceGap
 import K3Twists.LinearAlgebra.Matrix.UnitSpectrum
 import K3Twists.LinearAlgebra.Matrix.ZMatrix
 import K3Twists.LinearAlgebra.Matrix.ZMatrix.Integer
@@ -252,5 +260,6 @@ import K3Twists.RingTheory.MvPowerSeries.LowerSet
 import K3Twists.RingTheory.Polynomial.Basic
 import K3Twists.RingTheory.Polynomial.Chebyshev
 import K3Twists.RingTheory.Polynomial.DoublePlaneCubics
+import K3Twists.Topology.MetricSpace.FourPoint
 import K3Twists.Topology.Order.Selection
 import K3Twists.Topology.Spectral.ConstructibleCover
