@@ -46,11 +46,12 @@ category such as `D^b(X)` of a K3 surface with its twist functors. So the tower 
 Convexity needs one more input at each `m`, `TwistTower.OmegaVanishes`: an isomorphism
 `ψ : Hom^*(E, Hom^*(S, F_m) ⊗ S) ≅ Hom^*(E, Hom^*(S, F_{m+1}) ⊗ S)`, raising degrees by one, with
 `ι_{m+1} ∘ ψ ∘ δ_m = 0`. In a 2-Calabi–Yau category it holds whenever `E` is not a shift of
-`F_{m+1}`: `ψ` sends a basis `b_j` of `Hom^*(S, F_m)` to the classes `b̂_j` with `δ_i b̂_j = u δ_{ij}`,
-and the composite is `f ↦ Ω ∘ f` for a class `Ω ∈ Hom²(F_{m+1}, F_{m+1})`, which kills every map
-from an object that is not a shift of `F_{m+1}` by Serre duality and sphericity of `F_{m+1}`. That
-argument comes from the notes, read by two AI readers, with no published proof and no human
-review. When `E` is a shift of `F_{m+1}` the hypothesis `a_{m+1} ≤ g` replaces it
+`F_{m+1}`: `ψ` sends a basis `b_j` of `Hom^*(S, F_m)` to the classes `b̂_j` with
+`δ_i b̂_j = u δ_{ij}`, and the composite is `f ↦ Ω ∘ f` for a class
+`Ω ∈ Hom²(F_{m+1}, F_{m+1})`, which kills every map from an object that is not a shift of
+`F_{m+1}` by Serre duality and sphericity of `F_{m+1}`. That argument comes from the notes, read
+by two AI readers, with no published proof and no human review. When `E` is a shift of `F_{m+1}`
+the hypothesis `a_{m+1} ≤ g` replaces it
 (`TwistTower.endCount_add_startCount_le_of_le`).
 
 ## Main results

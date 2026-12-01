@@ -28,12 +28,12 @@ two-by-two matrix of `W`. If a rectangular matrix `D` (with columns `v_j`) inter
 For `W = T₂T₁T₀` and `W = T₂T₁T₀⁻¹` on a double plane, with the objects `𝒪, 𝒪(H), 𝒪(2H)` and
 `E = T₂(𝒪)` in this order, the towers are the four-by-four matrices `towerOne`, `towerTwo`, the
 two-by-two matrices `deckOne = !![19, -72; 33, -125]`, `deckTwo = !![19, 42; 33, 73]`, and
-`D` has columns `∓(1, 0), (1, 1), (1, 2), (7, 12)` (`intertwinerOne`, `intertwinerTwo`), `ℓ(r, c) = c`
-and `r = (2, 3, 6, 36)`. The certificates are checked by `decide` (`certificate_one`,
-`certificate_two`), and the closed values are `b_n = h(𝒪, W^n 𝒪(2H))`:
+`D` has columns `∓(1, 0), (1, 1), (1, 2), (7, 12)` (`intertwinerOne`, `intertwinerTwo`),
+`ℓ(r, c) = c` and `r = (2, 3, 6, 36)`. The certificates are checked by `decide`
+(`certificate_one`, `certificate_two`), and the closed values are `b_n = h(𝒪, W^n 𝒪(2H))`:
 `6, 651, 69000, 7313349` and `6, 537, 49398, 4544079`, with `b_{n+2} = 106 b_{n+1} - b_n`,
-respectively `b_{n+2} = 92 b_{n+1} - b_n` (`closedValue_one_succ_succ`,
-`closedValue_two_succ_succ`).
+respectively `b_{n+2} = 92 b_{n+1} - b_n` (`closedValueOne_succ_succ`,
+`closedValueTwo_succ_succ`).
 
 ## Status of the fields
 

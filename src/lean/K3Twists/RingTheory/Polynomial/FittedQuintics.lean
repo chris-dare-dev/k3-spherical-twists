@@ -71,7 +71,7 @@ lemma natDegree_monicQuintic [Nontrivial R] : (monicQuintic a₄ a₃ a₂ a₁ 
   unfold monicQuintic
   compute_degree!
 
-lemma monic_monicQuintic [Nontrivial R] : (monicQuintic a₄ a₃ a₂ a₁ a₀).Monic := by
+lemma monic_monicQuintic : (monicQuintic a₄ a₃ a₂ a₁ a₀).Monic := by
   unfold monicQuintic
   monicity!
 

@@ -13,7 +13,8 @@ On an elliptic curve the Euler form is the skew form `χ(E, F) = det(v(E), v(F))
 bundles of degrees `0, 3, 6`, `v_c = (1, 3c)`, and let the free group on three letters act on
 `ℤ²` through the twists `ρ(T_i) v = v - det(v_i, v) v_i` (`DoublePlaneDeck.rep`). With the count
 `h(u, v) = |det(u, v)|` this is a twist system in which **every pair is pure**: the signed count
-`det` moves exactly by the rule of a twist, `det(u, T_i^N v) = det(u, v) - N det(u, v_i) det(v_i, v)`
+`det` moves exactly by the rule of a twist,
+`det(u, T_i^N v) = det(u, v) - N det(u, v_i) det(v_i, v)`
 (`signed_zpow`), so the run bound holds with no hypothesis (`skewRunSystem`).
 
 So the skew model is the consistency model of `RunTwistSystem`: its fields are not contradictory.
