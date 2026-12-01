@@ -44,6 +44,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.RigidWall
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.StratumRootSystem
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.SupportProperty
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.ThetaWords
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Tile
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwistWords
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Visibility
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibilityOnCover
@@ -195,10 +196,12 @@ import K3Twists.GroupTheory.Coxeter.Deletion
 import K3Twists.GroupTheory.Coxeter.GeometricRepresentation
 import K3Twists.GroupTheory.Coxeter.RealRoots
 import K3Twists.GroupTheory.Coxeter.TypeA
+import K3Twists.GroupTheory.FreeGroup.CyclicConjugacy
 import K3Twists.GroupTheory.GroupAction.CountCocycle
 import K3Twists.GroupTheory.GroupAction.CountCocycle.UnitTest
 import K3Twists.GroupTheory.GroupAction.FillingProfile
 import K3Twists.GroupTheory.GroupAction.FourPointEnvelope
+import K3Twists.GroupTheory.GroupAction.FreeTwistGroup
 import K3Twists.GroupTheory.GroupAction.MassComparison
 import K3Twists.GroupTheory.GroupAction.MassComparison.FixedWord
 import K3Twists.GroupTheory.GroupAction.MassComparison.Hempel
