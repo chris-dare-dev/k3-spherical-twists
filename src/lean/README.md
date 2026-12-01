@@ -1291,6 +1291,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Combinatorics/DT/BPS.lean` | the Kac data of a loopless quiver, its value `q + l` at the imaginary roots of a connected affine quiver, and the BPS interface of a wall block: `Ω = -A(1)` from its fields, Weyl descent, `Ω_{nδ} = -(l + 1)` | `Quiver` |
 | `Combinatorics/DT/RootIndicator.lean` | the root indicator at a wall of finite type: `Ω = -1` exactly at norm `-2`, the pair test, vanishing at twice a class | `Quiver` |
 | `Combinatorics/DT/RowSeries.lean` | the row series of a transported point: closed form, alternating class, cycles, transition under the deep reflection, changes of winding origin, normalized limits | `RowSeries` |
+| `Combinatorics/DT/CurveCount.lean` | `LocalCurveCountHypotheses`: the local genus-zero count of an exceptional cycle is the root indicator; the counts are the positive roots, recover the intersection numbers on pairs and equal the local BPS invariants | `Quiver` |
+| `Combinatorics/DT/FrozenFlag.lean` | `FrozenFlagHypotheses`: the flag fibres and Behrend weights of frozen quotients; the frozen coefficients are `1_{j ≤ q}` and sum to the contact order | `Polynomial.Truncated` |
+| `Combinatorics/DT/RowIntegral.lean` | `RowIntegralHypotheses`: a row with `r` summands integrates to `r`, so the framed series is the row series; `MassLimitHypotheses`: the normalized coefficients read by two spherical masses, and the model of exact masses | `RowSeries` |
 | `Combinatorics/Enumerative/PlanePartition.lean` | a verified enumerator of plane partitions as finite lower sets of `ℕ³`; their numbers up to six | `PlanePartition` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/CentralCharge.lean` | central charges, the half-turn of a twist, the opening example | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/ChargeSinh.lean` | `Z_z(δ) = -dr(z - h)(z - h̄)` and `\|Z_z(δ)\| = 2 Im(z) √d sinh d(z, h)` for a root with hole `h`; finitely many roots of bounded charge | `AlgebraicGeometry.K3.PicardRankOne` |
@@ -1325,6 +1328,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/TStructure/HeartAbelian.lean` | the heart of a t-structure is abelian; its short exact sequences are distinguished triangles | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Homology.lean` | the cohomology functor `H⁰` of a t-structure with values in a heart is homological | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/PrefixTower.lean` | the cohomology of a triangle with non-overlapping degrees and of a tower of such triangles, for any homological functor; split short exact sequences in a heart | `CategoryTheory.Functor`, `CategoryTheory.Triangulated.TStructure` |
+| `CategoryTheory/Triangulated/TStructure/StaircaseTower.lean` | the cohomology of a tower whose cones live in two consecutive degrees: split rows when `Ext¹` vanishes; `Ext¹` vanishing in a heart from `Hom(X₃, X₁⟦1⟧) = 0` | `CategoryTheory`, `CategoryTheory.Functor`, `CategoryTheory.Triangulated.TStructure` |
+| `CategoryTheory/Triangulated/TStructure/TwistWordRows.lean` | `TwistWordRowHypotheses`: the comparison triangles of the prefixes of `z^k T₂^m` on a point and the `Ext¹` vanishings; the row table of its cohomology and its charges, the row rule of `RowSeries` | `CategoryTheory.Triangulated` |
 | `CategoryTheory/Abelian/SerreClass/Additive.lean` | the kernel of a nonnegative additive function is a Serre class; a torsion pair from torsion sequences; a torsion sequence is a coreflection | `CategoryTheory.ObjectProperty`, `CategoryTheory.Abelian.TorsionTheory` |
 | `CategoryTheory/Triangulated/TStructure/Tilting.lean` | the converse of the tilting theorem: a heart between `A` and `A[1]` is a tilt of `A` | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Transport.lean` | reindexing a t-structure; its image under a triangulated equivalence; boundedness of both | `CategoryTheory.Triangulated.TStructure` |
@@ -1451,6 +1456,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/LengthZeroGroup.lean` | the length-zero group `ℤ/2` and the Coxeter group `Ã₁` of the curve wall | same |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/Semidirect.lean` | `W ⋉ Λ` of the curve wall as the infinite dihedral group, its quotient `ℤ/2`, the kernel `E(ℤH)` | same |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/BPS.lean` | the BPS interface of the curve wall from its `Ext`-quiver and the Kac polynomials of that quiver; the wall is affine with `l = 1` | same |
+| `AlgebraicGeometry/Surface/K3/EllipticWithSection/CurveCount.lean` | the local curve counts of the section, an `A₁` configuration computed from the lattice | same |
 | `RingTheory/IntegralClosure/Away.lean` | integrality over `ℤ[1/N]`, integrally closed; the arithmetic core of the S-unit theorem | root |
 | `RingTheory/IntegralClosure/Specialization.lean` | one `N` for a finitely generated subring of a field of characteristic zero, by Zariski's lemma and lying over | root |
 | `LinearAlgebra/Matrix/UnitSpectrum.lean` | eigenvalues integral over the entries, inverse moduli, the unit test | `Matrix` |
@@ -1545,6 +1551,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistCone.lean` | the mass of a twist with an arbitrary centre: `\|m(F) - N m(Λ)\| ≤ m(E)` for a cone that is a sum of shifts of `Λ` |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
+| `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |
