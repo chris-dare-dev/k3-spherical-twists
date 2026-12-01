@@ -5,6 +5,7 @@ Released under the MIT license.
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PhaseSemigroup
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.Orthogonal
+import K3Twists.LinearAlgebra.Lattice.Mukai.GeometricChamber
 import K3Twists.LinearAlgebra.Lattice.Mukai.MixedDegree
 import K3TwistsTest.BudgetModel
 
@@ -19,6 +20,9 @@ import K3TwistsTest.BudgetModel
   objects, which needs `D^b(X)` of a K3 surface.
 * **Picard rank one**: the middle case of the isotropic criterion is empty, checked on the point
   class and the structure sheaf; the class `(1, 0, 1)` pairs to `-1` with the point class.
+* **The walls of the geometric chamber** on `ℤ ⊕ ℤ ⊕ ℤ` with `C² = -2`: at type `C` the point class
+  is `(0, C, 2) + (0, -C, -1)`, two roots orthogonal to it; at type `A` with `δ = (2, 0, 1)`, the
+  point class is `2δ + s_δ(pt)`.
 * **The splitting of `κ^⊥` in the hyperbolic plane**: in `ℤ²` with Gram matrix
   `[[0, 1], [1, 0]]` and `κ = (1, 1)`, `N_κ` is spanned by `(1, -1)` of square `-2`, a
   nondegenerate sublattice, so `N_κ ∩ M_κ = 0`.
@@ -77,6 +81,32 @@ example : pairing (1 : ℤ) (point : MukaiVector ℤ) ⟨1, 0, 1⟩ = -1 := by
   simp [pairing, point]
 
 end RankOne
+
+/-! ### The walls of the geometric chamber -/
+
+section Walls
+
+open Mukai
+
+/-- The form `-2xy` on `ℤ`, so that `C = 1` has `C² = -2`. -/
+def curveForm : ℤ →ₗ[ℤ] ℤ →ₗ[ℤ] ℤ := (-2 : ℤ) • LinearMap.mul ℤ ℤ
+
+lemma curveForm_apply (x y : ℤ) : curveForm x y = -2 * x * y := by
+  simp [curveForm]; ring
+
+/-- Type `C`: `pt = (0, C, 2) + (0, -C, -1)`, two roots. -/
+example : (corankUnit : MukaiLattice ℤ ℤ) = (0, 1, 0 + 2) + (0, -1, -0 - 1) ∧
+    IsSpherical curveForm ((0, 1, 0 + 2) : MukaiLattice ℤ ℤ) ∧
+    IsSpherical curveForm ((0, -1, -0 - 1) : MukaiLattice ℤ ℤ) :=
+  ⟨corankUnit_eq_add 1 0, isSpherical_curveClass _ (by simp [curveForm_apply]) _,
+    isSpherical_curveClass _ (by simp [curveForm_apply]) _⟩
+
+/-- Type `A`: `pt = 2δ + s_δ(pt)` for `δ = (2, 0, 1)`. -/
+example : (corankUnit : MukaiLattice ℤ ℤ) =
+    (2 : ℤ) • ((2, 0, 1) : MukaiLattice ℤ ℤ) + reflect curveForm (2, 0, 1) corankUnit :=
+  corankUnit_eq_smul_add_reflect curveForm (2, 0, 1)
+
+end Walls
 
 /-! ### The splitting of `κ^⊥` in the hyperbolic plane -/
 

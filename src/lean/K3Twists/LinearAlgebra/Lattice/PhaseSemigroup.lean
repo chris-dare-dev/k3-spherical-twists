@@ -40,6 +40,9 @@ arguments use; `PhaseCone.of_period` proves them from such a real model:
   `v = (δ - kv) + ((k + 1)v - δ)` is a sum of two roots of the phase for `k = ⌊ℓ(δ)/ℓ(v)⌋`.
   Conversely in a decomposition `B(v, ·)` is nonnegative on every summand and positive on
   roots, so every summand is a positive multiple of `v`.
+* `not_isDecomposable_of_near`: **near a period with one vanishing root `±δ`, the root `δ` is
+  indecomposable** once its charge is small: by the punctured support bound every other generator
+  of its phase has charge bounded below.
 * `pairing_pos_of_mem_closure`: **it is enough to test on the roots of a generating set.** If
   `B(v, ·) > 0` on the roots of a set `S` of generators, then `B(v, x) > 0` for every class of
   negative square in the closure of `S`; the elements of nonnegative square of the forward cone
@@ -645,5 +648,110 @@ theorem PhaseCone.of_period (BV : LinearMap.BilinForm ℝ V) (hBV : ∀ x y, BV 
       exact absurd (by exact_mod_cast hww) (not_le.mpr this)
 
 end Period
+
+/-! ### Near a period with one vanishing root -/
+
+section Node
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- The generators of the phase of `δ` for a real charge `Z` on a set of classes `Γ`: the classes
+of square at least `-2` whose charge is a positive multiple of `Z(δ)`. -/
+def realPhaseGen (B : LinearMap.BilinForm ℝ V) (Γ : Set V) (Z : V →L[ℝ] ℂ) (δ : V) : Set V :=
+  {v | v ∈ Γ ∧ -2 ≤ B v v ∧ ∃ t : ℝ, 0 < t ∧ Z v = t * Z δ}
+
+omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
+/-- A set of classes with finitely many points in every ball has a positive lower bound on the
+norms of its nonzero points. -/
+lemma exists_pos_le_norm {Γ : Set V} (hΓ : ∀ R : ℝ, {v | v ∈ Γ ∧ ‖v‖ ≤ R}.Finite) :
+    ∃ m : ℝ, 0 < m ∧ ∀ v ∈ Γ, v ≠ 0 → m ≤ ‖v‖ := by
+  set F := {v | v ∈ Γ ∧ ‖v‖ ≤ 1} \ {0}
+  have hF : F.Finite := (hΓ 1).subset Set.sdiff_subset
+  by_cases hne : F.Nonempty
+  · obtain ⟨v₀, hv₀, hmin⟩ := Set.exists_min_image F (fun v => ‖v‖) hF hne
+    have hv₀0 : v₀ ≠ 0 := hv₀.2
+    refine ⟨min 1 ‖v₀‖, lt_min one_pos (norm_pos_iff.mpr hv₀0), fun v hv hv0 => ?_⟩
+    by_cases h1 : ‖v‖ ≤ 1
+    · exact (min_le_right _ _).trans (hmin v ⟨⟨hv, h1⟩, hv0⟩)
+    · exact (min_le_left _ _).trans (le_of_not_ge h1)
+  · refine ⟨1, one_pos, fun v hv hv0 => ?_⟩
+    by_contra h1
+    exact hne ⟨v, ⟨hv, (not_le.mp h1).le⟩, hv0⟩
+
+/-- **Near a period with one vanishing root, the root is indecomposable.** Let `B` be negative
+definite on the kernel of a charge `Z₀`, let the classes `Γ` have finitely many points in every
+ball, and let the only classes of `Γ` of square at least `-2` in the kernel of `Z₀` be `0` and
+`±δ`. There are `η, c > 0` such that for every charge `Z` with `‖Z - Z₀‖ < η` and
+`0 < ‖Z(δ)‖ < c`, `δ` is not a sum of two elements of the closure of its phase: every other
+generator has charge at least `c`, so in a decomposition every generator is `δ`. -/
+theorem not_isDecomposable_of_near (B : LinearMap.BilinForm ℝ V) (Z₀ : V →L[ℝ] ℂ)
+    (hB : ∀ v, Z₀ v = 0 → v ≠ 0 → B v v < 0) {Γ : Set V}
+    (hΓ : ∀ R : ℝ, {v | v ∈ Γ ∧ ‖v‖ ≤ R}.Finite) {δ : V}
+    (hker : ∀ v ∈ Γ, Z₀ v = 0 → -2 ≤ B v v → v = δ ∨ v = -δ ∨ v = 0) :
+    ∃ η > 0, ∃ c > 0, ∀ Z : V →L[ℝ] ℂ, ‖Z - Z₀‖ < η → 0 < ‖Z δ‖ → ‖Z δ‖ < c →
+      ¬IsDecomposable (realPhaseGen B Γ Z δ) δ := by
+  obtain ⟨η, hη, K, hK⟩ := Mukai.exists_punctured_supportBound B Z₀ hB hΓ
+  obtain ⟨m, hm, hmin⟩ := exists_pos_le_norm hΓ
+  refine ⟨η, hη, m / max K 1, div_pos hm (lt_max_of_lt_right one_pos), ?_⟩
+  intro Z hZ hpos hlt ⟨a, ha, b, hb, hab⟩
+  have hZδ : Z δ ≠ 0 := norm_pos_iff.mp hpos
+  have hK1 : 0 < max K 1 := lt_max_of_lt_right one_pos
+  -- every generator has charge `t Z(δ)` with `t ≥ 1`
+  have hgen : ∀ g ∈ realPhaseGen B Γ Z δ, ∃ t : ℝ, 1 ≤ t ∧ Z g = t * Z δ := by
+    rintro g ⟨hgΓ, hgg, t, ht, hgZ⟩
+    refine ⟨t, ?_, hgZ⟩
+    by_cases h0 : Z₀ g = 0
+    · rcases hker g hgΓ h0 hgg with rfl | rfl | rfl
+      · have : ((1 - t : ℝ) : ℂ) * Z g = 0 := by push_cast; linear_combination hgZ
+        rcases mul_eq_zero.mp this with h | h
+        · have := Complex.ofReal_eq_zero.mp h; linarith
+        · exact absurd h hZδ
+      · exfalso
+        have : ((1 + t : ℝ) : ℂ) * Z δ = 0 := by
+          push_cast; rw [map_neg] at hgZ; linear_combination -hgZ
+        rcases mul_eq_zero.mp this with h | h
+        · have := Complex.ofReal_eq_zero.mp h; linarith
+        · exact hZδ h
+      · exfalso
+        rw [map_zero] at hgZ
+        rcases mul_eq_zero.mp hgZ.symm with h | h
+        · exact ht.ne' (by exact_mod_cast h)
+        · exact hZδ h
+    · -- a class off the kernel has charge at least `c > ‖Z(δ)‖`
+      have hg0 : g ≠ 0 := by rintro rfl; exact h0 (map_zero _)
+      have h1 := hK Z hZ g hgΓ hgg h0
+      have h2 := hmin g hgΓ hg0
+      have h3 : m / max K 1 ≤ ‖Z g‖ := by
+        rw [div_le_iff₀ hK1]
+        calc m ≤ ‖g‖ := h2
+          _ ≤ K * ‖Z g‖ := h1
+          _ ≤ max K 1 * ‖Z g‖ := mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
+          _ = ‖Z g‖ * max K 1 := mul_comm _ _
+      have hnorm : ‖Z g‖ = t * ‖Z δ‖ := by
+        rw [hgZ, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le]
+      by_contra hlt1
+      push Not at hlt1
+      have : t * ‖Z δ‖ < ‖Z δ‖ := by nlinarith
+      linarith
+  have key : ∀ x ∈ AddSubsemigroup.closure (realPhaseGen B Γ Z δ),
+      ∃ t : ℝ, 1 ≤ t ∧ Z x = t * Z δ := by
+    intro x hx
+    induction hx using AddSubsemigroup.closure_induction with
+    | mem g hg => exact hgen g hg
+    | add x y _ _ ihx ihy =>
+      obtain ⟨t₁, h₁, hx⟩ := ihx
+      obtain ⟨t₂, h₂, hy⟩ := ihy
+      exact ⟨t₁ + t₂, by linarith, by rw [map_add, hx, hy]; push_cast; ring⟩
+  obtain ⟨t₁, h₁, hx⟩ := key a ha
+  obtain ⟨t₂, h₂, hy⟩ := key b hb
+  have : ((t₁ + t₂ - 1 : ℝ) : ℂ) * Z δ = 0 := by
+    have e := congrArg Z hab
+    rw [map_add, hx, hy] at e
+    push_cast; linear_combination -e
+  rcases mul_eq_zero.mp this with h | h
+  · have := Complex.ofReal_eq_zero.mp h; linarith
+  · exact hZδ h
+
+end Node
 
 end PhaseSemigroup

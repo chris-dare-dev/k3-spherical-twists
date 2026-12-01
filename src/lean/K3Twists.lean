@@ -202,6 +202,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl.SimpleReflection
 import K3Twists.LinearAlgebra.Lattice.Mukai.Basic
 import K3Twists.LinearAlgebra.Lattice.Mukai.CentralCharge
 import K3Twists.LinearAlgebra.Lattice.Mukai.Eichler
+import K3Twists.LinearAlgebra.Lattice.Mukai.GeometricChamber
 import K3Twists.LinearAlgebra.Lattice.Mukai.MixedDegree
 import K3Twists.LinearAlgebra.Lattice.Mukai.PeriodRecovery
 import K3Twists.LinearAlgebra.Lattice.Mukai.PhaseGap
