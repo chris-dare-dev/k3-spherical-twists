@@ -375,7 +375,10 @@ end WallPath
 `SplitTowerHypotheses`, except that every path is a path of named walls (`WallPath`), whose Gram
 matrices are those of the stable spheres of each wall, and that anisotropy is not a field: it is a
 property of the walls, a hypothesis of `WallTowerHypotheses.tower`, proved in Picard rank one
-(`AlgebraicGeometry.K3.PicardRankOne.WallTowerHypotheses.tower_of_rankOne`). -/
+(`AlgebraicGeometry.K3.PicardRankOne.WallTowerHypotheses.tower_of_rankOne`), and over every
+lattice of signature `(2, 1)` (`WallTowerHypotheses.tower_of_signatureTwoOne`). The object
+`point` may be any nonzero object with `e = 2` stable at the anchor; on a K3 surface it is a
+skyscraper sheaf `𝒪_x`. -/
 structure WallTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [HasShift C ℤ]
     [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
     {Λ : Type u'} [AddCommGroup Λ] (q : LinearMap.BilinForm ℤ Λ) (v : K₀ C →+ Λ) where
@@ -387,7 +390,8 @@ structure WallTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [H
   spherical : Slicing C → ObjectProperty C
   /-- The slice fields. -/
   slice : SliceFields budget carrier spherical
-  /-- The skyscraper sheaf `P = 𝒪_x`. -/
+  /-- An object `P` with `e(P) = 2`, stable at the anchor; on a K3 surface, the skyscraper sheaf
+  `𝒪_x`. The proofs use only `e(P) = 2` and the fields below. -/
   point : C
   /-- The letters, exact autoequivalences. -/
   letter : ℕ → WeakStabilityCondition.StabilityCondition.GroupAction.TriEquiv C
@@ -397,16 +401,16 @@ structure WallTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [H
   anchor : Slicing C
   /-- The slicing of the target stability condition `σ`. -/
   target : Slicing C
-  /-- `e(𝒪_x) = 2`. -/
+  /-- `e(P) = 2`. -/
   e_point : budget.e point = 2
   /-- An exact autoequivalence preserves `Ext¹(E, E)`. -/
   e_letter : ∀ j E, budget.e ((letter j).e.functor.obj E) = budget.e E
-  /-- `𝒪_x ≠ 0`. -/
+  /-- `P ≠ 0`. -/
   point_nonzero : ¬IsZero point
-  /-- `𝒪_x` is stable at the geometric anchor (Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2
-  and Lemma 6.7). -/
+  /-- `P` is stable at the anchor. For `P = 𝒪_x` at a geometric anchor on a K3 surface of Picard
+  rank one this is Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2 and Lemma 6.7). -/
   point_semistable : ∃ φ, anchor.P φ point
-  /-- A stable `𝒪_x` is its own single constituent, isotropic. -/
+  /-- A stable `P` is its own single constituent, isotropic. -/
   carrier_point : carrier anchor point
   /-- A letter sends a carrier at `s` to a carrier at `V s` (Bridgeland, arXiv:math/0212237,
   §8). -/

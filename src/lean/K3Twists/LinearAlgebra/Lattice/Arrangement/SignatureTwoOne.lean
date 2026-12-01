@@ -32,6 +32,18 @@ coordinates:
   one open ray pair to more than `2`, so their span has no nonzero rational isotropic vector
   (`Quiver.Kronecker.no_null_vector`) when the pairing is an integer.
 
+* `Mukai.mul_apply_self_le_sq`, `Mukai.sq_eq_mul_apply_self_iff`: **reverse Cauchy–Schwarz**,
+  `B(v, v) B(w, w) ≤ B(v, w)²` for `B(v, v) < 0`, with equality only on the line of `v`
+  (Bayer–Bridgeland, arXiv:1310.8266, Lemma 3.2).
+* `Mukai.apply_ne_zero_of_nonpos`, `Mukai.apply_nonpos_of_same_half`,
+  `Mukai.apply_self_add_nonpos_of_same_half`: **the closed negative cone without `0` has exactly
+  two halves**, `B(v₀, ·) < 0` and `B(v₀, ·) > 0` for any `v₀` of negative square; each is a
+  convex cone, two of its vectors pair nonpositively, and negatively when one has negative square.
+  The halves are named by a reference vector, with no coordinates.
+* `Mukai.SignatureTwoOneModel`: **a real model of signature `(2, 1)`** of an integral form `q`
+  on `Λ`, an additive `ι : Λ → V` with `B(ι x, ι y) = q(x, y)`; its classes of square `-2` with
+  pairing `2` map to opposite roots, and otherwise pair to at least `3` in absolute value.
+
 All of these fail with two negative directions: in signature `(2, 2)` the roots `s` and `t` of an
 `A₁ × A₁` or an `A₂` pair to `0` or `±1`, and the roots `s` and `t = s + u` with `u` isotropic and
 orthogonal to `s` pair to `-2` without being opposite.
@@ -261,13 +273,13 @@ section Roots
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
-/-- **In signature `(2, 1)` a nonzero isotropic vector is orthogonal to no vector of negative
-square.** If `B(w, w) < 0`, `B(u, u) = 0` and `B(w, u) = 0`, then `B` is negative semidefinite
-on the span of `w` and `u`; a positive-definite plane meets that span, so it is a line and
-`u = 0`. -/
-theorem eq_zero_of_isotropic_of_orthogonal (B : LinearMap.BilinForm ℝ V)
+/-- **In signature `(2, 1)` no nonzero vector of nonpositive square is orthogonal to a vector of
+negative square.** If `B(w, w) < 0`, `B(u, u) ≤ 0` and `B(w, u) = 0`, then `B` is negative
+semidefinite on the span of `w` and `u`; a positive-definite plane meets that span, so it is a
+line and `u = 0`. -/
+theorem eq_zero_of_nonpos_of_orthogonal (B : LinearMap.BilinForm ℝ V)
     (hB : ∀ x y, B x y = B y x) (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2)
-    {u w : V} (hu : B u u = 0) (hw : B w w < 0) (hwu : B w u = 0) : u = 0 := by
+    {u w : V} (hu : B u u ≤ 0) (hw : B w w < 0) (hwu : B w u = 0) : u = 0 := by
   by_contra hu0
   have hli : LinearIndependent ℝ ![w, u] := by
     rw [LinearIndependent.pair_iff]
@@ -286,11 +298,179 @@ theorem eq_zero_of_isotropic_of_orthogonal (B : LinearMap.BilinForm ℝ V)
     intro x hx
     obtain ⟨a, b, rfl⟩ := Submodule.mem_span_pair.mp hx
     simp only [LinearMap.BilinMap.toQuadraticMap_apply, map_add, map_smul, LinearMap.add_apply,
-      LinearMap.smul_apply, smul_eq_mul, hB u w, hwu, hu]
-    nlinarith [sq_nonneg a]
+      LinearMap.smul_apply, smul_eq_mul, hB u w, hwu]
+    nlinarith [sq_nonneg a, sq_nonneg b, mul_nonneg (sq_nonneg b) (neg_nonneg.mpr hu)]
   have := QuadraticForm.sigPos_add_finrank_le_of_nonpos hnonpos
   rw [hsig, hdim, hV] at this
   omega
+
+/-- **In signature `(2, 1)` a nonzero isotropic vector is orthogonal to no vector of negative
+square.** -/
+theorem eq_zero_of_isotropic_of_orthogonal (B : LinearMap.BilinForm ℝ V)
+    (hB : ∀ x y, B x y = B y x) (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2)
+    {u w : V} (hu : B u u = 0) (hw : B w w < 0) (hwu : B w u = 0) : u = 0 :=
+  eq_zero_of_nonpos_of_orthogonal B hB hV hsig hu.le hw hwu
+
+/-- **The orthogonal complement of a vector of negative square is positive definite** in
+signature `(2, 1)`. -/
+theorem pos_of_orthogonal_of_neg (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {u w : V} (hw : B w w < 0)
+    (hwu : B w u = 0) (hu0 : u ≠ 0) : 0 < B u u := by
+  by_contra h
+  exact hu0 (eq_zero_of_nonpos_of_orthogonal B hB hV hsig (not_lt.mp h) hw hwu)
+
+omit [FiniteDimensional ℝ V] in
+/-- The decomposition `w = tv + u` with `u ⊥ v`, for `B(v, v) ≠ 0`:
+`B(v, v) B(w, w) = B(v, w)² + B(v, v) B(u, u)`. -/
+theorem mul_apply_self_eq (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x) {v w : V}
+    (hv : B v v ≠ 0) :
+    B v (w - (B v w / B v v) • v) = 0 ∧
+      B v v * B w w = B v w ^ 2 +
+        B v v * B (w - (B v w / B v v) • v) (w - (B v w / B v v) • v) := by
+  constructor
+  · simp only [map_sub, map_smul, smul_eq_mul]
+    field_simp
+    ring
+  · simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul,
+      hB w v]
+    field_simp
+    ring
+
+/-- **Reverse Cauchy–Schwarz** in signature `(2, 1)` (Bayer–Bridgeland, arXiv:1310.8266,
+Lemma 3.2, in the coordinates of a K3 surface of Picard rank one): if `B(v, v) < 0`, then
+`B(v, v) B(w, w) ≤ B(v, w)²`. -/
+theorem mul_apply_self_le_sq (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {v : V} (hv : B v v < 0)
+    (w : V) : B v v * B w w ≤ B v w ^ 2 := by
+  obtain ⟨horth, heq⟩ := mul_apply_self_eq B hB (w := w) hv.ne
+  set u := w - (B v w / B v v) • v
+  rw [heq]
+  rcases eq_or_ne u 0 with hu | hu
+  · rw [hu]; simp
+  · have := pos_of_orthogonal_of_neg B hB hV hsig hv horth hu
+    nlinarith
+
+/-- **The equality case of reverse Cauchy–Schwarz**: for `B(v, v) < 0`,
+`B(v, w)² = B(v, v) B(w, w)` exactly when `w` lies on the line of `v`. -/
+theorem sq_eq_mul_apply_self_iff (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {v : V} (hv : B v v < 0)
+    (w : V) : B v w ^ 2 = B v v * B w w ↔ ∃ c : ℝ, w = c • v := by
+  obtain ⟨horth, heq⟩ := mul_apply_self_eq B hB (w := w) hv.ne
+  constructor
+  · intro h
+    refine ⟨B v w / B v v, ?_⟩
+    have hu : B (w - (B v w / B v v) • v) (w - (B v w / B v v) • v) = 0 := by
+      rw [h] at heq
+      have := mul_eq_zero.mp (by linarith : B v v * B (w - (B v w / B v v) • v)
+        (w - (B v w / B v v) • v) = 0)
+      exact this.resolve_left hv.ne
+    exact sub_eq_zero.mp (eq_zero_of_isotropic_of_orthogonal B hB hV hsig hu hv horth)
+  · rintro ⟨c, rfl⟩
+    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    ring
+
+/-- **A nonzero vector of the closed negative cone pairs nontrivially with every vector of
+negative square** in signature `(2, 1)`. So, for a fixed `v₀` with `B(v₀, v₀) < 0`, the closed
+negative cone without `0` is the disjoint union of its two halves `B(v₀, ·) < 0` and
+`B(v₀, ·) > 0`. -/
+theorem apply_ne_zero_of_nonpos (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {v w : V} (hv : B v v < 0)
+    (hw : B w w ≤ 0) (hw0 : w ≠ 0) : B v w ≠ 0 := fun h =>
+  hw0 (eq_zero_of_nonpos_of_orthogonal B hB hV hsig hw hv h)
+
+/-- **Two vectors of one half of the closed negative cone pair nonpositively, and negatively if
+one of them has negative square** (Bayer–Bridgeland, arXiv:1310.8266, Lemma 3.2, where the half
+is named by the sign of the rank). The half is named by a reference vector `v₀` of negative
+square: `B(v₀, v) < 0` and `B(v₀, w) < 0`. With `v = av₀ + u`, `w = a'v₀ + u'` and `u, u' ⊥ v₀`,
+`a, a' > 0`, the bounds `B(u, u) ≤ a²N`, `B(u', u') ≤ a'²N` for `N = -B(v₀, v₀)` and
+Cauchy–Schwarz on the positive-definite plane `v₀^⊥` give `B(u, u') ≤ aa'N`. False in signature
+`(2, 2)`, where the negative cone is connected. -/
+theorem apply_nonpos_of_same_half (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {v₀ v w : V}
+    (hv₀ : B v₀ v₀ < 0) (hv : B v v ≤ 0) (hw : B w w ≤ 0) (hv₀v : B v₀ v < 0)
+    (hv₀w : B v₀ w < 0) : B v w ≤ 0 ∧ (B v v < 0 → B v w < 0) := by
+  obtain ⟨hu, hvdec⟩ := mul_apply_self_eq B hB (w := v) hv₀.ne
+  obtain ⟨hu', hwdec⟩ := mul_apply_self_eq B hB (w := w) hv₀.ne
+  set a := B v₀ v / B v₀ v₀
+  set a' := B v₀ w / B v₀ v₀
+  set u := v - a • v₀
+  set u' := w - a' • v₀
+  have ha : 0 < a := div_pos_of_neg_of_neg hv₀v hv₀
+  have ha' : 0 < a' := div_pos_of_neg_of_neg hv₀w hv₀
+  have hne : B v₀ v₀ ≠ 0 := hv₀.ne
+  have hN : B v₀ v₀ * a = B v₀ v := by simp only [a]; field_simp
+  have hN' : B v₀ v₀ * a' = B v₀ w := by simp only [a']; field_simp
+  -- `B` is positive semidefinite on `v₀^⊥`
+  let K : Submodule ℝ V := LinearMap.ker (B v₀)
+  have hK : ∀ x : K, 0 ≤ B.restrict K x x := fun x => by
+    rcases eq_or_ne (x : V) 0 with h0 | h0
+    · simp [LinearMap.BilinForm.restrict_apply, h0]
+    · exact (pos_of_orthogonal_of_neg B hB hV hsig hv₀ x.2 h0).le
+  have hCS := LinearMap.BilinForm.apply_mul_apply_le_of_forall_zero_le (B.restrict K) hK
+    ⟨u, hu⟩ ⟨u', hu'⟩
+  simp only [LinearMap.BilinForm.restrict_apply, LinearMap.domRestrict_apply] at hCS
+  rw [hB u' u] at hCS
+  have huu : 0 ≤ B u u := hK ⟨u, hu⟩
+  have hu'u' : 0 ≤ B u' u' := hK ⟨u', hu'⟩
+  have hvw : B v w = a * a' * B v₀ v₀ + B u u' := by
+    have e1 : v = a • v₀ + u := by simp [u]
+    have e2 : w = a' • v₀ + u' := by simp [u']
+    have hu1 : B v₀ u = 0 := hu
+    have hu1' : B v₀ u' = 0 := hu'
+    rw [e1, e2]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
+      hu1', hB u v₀, hu1]
+    ring
+  -- `B(v, v) = a² B(v₀, v₀) + B(u, u)`
+  have hvv : B v v = a ^ 2 * B v₀ v₀ + B u u := by
+    have e : B v₀ v₀ * B v v = B v₀ v₀ * (a ^ 2 * B v₀ v₀ + B u u) := by
+      rw [hvdec, ← hN]; ring
+    exact mul_left_cancel₀ hv₀.ne e
+  have hww : B w w = a' ^ 2 * B v₀ v₀ + B u' u' := by
+    have e : B v₀ v₀ * B w w = B v₀ v₀ * (a' ^ 2 * B v₀ v₀ + B u' u') := by
+      rw [hwdec, ← hN']; ring
+    exact mul_left_cancel₀ hv₀.ne e
+  set N := -B v₀ v₀
+  have hN0 : 0 < N := by simp only [N]; linarith
+  have h1 : B u u ≤ a ^ 2 * N := by simp only [N]; nlinarith
+  have h2 : B u' u' ≤ a' ^ 2 * N := by simp only [N]; nlinarith
+  have hprod : B u u * B u' u' ≤ (a * a' * N) ^ 2 := by
+    calc B u u * B u' u' ≤ (a ^ 2 * N) * (a' ^ 2 * N) :=
+          mul_le_mul h1 h2 hu'u' (by positivity)
+      _ = (a * a' * N) ^ 2 := by ring
+  have hcs : B u u' ≤ a * a' * N := by
+    have : B u u' ^ 2 ≤ (a * a' * N) ^ 2 := by rw [sq]; exact hCS.trans hprod
+    exact abs_le_of_sq_le_sq' this (by positivity) |>.2
+  have hNe : a * a' * N = -(a * a' * B v₀ v₀) := by simp only [N]; ring
+  refine ⟨by rw [hvw]; linarith, fun hvneg => ?_⟩
+  have h1' : B u u < a ^ 2 * N := by simp only [N]; nlinarith
+  rw [hvw]
+  rcases eq_or_lt_of_le hu'u' with h0 | hpos
+  · have hu'0 : u' = 0 := by
+      by_contra hne
+      exact (pos_of_orthogonal_of_neg B hB hV hsig hv₀ hu' hne).ne h0
+    rw [hu'0, map_zero]
+    have : 0 < a * a' := mul_pos ha ha'
+    nlinarith
+  · have hlt : B u u * B u' u' < (a * a' * N) ^ 2 := by
+      calc B u u * B u' u' < (a ^ 2 * N) * B u' u' := mul_lt_mul_of_pos_right h1' hpos
+        _ ≤ (a ^ 2 * N) * (a' ^ 2 * N) := mul_le_mul_of_nonneg_left h2 (by positivity)
+        _ = (a * a' * N) ^ 2 := by ring
+    have : B u u' ^ 2 < (a * a' * N) ^ 2 := by rw [sq]; exact lt_of_le_of_lt hCS hlt
+    have := abs_lt_of_sq_lt_sq' this (by positivity) |>.2
+    linarith
+
+/-- **Each half of the closed negative cone is closed under addition** in signature `(2, 1)`, so
+it is a convex cone; with `apply_ne_zero_of_nonpos`, the closed negative cone without `0` has
+exactly these two convex halves. -/
+theorem apply_self_add_nonpos_of_same_half (B : LinearMap.BilinForm ℝ V)
+    (hB : ∀ x y, B x y = B y x) (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2)
+    {v₀ v w : V} (hv₀ : B v₀ v₀ < 0) (hv : B v v ≤ 0) (hw : B w w ≤ 0) (hv₀v : B v₀ v < 0)
+    (hv₀w : B v₀ w < 0) : B (v + w) (v + w) ≤ 0 ∧ B v₀ (v + w) < 0 := by
+  have h := (apply_nonpos_of_same_half B hB hV hsig hv₀ hv hw hv₀v hv₀w).1
+  refine ⟨?_, by rw [map_add]; linarith⟩
+  simp only [map_add, LinearMap.add_apply, hB w v]
+  linarith
 
 /-- **Two roots of pairing two are opposite** in signature `(2, 1)`: `s + t` is isotropic and
 orthogonal to the root `s`, so it vanishes. False in signature `(2, 2)`. -/

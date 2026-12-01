@@ -473,7 +473,8 @@ subadditivity `m(B) ≤ m(A) + m(C)` on triangles (Ikeda, arXiv:1612.00995, Prop
 | Intersecting ordinary walls on a ball: if the class norm has finitely many classes in every ball, each object has a radius `ε` around `σ` within which its `τ`-HN filtration is assembled by homotopy pullback from `τ`-HN filtrations of its `σ`-HN factors `B_k`, computed in the `P_σ(φ_k)`; the first step of each is the maximal destabilizer of the rotated charge on the subobjects of `B_k` | `StabilitySpaceHypotheses.exists_forall_dist_lt_hnFiltration`, `PreStabilityCondition.WithClassMap.exists_hnFiltration_of_isPhaseGap`, `PreStabilityCondition.WithClassMap.isMaxDestabilizer_subobjectOfTriangle`, `PreStabilityCondition.WithClassMap.exists_chain_one_eq_of_isPhaseGap` |
 
 No field has an instance from real objects: Mathlib has no triangulated category with a slicing,
-and the missing input is `D^b(X)` of a K3 surface with `Stab†(X)`.
+and the missing input is a triangulated category with its space of stability conditions, such as
+`D^b(X)` of a K3 surface with `Stab†(X)`; no field is specific to K3 surfaces.
 [K3TwistsTest/StabilitySpaceModel.lean](K3TwistsTest/StabilitySpaceModel.lean) builds the
 interface on the one-point space at a prestability condition with injective charge and Ikeda
 subadditivity.
@@ -566,7 +567,8 @@ punctured support bound `Mukai.exists_punctured_supportBound` with `v² ≥ -2` 
 | A continuous phase `φ` of a nonvanishing `C¹` path `z = \|z\| e^{iπφ}` with `\|Im(ż/z)\| ≤ λ` is `λ/π`-Lipschitz; on a ray the speed is `0` for a charge through the origin and at most `L` otherwise | `abs_sub_le_of_eq_norm_mul_exp`, `abs_im_div_add_mul_le` |
 | `RadialPhaseHypotheses` adds continuity of `φ^±` (Bridgeland, arXiv:math/0212237, §8) and, on each compact segment, finitely many continuous candidate phases of nonvanishing stable charges (Bridgeland, arXiv:math/0307164, Lemma 9.2 and the proof of Proposition 9.3): then `\|φ^±_t(E) - φ^±_u(E)\| ≤ (L/π)\|t - u\|`, and `φ^±_a(E)` converge as `a → 0+` | `RadialPhaseHypotheses.abs_phiPlus_sub_le`, `abs_phiMinus_sub_le`, `tendsto_phiPlus`, `tendsto_phiMinus` |
 
-No field has an instance from real objects: the missing input is `D^b(X)` of a K3 surface with
+No field has an instance from real objects: the missing input is a triangulated category with a
+stability condition satisfying the support property, such as `D^b(X)` of a K3 surface with
 `Stab†(X)`. [K3TwistsTest/RadialLimitModel.lean](K3TwistsTest/RadialLimitModel.lean) builds the
 interface and `RadialPhaseHypotheses` on the constant ray at a prestability condition.
 
@@ -653,8 +655,8 @@ the classes `v(𝒪_X)`, `v(𝒪_X(H))` in the Mukai lattice, the reflections by
 act, the isometry group, and the count `|χ(U, V)| = |⟨v(U), v(V)⟩|`, which equals the total
 `Ext` dimension at the centres. Every field and every hypothesis of the theorem is proved for
 it, and its exponent is positive, `η ≥ log(7/4)/3` (`eulerTwistSystem_homExponent_pos`). The
-same theorem for the total `Ext` dimensions of the objects `W S_j` needs `D^b(X)` and the twist
-functors. [K3TwistsTest/TwistSystemModel.lean](K3TwistsTest/TwistSystemModel.lean) shows that
+same theorem for the total `Ext` dimensions of the objects `W S_j` needs a `2`-Calabi–Yau
+category with its twist functors, such as `D^b(X)`. [K3TwistsTest/TwistSystemModel.lean](K3TwistsTest/TwistSystemModel.lean) shows that
 the zero count satisfies every other input but not sphericity, and that the bound for inverse
 letters does not follow without symmetry.
 [K3TwistsTest/DominationSystemModel.lean](K3TwistsTest/DominationSystemModel.lean) builds a
@@ -703,7 +705,8 @@ vectors of a K3 surface of Picard rank one, the isometry group, reflections as t
 generator. Every field is proved there, the diagonal estimate with `K = 21`
 (`abs_pairing_le`); Theorem C then gives the point class an exact rate `η ≥ log(d + 1)`
 (`eulerClass_exists_tendsto_log_lenMax`). The fields `hom`, `mass` and `twist` have no geometric
-instance: the Ext counts, Bridgeland masses and twist functors need `D^b(X)`.
+instance: the Ext counts, Bridgeland masses and twist functors need a smooth proper triangulated
+category with a spherical generator, such as `D^b(X)`.
 [K3TwistsTest/MassComparisonModel.lean](K3TwistsTest/MassComparisonModel.lean) runs the theorems
 on both models.
 
@@ -784,8 +787,9 @@ category of coherent sheaves on a surface and no twist functors.
 faithful additive functor `ι : H ⥤ D` from an abelian category: its essential image is closed under
 extensions, short exact sequences of `H` extend to distinguished triangles, and distinguished
 triangles with vertices in the image come from short exact sequences. Every heart of a t-structure
-has these properties (Beilinson–Bernstein–Deligne, *Faisceaux pervers*, 1.2.5–1.2.6, 1.3.6), but
-Mathlib does not yet prove hearts abelian. They are proved for the standard heart
+has these properties (Beilinson–Bernstein–Deligne, *Faisceaux pervers*, 1.2.5–1.2.6, 1.3.6);
+Mathlib does not yet prove hearts abelian, but this library does (`TStructure.heartAbelian`).
+They are proved for the standard heart
 `singleFunctor C 0 : C ⥤ D(C)` of the derived category of an abelian category
 (`DerivedCategory.abelianHeartHypotheses_singleFunctor`). From the fields:
 | If every object of a family is the image of a simple object of `H`, the objects whose image is in the extension closure of the family form a Serre class of `H`; for a triangulated functor with window data `a ≤ 2`, `1 ≤ b` on a family with simple images, the essential image of its extension closure is a Serre class | `AbelianHeartHypotheses.isSerreClass_extensionClosure`, `AbelianHeartHypotheses.isSerreClass_image` |
@@ -918,13 +922,14 @@ polynomial envelope of a piecewise-linear model is not proved.
 
 The wall statements are proved for representations of the doubled Kronecker quiver with the
 preprojective relations, from Mathlib alone, except that the uniqueness of a rigid wall object
-given its incoming flag also uses `OpenOrbitHypotheses`. Two inputs connect them to the K3 surface
-and are not formalized:
+given its incoming flag also uses `OpenOrbitHypotheses`. Two inputs connect them to a
+`2`-Calabi–Yau category, such as the derived category of a K3 surface, and are not formalized:
 
 - the iterated extensions of the stable wall constituents are the nilpotent representations of
   this quiver with these relations, so that wall subobjects are subrepresentations with their
   multiplicities as dimension vectors (formality of the `Ext`-algebra of the constituents,
-  Davison, arXiv:2106.07692, Proposition 7.8);
+  Davison, arXiv:2106.07692, for `2`-Calabi–Yau categories; Proposition 7.8 there is the case of
+  a K3 surface);
 - near the wall, the HN filtration of a wall object is the slope filtration for the perturbed
   charge in the Serre subcategory of its constituents (Bayer–Bridgeland, arXiv:1310.8266,
   Lemma 2.7 and Remark 2.8).
@@ -1210,6 +1215,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Algebra/Homology/DerivedCategory/AbelianHeart.lean` | the heart-type fields for the standard heart `C ⥤ D(C)` | `DerivedCategory` |
 | `LinearAlgebra/PoincareDuality.lean` | injectivity from a pairing into a space of dimension at most one (the degree-two lemma); Poincaré duality decides injectivity of a graded algebra map from its top degree | `LinearMap`, `AlgHom` |
 | `CategoryTheory/Triangulated/SerreFunctor/CompositionTrace.lean` | the composition–trace pairing of a Serre functor, the degree-two lemma for functors commuting with shifts, the Euler form and the orthogonality lemma | `CategoryTheory.SerreFunctor.SerreFunctorData`, `CategoryTheory.Functor`, `CategoryTheory.Triangulated` |
+| `CategoryTheory/Triangulated/SerreFunctor/SphericalCriterion.lean` | a simple rigid object with `S E ≅ E⟦2⟧` is `2`-spherical | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `CategoryTheory/Triangulated/SerreFunctor/StableExt.lean` | Ext between stable objects at a Serre functor of dimension two: concentration in one degree for integral phase difference, and two ends | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `Topology/Spectral/ConstructibleCover.lean` | finite and directed covers of a spectral space by constructible sets | `Topology` |
 | `RingTheory/Polynomial/Basic.lean` | multiplication by `X` enlarges every nonzero finite-dimensional subspace of `K[X]` | `Polynomial` |
@@ -1230,6 +1236,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/EulerCountCocycle.lean` | the count cocycle of the Euler pairings with `𝒪_X` and `𝒪_X(H)`, and the failure of the sign rule for it | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/HNTower.lean` | the tower theorem of the draft: deprecated aliases for `CategoryTheory/Triangulated/StabilityCondition/Tower.lean` | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/AnisotropicWall.lean` | two roots of pairing two are opposite; every rank-one wall is anisotropic; the tower theorem through the split tower theorem; the wall of `𝒪_X` and `𝒪_X(-H)[1]` | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/SignatureTwoOne.lean` | the real Mukai form of Picard rank one has signature `(2, 1)`; a rank-one wall satisfies the inputs of the signature-`(2, 1)` layer; stable spheres of one phase, and roots `t ≠ ±s`, pair to at least `3` | `AlgebraicGeometry.K3.PicardRankOne`, `MukaiVector` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/RigidWall.lean` | the example of a rigid wall at `g = 3` | same |
 | `Order/HarderNarasimhan.lean` | Harder–Narasimhan filtrations in a lattice with a charge function: extremality, uniqueness, existence; slope functions as charge functions | `Order.ChargeFunction`, `Order.SlopeFunction` |
 | `Order/IntervalClass.lean` | interval classes on a lattice: the saturation closure operator, the radical, the nested formula, transport, the socle iteration | root (`IntervalClass`) |
@@ -1277,6 +1284,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/RootSystem/Stratum.lean` | the root system of a stratum over `ℚ` on `ℚ ⊗ (ker Z ∩ N)`; bases and Cartan matrices of `A₁` pairings and strata | `RootPairing` |
 | `LinearAlgebra/Lattice/Arrangement.lean` | positive periods, the stratum trichotomy, two roots | `Mukai` |
 | `LinearAlgebra/Lattice/Arrangement/Lorentzian.lean` | two roots with pairing above two: the orthogonal complement of their span is nondegenerate of signature `(1, n - 1)` and holds no positive semidefinite plane | `QuadraticForm`, `Mukai` |
+| `LinearAlgebra/Lattice/Arrangement/SignatureTwoOne.lean` | signature `(2, 1)` without coordinates: three vectors of negative square on one ray are independent, at most two sphere classes on a ray, roots of pairing two are opposite, distinct roots pair to at least three, reverse Cauchy–Schwarz and the two halves of the negative cone; real models of integral forms; the charge of a positive period and its support property over any real space | `Mukai` |
+| `LinearAlgebra/Lattice/Arrangement/A2Sum.lean` | the lattices `A₂ ⊕ ⟨-4⟩`, `A₂ ⊕ ⟨-6⟩`, `A₂ ⊕ ⟨-12⟩` of discriminant 12, 18, 36: signature `(2, 1)`, roots, isotropic vectors and their divisibility | `Mukai.A2Sum` |
 | `LinearAlgebra/Lattice/Arrangement/Projection.lean` | an orthogonal splitting `N ⊕ K` with `K` negative definite: positive planes project to positive planes, `\|c\| < A`, the conformal positive lifts and their count, Cauchy–Schwarz on `K`; the Gram identities of the closure and the fibre over a point of type I | `Mukai` |
 | `LinearAlgebra/Lattice/Arithmetic/Orthogonal.lean` | nondegenerate sublattices by the adjugate (`det G • x ∈ N + N^⊥`, `N^⊥⊥ = N`); the lattices `N_κ`, `M_κ` of a real class `κ` and the orthogonal splitting `κ^⊥ = span N_κ ⊕ K` | `IntegralLattice` |
 | `LinearAlgebra/Lattice/PhaseSemigroup.lean` | the generators of a phase and the phase semigroup; the cone facts of a period of signature `(2, n)`; the lattice criterion for a primitive isotropic class, and testing on roots of a generating set | `PhaseSemigroup` |
@@ -1357,10 +1366,12 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/WallCrossing.lean` | carrying the point once across a wall and a letter |
 | `Triangulated/StabilityCondition/Budget.lean` | `MukaiBudget` (`e : C → ℕ`, invariant under isomorphism, Mukai's lemma: Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.5) and the Mukai budget lemma along Hom-orthogonal towers and HN filtrations |
 | `Triangulated/StabilityCondition/Budget/StableFactors.lean` | `MukaiBudget.StableFactorHypotheses` (the rigid-factor lemma: Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.6 (a)); only rigid stable factors for a rigid object |
+| `Triangulated/StabilityCondition/Budget/SphericalSeed.lean` | a rigid object has only spherical HN factors at every slicing, given the slice fields |
 | `Triangulated/StabilityCondition/Tower.lean` | carrying the point once as at most once plus existence; a path of walls (`Leg`); `TowerHypotheses` and the tower theorem, also through the budget |
 | `Triangulated/StabilityCondition/SplitTower.lean` | the slice fields, transport steps and paths, `SplitTowerHypotheses` and the split tower theorem; the old inputs give the new ones |
 | `Triangulated/StabilityCondition/WallStep.lean` | a named wall, the sphere types of each phase and their Gram matrix; a lost carrier forces an isotropic sphere sum at one phase; the split tower theorem over paths of named walls |
 | `Triangulated/StabilityCondition/WallStep/SphereCount.lean` | three sphere types of one phase have independent classes; at most two sphere types in a phase of a plain wall |
+| `Triangulated/StabilityCondition/WallStep/SignatureTwoOne.lean` | `WallStep.SignatureTwoOneWall`: the rank-one wall inputs over any lattice of signature `(2, 1)`; at most two sphere types, pairing at least three, anisotropy and the tower theorem |
 | `Triangulated/StabilityCondition/WallAlgorithm.lean` | HN filtrations with nonzero factors; the outgoing clause for a wall group without the point, and a wall crossing from the slice fields; on the rank-free form, a wall crossing from existence statements, the carrier clause from a named wall, the factors after a wall, and the transport step of a grouping and a named wall |
 | `Triangulated/SerreFunctor/TwoCalabiYau.lean` | `TwoCYHypotheses`: Hom-finiteness, Serre functor `≅ ⟦2⟧`, Mukai's lemma, evenness of `e`, Riemann–Roch for simple objects (Mukai's sign) |
 | `Triangulated/StabilityCondition/Weak/Foundation/Slicing/Evaluation.lean` | the evaluation lemma, as far as it holds in any slicing |
@@ -1390,6 +1401,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/Comparison.lean` | subadditivity along Postnikov towers; the masses of two stability conditions with nearby slicings and charges are comparable | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
+| `Triangulated/StabilityCondition/Mass/QuadraticFamily.lean` | the masses of objects of classes `a + jb + j²c` with `Z(c) ≠ 0` are unbounded |
 | `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |
 | `Triangulated/StabilityCondition/Mass/HallCharacter.lean` | `HallEvaluationHypotheses`: weighted HN products in a Hall algebra, the character on one-sign sectors, the opposite-sign obstruction |
 | `Triangulated/StabilityCondition/Mass/TwistLadder.lean` | the mass above a cut from any HN filtration; ladder families and `TwistLadderHypotheses`; the twist bound, uniformly in the power for both signs; signed twist words and the several-centre estimate; zero loss and the opening example |

@@ -17,8 +17,8 @@ import Mathlib.Tactic.Positivity
 
 The `g`-Kronecker quiver has Tits form `q(a, b) = a² + b² - gab` on dimension vectors. Its
 positive real roots, the solutions of `q(a, b) = 1`, are the dimension vectors of the stable
-constituents on either side of a wall with two spherical simples `S₀, S₁`, `g = ext¹(S₀, S₁)`;
-a rigid wall object of multiplicities `(a, b)` has `dim End = q(a, b)`.
+constituents of rigid wall objects on either side of a wall with two spherical simples `S₀, S₁`,
+`g = ext¹(S₀, S₁)`; a rigid wall object of multiplicities `(a, b)` has `dim End = q(a, b)`.
 
 * `realRoot_classification`: for `g ≥ 2` the nonnegative solutions of `q(a, b) = 1` are exactly
   `R_m = (u_{m+1}, u_m)` and `L_m = (u_m, u_{m+1})`, `m ≥ 0`, where

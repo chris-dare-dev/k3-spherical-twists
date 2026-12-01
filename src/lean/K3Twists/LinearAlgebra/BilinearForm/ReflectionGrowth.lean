@@ -42,7 +42,8 @@ shows that it does and computes the rate:
   radius `λ` (`spectralRadius_map_toMatrix_reflectHom_mul_reflectHom`).
 
 The pairing statements hold over any commutative ring with a ring homomorphism to `ℝ`; for the
-Mukai lattice of a K3 surface, with the cast `ℤ → ℝ` and spherical objects `S_a`, `S_b` with
+numerical lattice of a `2`-Calabi–Yau category with Mukai's sign (the Mukai lattice of a K3
+surface, for instance), with the cast `ℤ → ℝ` and spherical objects `S_a`, `S_b` with
 `|χ(S_a, S_b)| ≥ 3`, they say `|χ(S_a, (T_{S_b} T_{S_a})ⁿ S_a)| = λⁿ + λ⁻ⁿ`, and the matrix
 statement says that `T_{S_b} T_{S_a}` has spectral radius `λ` on the Mukai lattice tensored
 with `ℝ`. The two examples of

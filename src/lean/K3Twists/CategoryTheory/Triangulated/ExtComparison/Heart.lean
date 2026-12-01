@@ -18,9 +18,10 @@ properties of the heart of a t-structure that are used here (`AbelianHeartHypoth
   sequence.
 
 These hold for the heart of every t-structure (Beilinson–Bernstein–Deligne, *Faisceaux pervers*,
-1.2.5–1.2.6 and 1.3.6: the heart is an admissible abelian subcategory); Mathlib does not yet prove
-that hearts are abelian, so here they are fields. `DerivedCategory/AbelianHeart.lean` builds an
-instance for the standard heart `A ⥤ D(A)`.
+1.2.5–1.2.6 and 1.3.6: the heart is an admissible abelian subcategory). Mathlib does not yet prove
+that hearts are abelian; this library does (`TStructure.heartAbelian`). The properties are fields
+here, an interface for a fully faithful functor from an abelian category.
+`DerivedCategory/AbelianHeart.lean` builds an instance for the standard heart `A ⥤ D(A)`.
 
 ## The abelian corollary
 

@@ -326,9 +326,10 @@ structure RadialRayHypotheses {Λ : Type u'} [AddCommGroup Λ] (v : K₀ C →+ 
   every point of the segment the mass of `E` is `Σ_γ n_j(γ) |Z_a(γ)|` for one of them (the classes
   of the stable factors of the HN factors, finitely many with bounded multiplicities on a compact
   set of stability conditions: Bridgeland, arXiv:math/0307164, Lemma 9.2 and the proof of
-  Proposition 9.3), and every class that occurs is killed by `Z_*` or satisfies
-  `|V(γ)| ≤ L |Z_a(γ)|` on the segment (the punctured support bound, for classes with `v² ≥ -2`
-  outside the kernel roots). Nothing is assumed on the whole ray `(0, a₀]` at once, which need not
+  Proposition 9.3, stated for a K3 surface; the input is the support property), and every class
+  that occurs is killed by `Z_*` or satisfies `|V(γ)| ≤ L |Z_a(γ)|` on the segment (the punctured
+  support bound, for classes with `v² ≥ -2` outside the kernel roots; `v² ≥ -2` holds for the
+  class of every stable object of a `2`-Calabi–Yau category with Mukai's sign, by Riemann–Roch). Nothing is assumed on the whole ray `(0, a₀]` at once, which need not
   lie in a compact set. -/
   finite_selection : ∀ E : C, ∀ b ∈ Ioc 0 a₀, ∃ (N : ℕ) (n : Fin N → Λ →₀ ℕ),
     (∀ j γ, n j γ ≠ 0 → Z₀ γ = 0 ∨ ∀ a ∈ Icc b a₀, ‖V γ‖ ≤ L * ‖Z₀ γ + a * V γ‖) ∧
