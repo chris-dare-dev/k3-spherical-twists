@@ -242,10 +242,11 @@ theorem finite_and_card_le_two_of_forall_not_injective {α : Type*}
   exact h e e.injective
 
 /-- **At most two vectors of negative square on one ray** (the lattice form of Bayer–Bridgeland,
-Lemma 3.3). Let `dim V = 3` and let `Z : V → ℂ` not send `V` into any real line. A set `S` of vectors of negative square with nonnegative mutual pairings, whose charges are
-positive multiples of one `u ≠ 0`, is finite with at most two elements: three of them would be
-linearly independent (`linearIndependent_of_charge`), hence a basis, and `Z` would send `V` into
-`ℝu`. No signature is used. -/
+Lemma 3.3). Let `dim V = 3` and let `Z : V → ℂ` not send `V` into any real line. A set `S` of
+vectors of negative square with nonnegative mutual pairings, whose charges are positive multiples
+of one `u ≠ 0`, is finite with at most two elements: three of them would be linearly independent
+(`linearIndependent_of_charge`), hence a basis, and `Z` would send `V` into `ℝu`. No signature is
+used. -/
 theorem finite_and_ncard_le_two_of_charge (B : LinearMap.BilinForm ℝ V) (hV : finrank ℝ V = 3)
     (Z : V →ₗ[ℝ] ℂ) (hZ : ∀ u : ℂ, ∃ y, ∀ r : ℝ, Z y ≠ r * u) {S : Set V} {u : ℂ} (hu : u ≠ 0)
     (hneg : ∀ s ∈ S, B s s < 0) (hnonneg : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → 0 ≤ B s t)

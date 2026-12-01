@@ -329,8 +329,8 @@ structure RadialRayHypotheses {Λ : Type u'} [AddCommGroup Λ] (v : K₀ C →+ 
   Proposition 9.3, stated for a K3 surface; the input is the support property), and every class
   that occurs is killed by `Z_*` or satisfies `|V(γ)| ≤ L |Z_a(γ)|` on the segment (the punctured
   support bound, for classes with `v² ≥ -2` outside the kernel roots; `v² ≥ -2` holds for the
-  class of every stable object of a `2`-Calabi–Yau category with Mukai's sign, by Riemann–Roch). Nothing is assumed on the whole ray `(0, a₀]` at once, which need not
-  lie in a compact set. -/
+  class of every stable object of a `2`-Calabi–Yau category with Mukai's sign, by Riemann–Roch).
+  Nothing is assumed on the whole ray `(0, a₀]` at once, which need not lie in a compact set. -/
   finite_selection : ∀ E : C, ∀ b ∈ Ioc 0 a₀, ∃ (N : ℕ) (n : Fin N → Λ →₀ ℕ),
     (∀ j γ, n j γ ≠ 0 → Z₀ γ = 0 ∨ ∀ a ∈ Icc b a₀, ‖V γ‖ ≤ L * ‖Z₀ γ + a * V γ‖) ∧
       ∀ a ∈ Icc b a₀, ∃ j, (cond a).mass E = (n j).sum fun γ k ↦ k * ‖Z₀ γ + a * V γ‖
