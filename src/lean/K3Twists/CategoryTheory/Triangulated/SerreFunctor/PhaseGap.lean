@@ -18,7 +18,8 @@ has the single term of degree `m + 1`:
 * `SerreFunctor.SerreFunctorData.finrank_hom_shift_eq_natAbs_euler_of_isStable`:
   `dim Hom(S₁, S₂⟦m + 1⟧) = |χ(S₁, S₂)|`.
 
-With `χ = -⟨v, v'⟩` in a 2-Calabi–Yau category this reads `dim Ext^{m+1}(S₁, S₂) = |⟨v(S₁), v(S₂)⟩|`.
+With `χ = -⟨v, v'⟩` in a 2-Calabi–Yau category this reads
+`dim Ext^{m+1}(S₁, S₂) = |⟨v(S₁), v(S₂)⟩|`.
 The case `m = 0` is `finrank_ext_one_eq_neg_euler`.
 
 ## Tags

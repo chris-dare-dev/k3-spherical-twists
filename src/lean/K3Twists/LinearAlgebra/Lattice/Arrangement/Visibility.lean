@@ -446,16 +446,18 @@ end Segment
 `B(x₀, ·) < 0` of a vector `x₀` of negative square, and `x` has negative square, then
 `B(x, δ) < 0` (`apply_nonpos_of_same_half`). This is the hypothesis `B(x, δ) < 0` of the
 statements above for a period point `[x]` and a hole on its side. -/
-theorem apply_neg_of_same_half [FiniteDimensional ℝ V] (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
-    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {x₀ x δ : V}
+theorem apply_neg_of_same_half [FiniteDimensional ℝ V] (B : LinearMap.BilinForm ℝ V)
+    (hB : ∀ x y, B x y = B y x) (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2)
+    {x₀ x δ : V}
     (hx₀ : B x₀ x₀ < 0) (hx : B x x < 0) (hδ : B δ δ ≤ 0) (hx₀x : B x₀ x < 0)
     (hx₀δ : B x₀ δ < 0) : B x δ < 0 :=
   (apply_nonpos_of_same_half B hB hV hsig hx₀ hx.le hδ hx₀x hx₀δ).2 hx
 
 /-- **The half of a root.** In signature `(2, 1)`, a root `δ` lies in exactly one half of the
 negative cone named by `x₀`: `B(x₀, δ) ≠ 0` (`apply_ne_zero_of_nonpos`). -/
-theorem apply_root_ne_zero [FiniteDimensional ℝ V] (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
-    (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2) {x₀ δ : V}
+theorem apply_root_ne_zero [FiniteDimensional ℝ V] (B : LinearMap.BilinForm ℝ V)
+    (hB : ∀ x y, B x y = B y x) (hV : finrank ℝ V = 3) (hsig : sigPos B.toQuadraticMap = 2)
+    {x₀ δ : V}
     (hx₀ : B x₀ x₀ < 0) (hδ : B δ δ = -2) : B x₀ δ ≠ 0 :=
   apply_ne_zero_of_nonpos B hB hV hsig hx₀ (by rw [hδ]; norm_num)
     (ne_zero_of_apply_self_neg B (by rw [hδ]; norm_num))
