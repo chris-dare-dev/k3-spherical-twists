@@ -59,8 +59,8 @@ The restriction formula for every `c` does not imply heredity: on the chain `0 <
 `Q = refl ∪ {(1, 3), (2, 3)}` it holds while heredity and the nested formula fail (the model in
 `K3TwistsTest/IntervalClassModel.lean`). It is also a different statement from the splitting law
 for the radical in an extension `0 → A → R → B → 0`, by which the image of `t(R)` in `t(B)` is the
-largest part of `t(B)` over which the extension, pushed out to `A / t(A)`, splits; that law is not
-formalized here.
+largest part of `t(B)` over which the extension, pushed out to `A / t(A)`, splits; that law is in
+`Order/IntervalClass/Splitting.lean` (`IntervalClass.isGreatest_splitting`).
 
 Defining `sat` uses all three axioms: the candidates are closed under `⊔` by `trans` and `push`
 (without `trans` there may be no greatest candidate, also in the model file). Afterwards
