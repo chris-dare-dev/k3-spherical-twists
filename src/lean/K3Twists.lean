@@ -51,6 +51,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.ThetaWords
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Tile
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwistWords
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Visibility
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibilityCore
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibilityOnCover
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.WallArithmetic
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.WallMatrix
@@ -134,11 +135,13 @@ import K3Twists.CategoryTheory.Triangulated.PostnikovTower
 import K3Twists.CategoryTheory.Triangulated.SerreClosure
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.PhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
 import K3Twists.CategoryTheory.Triangulated.SphericalTwistData
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.Anisotropic
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.SphericalSeed
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.StableFactors
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Endpoint
@@ -158,6 +161,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.InteriorProf
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.QuadraticFamily
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RadialLimit
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RadialPhase
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RootRecovery
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistCone
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistLadder
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistLadderExt
@@ -172,6 +176,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequi
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Quotient
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Transport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Tower
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Visibility
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallAlgorithm
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallCrossing
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallStep
@@ -266,10 +271,12 @@ import K3Twists.LinearAlgebra.Lattice.Arithmetic.Orthogonal
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.TorsionFree
 import K3Twists.LinearAlgebra.Lattice.Arrangement
 import K3Twists.LinearAlgebra.Lattice.Arrangement.A2Sum
+import K3Twists.LinearAlgebra.Lattice.Arrangement.A2Sum.Visibility
 import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Lorentzian
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Projection
 import K3Twists.LinearAlgebra.Lattice.Arrangement.SignatureTwoOne
+import K3Twists.LinearAlgebra.Lattice.Arrangement.Visibility
 import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl
 import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl.Certificate
 import K3Twists.LinearAlgebra.Lattice.Mukai.AffineWeyl.Coxeter
@@ -357,6 +364,7 @@ import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRep
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoCopyExclusion
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoExtensions
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoExtensions.Mass
+import K3Twists.RepresentationTheory.Quiver.Kronecker.WallChamber
 import K3Twists.RepresentationTheory.Quiver.Preprojective.Basic
 import K3Twists.RepresentationTheory.Quiver.Preprojective.Budget
 import K3Twists.RepresentationTheory.Quiver.Preprojective.CrawleyBoevey

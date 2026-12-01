@@ -37,6 +37,15 @@ The fields that are not formal consequences of a triangulated 2-Calabi–Yau cat
 stability condition are the existence of a stable sphere near each hole and path lifting
 (`exists_stable_sphere`, `exists_sees`, `isPreconnected_sees`); each docstring gives its source.
 
+## Real objects
+
+`VisibilityCore` has no instance built from a real category: the missing input is a 2-Calabi–Yau
+triangulated category with its stability space, which Mathlib does not have. The rank-one inputs
+`AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses` map to it
+(`VisibilityHypotheses.toVisibilityCore`), and the lattice layer has the instance
+`A₂ ⊕ ⟨-4⟩` of a cubic fourfold of discriminant `12` (`Mukai.A2Sum.segmentClear_iff`). The
+consistency model is `K3TwistsTest/VisibilityCoreModel.lean`.
+
 ## References
 
 Bayer–Bridgeland, *Derived automorphism groups of K3 surfaces of Picard rank 1*,
