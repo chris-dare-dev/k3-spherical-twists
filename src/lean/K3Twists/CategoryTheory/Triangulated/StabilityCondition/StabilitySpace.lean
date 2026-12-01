@@ -106,9 +106,10 @@ structure StabilitySpaceHypotheses (Stab : Type*) [PseudoMetricSpace Stab] (Γ :
     [MulAction Γ Stab] where
   /-- The prestability condition at a point of the space. -/
   cond : Stab → PreStabilityCondition.WithClassMap C v
-  /-- The map to central charges is a covering map onto its image (Bridgeland,
-  arXiv:math/0212237, Theorem 1.2; arXiv:math/0307164, Theorem 1.1 for the period domain of a K3
-  surface). -/
+  /-- The map to central charges is a covering map onto its image. Bridgeland,
+  arXiv:math/0212237, Theorem 1.2, gives a local homeomorphism onto an open subset; the covering
+  map over `P₀⁺` of a K3 surface is arXiv:math/0307164, Theorem 1.1 (see also Bayer,
+  arXiv:1606.00180, Corollary 1.3). No theorem of the library uses this field. -/
   isCoveringMap_charge : IsCoveringMap (Set.rangeFactorization fun σ : Stab => ⇑(cond σ).Z)
   /-- The highest phase moves by at most the distance (Bridgeland, arXiv:math/0212237, §8). -/
   abs_phiPlus_sub_le : ∀ (σ τ : Stab) (E : C) (hE : ¬IsZero E),
