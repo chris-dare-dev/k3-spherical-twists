@@ -1200,6 +1200,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Algebra/Module/Submodule/FlagLift.lean` | two lifts of a flag across a submodule coincide when `Hom(J, K/D) = 0` | `Submodule` |
 | `Analysis/Complex/Crofton.lean` | the Crofton constant, the barycentre identity and the directional ratio | `Complex` |
+| `Analysis/Complex/ConjugateLinear.lean` | the real linear maps `z ↦ az + bz̄`, their determinant `‖a‖² - ‖b‖²` and seminorms; the directional seminorm as their limit when `b/a → e^{2iψ}` | `Complex` |
+| `Analysis/Quaternion/Hyperkahler.lean` | linear hyperkähler algebra on `ℍ`: the four-square identity, Wirtinger's inequality and its equality case, the rotated structures, special Lagrangian planes | `Quaternion.Hyperkahler` |
 | `Analysis/Complex/CroftonPairing.lean` | the Crofton pairing on measures, the measure of a charge, masses and Hom counts from one pairing | `Mukai` |
 | `GroupTheory/GroupAction/TwistSystem.lean` | twist systems, the domination recursion and the exponent of the centre counts, the direct leaf count and the accuracy depth | root |
 | `GroupTheory/GroupAction/TwistSystem/Orbit.lean` | the orbit of the centres; invariance of `P_q` and `η` under maps compatible on it | root |
@@ -1402,6 +1404,12 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/PhaseSemigroup.lean` | the generators of a phase and the phase semigroup; the cone facts of a period of signature `(2, n)`; the lattice criterion for a primitive isotropic class, and testing on roots of a generating set | `PhaseSemigroup` |
 | `LinearAlgebra/Lattice/Mukai/GeometricChamber.lean` | the exponential charge `⟪exp(β + iω), ·⟫` as a completed square; in the geometric chamber the roots of the phase of the point class have negative rank; the walls of types `A` and `C` | `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/MixedDegree.lean` | the class `ζ exp(Ω'/ζ)` of mixed degree, isotropic and orthogonal to `e^{±iκ}`, with `⟪φ, φ̄⟫ = A - \|c\|`; exponential charges with a transcendental part | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/CuspRay.lean` | the cusp ray `exp(β + itω)` in the rotated frame; the three growth rates of `λ_t \|Z_t\|`; the class of a disc point; the limit over the isotropic plane of a point and a fibre | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/PointTransvection.lean` | the transvection along the point class on exponential classes and on `κ ⊥ pt`; the transvection of an even lattice preserves it | `BilinearForm`, `Mukai` |
+| `LinearAlgebra/Lattice/Arithmetic/Gluing.lean` | the gluing criterion: `-1` on a saturated nondegenerate sublattice of a unimodular lattice preserves the lattice iff the discriminant group is killed by two | `IntegralLattice` |
+| `LinearAlgebra/Lattice/Arithmetic/KahlerSignature.lean` | the signatures add over `κ^⊥ = span N_κ ⊕ K` | `IntegralLattice` |
+| `LinearAlgebra/QuadraticForm/SignatureSum.lean` | `sigPos` and `sigNeg` add over an orthogonal sum | `QuadraticForm` |
+| `LinearAlgebra/ExteriorPower/PluckerFour.lean` | Plücker coordinates on `Λ² R⁴`, the wedge form, the Plücker relation; isotropic classes are decomposable over a field | `Plucker` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PhaseSemigroup.lean` | Picard rank one: a root is indecomposable in its phase semigroup iff its puncture is visible; a primitive isotropic class iff its cusp is visible; the root criterion and the cone at a point that is not a puncture | `AlgebraicGeometry.K3.PicardRankOne` |
 | `CategoryTheory/Triangulated/StabilityCondition/PhaseSemigroup.lean` | `PhaseSemigroupHypotheses`: in a 2-Calabi–Yau category the classes of `P(φ)` are the phase semigroup; a root carries a stable object iff it is indecomposable, unique and rigid; the criterion for isotropic classes; testing on stable spheres | `CategoryTheory.Triangulated` |
 | `LinearAlgebra/Lattice/PlainCharge.lean` | three classes of square `-2` with nonnegative pairings and charges on one ray are independent; plain charges; rank at most three | `LinearMap.BilinForm`, `AddMonoidHom` |
@@ -1511,6 +1519,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/MassAdditivity.lean` | partial charges and their jumps, the mass from the jumps, flag reassembly iff additive mass |
 | `Triangulated/StabilityCondition/Mass/CutLoss.lean` | additivity at equal phases and on biproducts; the cut-loss lemma and its dual; the cell count |
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
+| `Triangulated/StabilityCondition/Mass/ConjugateLinear.lean` | masses for `z ↦ ‖az + bz̄‖`, normalized by `‖a‖`, tend to twice the directional profile as `b/a → e^{2iψ}` |
 | `Triangulated/StabilityCondition/Mass/Conformal.lean` | masses along a conformal orbit: `τ ↦ M_{σ,p_τ}(E)` is an orbit mass, convex and Lipschitz | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/Comparison.lean` | subadditivity along Postnikov towers; the masses of two stability conditions with nearby slicings and charges are comparable | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
