@@ -225,6 +225,15 @@ make lean        # build (any warning fails it), tests, linters, umbrella, axiom
 | Collatz–Wielandt for monotone homogeneous maps, both directions and no Brouwer: `x ≥ m > 0` with `f x ≤ s x` gives `‖fⁿ 𝟙‖ ≤ (‖x‖/m) sⁿ` and `R(f) ≤ s`; `0 ≤ v ≠ 0` with `t v ≤ f v` gives `t ≤ R(f)`; a positive eigenvector gives `R(f)`; the ratio test `min (f v)_i/v_i ≤ R(f) ≤ max (f v)_i/v_i`; for a nonnegative matrix `R = gelfandRadius` | `MonotoneHomogeneous.norm_iterate_one_le_of_le_smul`, `cycleTime_le_of_le_smul`, `le_cycleTime_of_smul_le`, `cycleTime_eq_of_eigenvector`, `cycleTime_mem_Icc_of_ratio`, `cycleTime_mem_Icc_inf_sup`, `cycleTime_mulVec` |
 | Maximum operators: for finitely many self-maps of any type, `(Fμ)(x) = max_a μ(f_a x)` has `Fⁿμ(x) = max_{\|w\| = n} μ(f_w x)`; for nonnegative matrices `Φ(x) = max_a A_a x` is monotone homogeneous with `JSR ≤ R(Φ)`; for the letters `[[1, 2], [0, 1]]`, `[[1, 0], [2, 1]]` of a wall of two spheres pairing to two, `Φ = I + G` on the orthant with `R(Φ) = 3`, while `JSR = 1 + √2` | `iterate_maxOperator_apply`, `monotoneHomogeneous_maxMulVec`, `jointSpectralRadius_le_cycleTime_maxMulVec`, `maxMulVec_affine`, `cycleTime_maxMulVec_affine`, `jointSpectralRadius_affine`, `jointSpectralRadius_lt_cycleTime_affine` |
 | Monotone homogeneous maps preserve parts of the orthant (vectors with one support) and do not increase the Thompson and Hilbert pseudometrics on them, nor on the open orthant (Bushell, Arch. Rational Mech. Anal. 52 (1973)) | `MonotoneHomogeneous.pos_iff_of_le_smul`, `thompsonEDist_map_le`, `hilbertEDist_map_le`, `thompsonEDist_map_le_of_pos`, `hilbertEDist_map_le_of_pos` |
+| The chain inequality for hyperbolic cosines: with `x₀ = 2`, `x₁ = 2 cosh c₀`, `c_i ≥ 0`, `d_j = c₀ + ⋯ + c_{j-1}` and at each inner point an integral step (`c_j = c_{j-1}`, `x_{j+1} ≥ 2 cosh(c_j) x_j - x_{j-1}`) or a fractional one (`x_{j+1} ≥ 2 cosh(c_j) x_j - 2 cosh(d_j - c_j)`), the excess `e_j = x_j - 2 cosh d_j` satisfies `e_j ≥ 0` and `e_j ≥ e^{-c_{j-1}} e_{j-1}`, so `x_j ≥ 2 cosh d_j`; at either kind of first point `e₂ ≥ 2`, and the inequality is strict for `j ≥ 2` | `Real.chainExcess_invariant`, `Real.two_cosh_chainLength_le`, `Real.two_le_chainExcess_two_of_integral`, `Real.two_le_chainExcess_two_of_fractional`, `Real.two_cosh_chainLength_lt` |
+| The chain bound with a constant: for `μ ∈ (1/3, (3 + √5)/6]`, `g_j ≥ 3` and steps `y_{j+1} ≥ μ y_j` or `y_{j+1} ≥ y_j - y_{j-1}/g_j²`, `y_k ≥ μ^{k-1}` (from `9μ² - 9μ + 1 ≤ 0`), so `x_k ≥ μ^{k-1} ∏ g_i`; a chain bound `x ≥ κ^{-k} ∏ 2 cosh c_i` with `1 ≤ κ < 3`, `2 cosh c_i ≥ 3` gives `log x ≥ (1 - log κ/log 3) Σ c_i`; `2 cosh Σ c_i ≥ (1 + e^{-2c})^{-k} ∏ 2 cosh c_i` when every `c_i ≥ c`. At `c₀ = arcosh(3/2)`: `e^{c₀} = φ²`, `2 cosh(j c₀) = L_{2j} = 2F_{2j+1} - F_{2j}`, `sinh(j c₀)/sinh c₀ = F_{2j} = u₃(j)`, and `3/φ² = 1 + φ^{-4} = 1 + e^{-2c₀}` | `Real.pow_le_of_chainBound`, `Real.pow_mul_prod_le_of_chainBound`, `Real.mul_sum_le_log_of_chainBound`, `Real.prod_two_cosh_le`, `Real.exp_arcosh_three_halves`, `Real.two_cosh_mul_arcosh_three_halves`, `Real.sinh_mul_arcosh_three_halves_div`, `Quiver.Kronecker.u_three_eq_fib`, `Real.three_div_goldenRatio_sq` |
+| The distance between holes: the hole of a root `(r, c, s)` of positive rank is `c/r + i/(r√d)`, and `cosh d(hole δ, hole δ') = -⟨δ, δ'⟩/2`; distinct integral holes are at distance at least `arcosh(3/2)`; the larger root of `x² - (g² - 2)x + 1`, `g = -⟨δ, δ'⟩`, is `exp(2 d(hole δ, hole δ'))` | `MukaiVector.hole`, `MukaiVector.cosh_dist_hole`, `MukaiVector.three_halves_le_cosh_dist_hole`, `MukaiVector.arcosh_three_halves_le_dist_hole`, `MukaiVector.sl2Rate_eq_exp_two_mul_dist_hole` |
+| The half-turn identity: `-s_u(w) = g u - w` for `g = -⟨u, w⟩`, a root of positive rank when `u`, `w` are; the chain `v₀ = w`, `v₁ = u`, `v_{m+1} = g v_m - v_{m-1}` is `v_m = u_g(m) u - u_g(m - 1) w`, of roots of positive rank with consecutive pairings `-g`, and `-⟨v_m, t⟩ = u_g(m)(-⟨u, t⟩) - u_g(m - 1)(-⟨w, t⟩) > 0` for every root `t` of positive rank. A class of negative square pairs with every class of nonpositive square and positive rank with the sign `-sign r` | `MukaiVector.neg_reflect_eq_halfTurn`, `MukaiVector.r_pos_halfTurn`, `MukaiVector.halfTurnChain_eq`, `MukaiVector.halfTurnChain_isRoot`, `MukaiVector.r_pos_halfTurnChain`, `MukaiVector.neg_pairing_halfTurnChain`, `MukaiVector.sign_pairing_eq_neg_sign_r`, `MukaiVector.pairing_mul_pairing_pos` |
+| The word `Θ = (- ⊗ 𝒪(H)) ∘ T_𝒪` on the Mukai lattice: `Θ(r, c, s) = (-s, c - s, -r + 2dc - ds)`; `Θ³ = -1` for `d = 1`; `Θ` of order four for `d = 2`; for `d = 3`, `Θ³ = s_A` with `v(A) = (2, 1, 2)`, `Θ(A) = -v(A)`, `Θ` of order six, and `s_{𝒪(-2H)} s_{𝒪(-H)} s_𝒪 s_A = s_𝒪 s_A s_{𝒪(H)} s_{𝒪(2H)} = ⊗𝒪(-3H)`; for `d = 4`, `(-Θ - 1)³ = 0 ≠ (-Θ - 1)²` and `-Θ` fixes the isotropic `(2, 1, 2)`; `tr(-Θ) = d - 1`, and on the model `Θ` is `z ↦ 1 - 1/(dz)`. For `d = 1`, `s₀s₁s₂ = -(⊗𝒪(-3H))`; the staircase totals `1, 6, 105, 1920, 35133, 642882` satisfy `t_{j+3} = 19t_{j+2} - 13t_{j+1} + 3t_j` | `AlgebraicGeometry.K3.PicardRankOne.theta_apply`, `theta_one_pow_three`, `orderOf_theta_two`, `theta_three_pow_three`, `theta_three_apply_A`, `orderOf_theta_three`, `reflect_collection_eq_tensor`, `reflect_collection_eq_tensor'`, `theta_four_unipotent`, `neg_theta_four_apply`, `trace_neg_thetaMatrix`, `toModel_theta_kernelVector`, `reflect_zero_one_two`, `staircase_recursion` |
+| The stabilizer of a hole: a matrix of determinant one fixing the hole of `(r, c, s)` has `(A + D)²/4 + C²/(dr²) = 1`; the integer solutions of `t²r² + 4dk² = 4r²` in `Γ₀(d)` are `t = ±2`, and `t = 0` only for `d = 1`, `t = ±1` only for `d = 3` with `2k = ±r`; those of `du²r² + 4c'² = 4r²` in the Fricke coset are `u = 0, c' = ±r`, `u = ±1` only for `d = 3` (`2c' = ±r`) or `d = 4` (`c' = 0`), `u = ±2` only for `d = 1` | `AlgebraicGeometry.K3.PicardRankOne.trace_sq_add_of_fixes_hole`, `gamma0_fixed_point_solutions`, `fricke_fixed_point_solutions`, `odd_of_even_of_even` |
+| Isometries of determinant one in dimension three: `charpoly M = (X - 1)(X² - (t - 1)X + 1)`, `t = tr M`. For the Mukai form of signature `(2, 1)` and `M` preserving the component `r > 0` of the timelike cone: `t ≥ -1`; a complex eigenvalue of modulus `> 1` exactly when `t > 3`; `t = 3`, `M ≠ 1` exactly when `(M - 1)³ = 0 ≠ (M - 1)²` (one Jordan block; an isometry with `(M - 1)² = 0` is `1`); `M¹² = 1` when `t < 3` is an integer; `Mⁿ = 1 + n(M - 1) + (n choose 2)(M - 1)²` in the unipotent case | `Matrix.charpoly_eq_of_isometry`, `Matrix.neg_one_le_trace`, `Matrix.exists_one_lt_norm_root_iff`, `Matrix.trace_eq_three_iff`, `Matrix.eq_one_of_sub_one_sq_eq_zero`, `Matrix.pow_twelve_eq_one`, `Matrix.pow_eq_of_sub_one_pow_three` |
+| The ghost lemma (Christensen, Adv. Math. 136 (1998)): in a pretriangulated category a composite of `n + 1` ghosts for a class `P` kills every morphism from an object built from `P` by `n` extensions, or from a retract of one; for `thick(S)`, a composite of `ℓ` morphisms inducing zero on every `Hom(S⟦i⟧, -)` kills `Hom(W, -)` for `W` in the `ℓ`-th level | `CategoryTheory.ObjectProperty.comp_eq_zero_of_isGhostComp`, `CategoryTheory.ObjectProperty.comp_eq_zero_of_retractClosure`, `CategoryTheory.ObjectProperty.isGhost_shiftSum`, `CategoryTheory.ObjectProperty.comp_eq_zero_of_thickLevel` |
+| A family with, for each member, a coordinate where it is a unit and all others vanish is linearly independent; over a nontrivial commutative ring a finitely generated submodule holds only finitely many of its members | `linearIndependent_of_isolated_unit`, `finite_setOf_mem_of_isolated_unit` |
 
 ## What is proved from stated inputs
 
@@ -1030,6 +1039,29 @@ the framed moduli of the tripled quiver, the Behrend function and the moduli of 
 `X × 𝔸¹` are not in the library, and at the curve wall the fields are met by taking the framed
 series to be the multiplier and `Ω` to be the quiver's.
 
+### Chain certificates and twist data
+
+`GeodesicChain` holds objects `A₀, …, A_k` along a broken geodesic of the completed cover with
+segment lengths `c_i`, `h(A_i, A_{i+1}) = 2 cosh c_i`, and the rule at each inner point: an integral
+turn gives `x_{j+1} ≥ 2 cosh(c_j) x_j - x_{j-1}` for `x_j = h(A₀, A_j)`, and the first point gives
+`x₂ = n (2 cosh c₀)²` or `x₂ ≥ 2 cosh(c₁) x₁`. These fields restate statements of the notes with no
+published proof and no human review, and say so. `SphericalTwistData` holds, in a `k`-linear
+pretriangulated category with finite bounded graded `Hom`, the triangles `P_n → D → TⁿD → P_n⟦1⟧`
+of the powers of a spherical twist and the count `h(E, P_n) = n h(E, S) h(S, D)` (also without
+published proof or human review). The library has no spherical twist functor: the missing input is
+the 2-Calabi–Yau category `D^b(X)` of a K3 surface with its twist functors.
+
+| Assertion | Lean |
+|---|---|
+| Asymptotic translation length `τ(g) = lim dist(p, gⁿ p)/n` of an isometric action (Fekete); a Hempel-type inequality `dist(p, gp) ≤ a log h(S_k, g S_k) + b` for a summand of the split generator gives `h_cat(g) ≥ τ(g)/a` | `translationLength`, `tendsto_translationLength`, `MassComparisonHypotheses.translationLength_div_le_hcat` |
+| Under hypothesis `(N)` at the later fractional turns, `h(A₀, A_k) ≥ 2 cosh Σ c_i`, strictly for `k ≥ 2` | `GeodesicChain.two_cosh_le_hom`, `GeodesicChain.two_cosh_lt_hom` |
+| `h(E, TⁿD) = h(E, D) + n h(E, S) h(S, D) - 2r_n` with `r_n` the rank of `Hom^*(E, P_n) → Hom^*(E, D)`, `r_n ≤ h(E, D)`, the parity count, and the case `r_n = 1` | `Pretriangulated.SphericalTwistData.totalHom_twistPow`, `rankDefect_le`, `totalHom_twistPow_modEq`, `totalHom_twistPow_of_rankDefect_eq_one` |
+
+[K3TwistsTest/HempelChainModel.lean](K3TwistsTest/HempelChainModel.lean) gives the models: the
+straight chain of the double plane (`h(𝒪, A_j) = 3F_{2j}`, every turn integral) is a
+`GeodesicChain`, and `S = 0` with `TⁿD = D`, `P_n = 0` is a `SphericalTwistData` in any such
+category.
+
 ## Layout
 
 The library mirrors Mathlib: a file sits at the Mathlib path of the API it extends, or of its
@@ -1039,6 +1071,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | Module under `K3Twists/` | Job | Namespace |
 |---|---|---|
 | `Analysis/SpecificLimits/GrowthRate.lean` | exponential growth rates of sequences: Fekete with a constant and with a gap, padding, a submultiplicative sequence without polynomial envelope, doubling and the envelope, the dyadic two-sided bound, the prefix lemma | `Real` |
+| `Analysis/SpecialFunctions/CoshChain.lean` | the chain inequality for hyperbolic cosines, the chain bound with a constant, the sharp constant at `arcosh(3/2)` | `Real`, `Quiver.Kronecker` |
 | `GroupTheory/Commutator/ForkWord.lean` | fork words are conjugate to a two-letter period | root |
 | `Analysis/Matrix/GelfandRadius.lean` | rates of nonnegative matrices, certificates and variational bounds for the Gelfand radius, the `SL₂` rate and the Thurston matrices | `Matrix` |
 | `Analysis/Matrix/BipartiteCompression.lean` | the compression of bipartite multitwists to Thurston matrices and the rate of their words | `Matrix.BipartiteCompression` |
@@ -1062,7 +1095,10 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
 | `Analysis/Normed/Algebra/PowerBound.lean` | the polynomial envelope of powers from an annihilating polynomial; complex matrices | root, `Matrix` |
 | `LinearAlgebra/Dimension/ExactSequenceDefect.lean` | Poincaré polynomials of long exact sequences and the defect identity | `LaurentPolynomial`, `LinearMap` |
+| `LinearAlgebra/LinearIndependent/IsolatedCoordinate.lean` | families with an isolated unit coordinate are linearly independent | root |
 | `CategoryTheory/Triangulated/HomDefect.lean` | the defect identity for `Hom(S, -)` on a distinguished triangle, its uniqueness and its values at `t = ±1` | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/Ghost.lean` | ghosts, the ghost lemma, the levels of `thick(S)` | `CategoryTheory.ObjectProperty` |
+| `CategoryTheory/Triangulated/SphericalTwistData.lean` | `SphericalTwistData`: the twist count with its rank defect | `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/HomSplitting.lean` | Hom groups that split along a triangle or a Postnikov tower for degree reasons; the count through a quotient for `Hom(-, X)` | `CategoryTheory.Pretriangulated`, `CategoryTheory.Triangulated` |
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Algebra/Module/Submodule/FlagLift.lean` | two lifts of a flag across a submodule coincide when `Hom(J, K/D) = 0` | `Submodule` |
@@ -1075,12 +1111,16 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |
 | `GroupTheory/GroupAction/FillingProfile.lean` | `FillingHypotheses`: orbit growth of a filling profile; the point-mass instance, point–profile duality, a fixed point has entropy zero | root, `AlgebraicGeometry.K3.PicardRankOne` |
 | `GroupTheory/GroupAction/MassComparison/FixedWord.lean` | the largest count from a centre, the masses along a word and the fixed-word formula | root |
+| `GroupTheory/GroupAction/MassComparison/Hempel.lean` | asymptotic translation length, the entropy bound from a Hempel-type inequality; `GeodesicChain`: chain certificates | root |
 | `GroupTheory/GroupAction/MassGrowth.lean` | Theorem C: σ-independence, the component decomposition, the analytic core; the envelope over a monoid; subsystems | root |
 | `GroupTheory/GroupAction/CountCocycle.lean` | count cocycles: the growth sandwich, exact counts and rates on tight seeds | root |
 | `GroupTheory/GroupAction/CountCocycle/UnitTest.lean` | the unit test for count cocycles with unimodular integer signed letters | root |
 | `Order/Squeeze.lean` | the squeeze along a tight orbit, in any partial order | `Order` |
 | `LinearAlgebra/Matrix/SignRule.lean` | count and signed letters, the sign rule with the parity-graded form, word-level domination | `Matrix` |
+| `LinearAlgebra/Matrix/SignatureTwoOne.lean` | isometries of determinant one in dimension three; elliptic, parabolic and hyperbolic isometries of the Mukai form of signature `(2, 1)` | `Matrix` |
 | `LinearAlgebra/Lattice/Mukai/PicardRankOne.lean` | the Mukai lattice of a Picard-rank-one K3 in coordinates: module structure, pairing, roots, punctures | `MukaiVector` |
+| `LinearAlgebra/Lattice/Mukai/Hole.lean` | the hole of a root in the upper half-plane; the distance between holes is the Mukai pairing | `MukaiVector` |
+| `LinearAlgebra/Lattice/Mukai/HalfTurn.lean` | one sign for a timelike class, the half-turn identity, chains of roots | `MukaiVector` |
 | `LinearAlgebra/Lattice/Mukai/Basic.lean`, `Mukai/Reflection.lean`, `BilinearForm/Hyperbolic.lean`, `BilinearForm/Reflection.lean`, `Lattice/Arithmetic/TorsionFree.lean` | the Mukai lattice `R ⊕ N ⊕ R` of a bilinear module over a commutative ring and its reflections (Mathlib's `Module.preReflection`), adapted from derived-alg-geo-lean | `Mukai`, `BilinearForm`, `IntegralLattice` |
 | `LinearAlgebra/Lattice/Mukai/Slice.lean` | the slice of a class, the Picard-rank-one lattice as a Mukai lattice, exponential points and the slice lemma | `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/CentralCharge.lean` | central charges `⟨Ω, -⟩`, the exponential chart and the half-turn of an isometry | `Mukai` |
@@ -1118,6 +1158,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Combinatorics/DT/BPS.lean` | the Kac data of a loopless quiver, its value `q + l` at the imaginary roots of a connected affine quiver, and the BPS interface of a wall block: `Ω = -A(1)` from its fields, Weyl descent, `Ω_{nδ} = -(l + 1)` | `Quiver` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/CentralCharge.lean` | central charges, the half-turn of a twist, the opening example | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallArithmetic.lean` | the integers of a wall with two spherical simples | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/ThetaWords.lean` | `⊗𝒪(mH)` in Picard rank one; the word `Θ = (- ⊗ 𝒪(H)) ∘ T_𝒪` in each degree | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/HoleStabilizer.lean` | the fixed-point equations of a hole in `Γ₀⁺(d)` and their integer solutions | same |
 | `AlgebraicGeometry/Surface/K3/PairingTwoWall.lean` | the length-three object at a wall of pairing two, its two HN filtrations and that of the point | `AlgebraicGeometry.K3` |
 | `AlgebraicGeometry/Surface/K3/CuspPoint.lean` | bounded quadratic charges on line-bundle classes; the masses of line bundles are unbounded, so the cusp point is not a mass profile; the class infimum of the rank functional | `AlgebraicGeometry.K3`, `Mukai`, `FibreFunctorProfile` |
 | `CategoryTheory/Abelian/Subobject/Valuation.lean` | additive functions are valuations on subobjects; modularity; the charge function of a stability function | `CategoryTheory.Subobject` |
