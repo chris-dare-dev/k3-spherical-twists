@@ -54,7 +54,10 @@ profiles, with no geometry.
 * `FibreFunctorProfile.exists_classInf_eq`: the class infimum of a fibre-functor profile is
   attained, at least `|⟨w_F, γ⟩|` and congruent to `⟨w_F, γ⟩` modulo two. For the rank functional
   (`w_F = v(𝒪_x)`) this bounds `d_R(γ)` below by the absolute rank; for the total `Ext` count
-  `h(A, -)` of a spherical object (`w_F = v(A)`) by `|⟨v(A), γ⟩|`. Equality is not claimed.
+  `h(A, -)` of a spherical object (`w_F = v(A)`) by `|⟨v(A), γ⟩|`. Equality is not claimed in
+  general.
+* `FibreFunctorProfile.classInf_eq_abs_of_single`: equality holds at a class with a member whose
+  graded dimensions sit in one degree.
 -/
 
 open Filter Topology Set
@@ -348,5 +351,39 @@ theorem abs_le_classInf (𝒮 : Set Obj) {γ : Λ} (hne : (classFibre 𝒮 F.cls
   obtain ⟨S, -, hSeq, habs, -⟩ := F.exists_classInf_eq 𝒮 hne
   rw [hSeq, NNReal.coe_natCast]
   exact_mod_cast habs
+
+/-- An object whose graded dimensions sit in one degree `j` has `μ_F = |⟨w_F, v⟩|`: its Euler
+characteristic is `±` its total dimension. -/
+theorem mass_eq_abs_of_single {S : Obj} {j : ℤ} (hj : ∀ i, i ≠ j → F.dims S i = 0) :
+    (F.mass S : ℤ) = |B F.w (F.cls S)| := by
+  have hf : F.dims S = Finsupp.single j (F.dims S j) := by
+    ext i
+    by_cases h : i = j
+    · subst h
+      simp
+    · rw [hj i h, Finsupp.single_eq_of_ne h]
+  have hneg := F.poincareNegOne_dims S
+  rw [hf, Finsupp.poincareNegOne_single] at hneg
+  rw [mass, hf, Finsupp.poincareOne_single, ← abs_neg, ← hneg, abs_mul]
+  rcases Int.units_eq_one_or j.negOnePow with h | h <;> simp [h]
+
+/-- **The class infimum at a class with a member in one degree.** If some object `S` of `𝒮` of
+class `γ` has its graded dimensions in one degree, then `d_{μ_F}(γ) = |⟨w_F, γ⟩|`: the bound
+`FibreFunctorProfile.abs_le_classInf` is attained. For the Ext profile `h_A = Σ_j dim Hom(A, -⟦j⟧)`
+of a spherical object `A` this applies whenever a member of the class fibre is stable at a point
+where `A` is stable, with integral phase difference
+(`SerreFunctor.SerreFunctorData.finrank_hom_shift_eq_zero_of_isStable`). -/
+theorem classInf_eq_abs_of_single (𝒮 : Set Obj) {γ : Λ} {S : Obj}
+    (hS : S ∈ classFibre 𝒮 F.cls γ) {j : ℤ} (hj : ∀ i, i ≠ j → F.dims S i = 0) :
+    (classInf 𝒮 F.cls F.toProfile γ : ℝ) = |(B F.w γ : ℝ)| := by
+  have hlow := F.abs_le_classInf 𝒮 ⟨S, hS⟩
+  have h1 : classInf 𝒮 F.cls F.toProfile γ ≤ F.toProfile S := classInf_le_of_mem hS
+  have h2 := F.mass_eq_abs_of_single hj
+  rw [hS.2] at h2
+  have h3 : ((F.mass S : ℕ) : ℝ) = |(B F.w γ : ℝ)| := by exact_mod_cast h2
+  have hup : (classInf 𝒮 F.cls F.toProfile γ : ℝ) ≤ |(B F.w γ : ℝ)| := by
+    rw [← h3]
+    exact_mod_cast h1
+  exact le_antisymm hup hlow
 
 end FibreFunctorProfile
