@@ -311,7 +311,8 @@ theorem TriEquiv.hasCarrier_map (Φ : TriEquiv C) {s : Slicing C}
 /-- **The inputs of the split tower theorem.** The objects and letters are those of
 `TowerHypotheses`; the wall inputs are replaced by a Mukai budget, the slice fields, and paths of
 transport steps whose anisotropy is a field. Transport of a carrier is assumed step by step
-through these fields; see the module docstring. -/
+through these fields; see the module docstring. The object `point` may be any nonzero object
+with `e = 2` stable at the anchor; on a K3 surface it is a skyscraper sheaf `𝒪_x`. -/
 structure SplitTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [HasShift C ℤ]
     [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] where
   /-- The Mukai budget `e = dim Ext¹`: Mukai's lemma and invariance under isomorphism. -/
@@ -323,7 +324,8 @@ structure SplitTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [
   spherical : Slicing C → ObjectProperty C
   /-- The slice fields. -/
   slice : SliceFields budget carrier spherical
-  /-- The skyscraper sheaf `P = 𝒪_x`. -/
+  /-- An object `P` with `e(P) = 2`, stable at the anchor; on a K3 surface, the skyscraper sheaf
+  `𝒪_x`. The proofs use only `e(P) = 2` and the fields below. -/
   point : C
   /-- The letters: `letter j` is `V_{j+1} = T_{Y_{j+1}}^{ε_{j+1}}`, an exact autoequivalence. -/
   letter : ℕ → TriEquiv C
@@ -333,16 +335,16 @@ structure SplitTowerHypotheses (C : Type u) [Category.{w} C] [HasZeroObject C] [
   anchor : Slicing C
   /-- The slicing of the target stability condition `σ`. -/
   target : Slicing C
-  /-- `e(𝒪_x) = dim Ext¹(𝒪_x, 𝒪_x) = 2`. -/
+  /-- `e(P) = 2`; for `P = 𝒪_x`, `dim Ext¹(𝒪_x, 𝒪_x) = 2`. -/
   e_point : budget.e point = 2
   /-- An exact autoequivalence preserves `Ext¹(E, E)`. -/
   e_letter : ∀ j E, budget.e ((letter j).e.functor.obj E) = budget.e E
-  /-- `𝒪_x ≠ 0`. -/
+  /-- `P ≠ 0`. -/
   point_nonzero : ¬IsZero point
-  /-- `𝒪_x` is stable at the geometric anchor (Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2
-  and Lemma 6.7). -/
+  /-- `P` is stable at the anchor. For `P = 𝒪_x` at a geometric anchor on a K3 surface of Picard
+  rank one this is Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2 and Lemma 6.7). -/
   point_semistable : ∃ φ, anchor.P φ point
-  /-- A stable `𝒪_x` is its own single constituent, isotropic. -/
+  /-- A stable `P` is its own single constituent, isotropic. -/
   carrier_point : carrier anchor point
   /-- A letter sends a carrier at `s` to a carrier at `V s` (Bridgeland, arXiv:math/0212237, §8:
   an autoequivalence matches the constituents of `P_s(φ)` with those of `P_{V s}(φ)` and preserves

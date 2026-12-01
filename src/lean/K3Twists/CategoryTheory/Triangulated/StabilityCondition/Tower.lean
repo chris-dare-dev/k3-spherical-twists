@@ -283,10 +283,13 @@ theorem Leg.carriesOnce [IsTriangulated C] {Pt Rg : Slicing C → ObjectProperty
 words on a Picard-rank-one K3 surface* ("The tower algorithm"). `C` stands for `D^b(X)`, a slicing
 for the slicing of a stability condition in `Stab†(X)`, `point` for `P = 𝒪_x` and `letter j` for
 the `(j+1)`-st letter `V_{j+1} = T_{Y_{j+1}}^{±1}`. No field mentions the surface or its Picard
-rank; the rank enters through the wall inputs (`WallCrossing`) the draft supplies for it. -/
+rank; the rank enters through the wall inputs (`WallCrossing`) the draft supplies for it. Of the
+point the proofs use only that `P` is nonzero with `e(P) = 2` and stable at the anchor, so `P` may
+be any such object. -/
 structure TowerHypotheses (C : Type*) [Category C] [HasZeroObject C] [HasShift C ℤ]
     [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] where
-  /-- The skyscraper sheaf `P = 𝒪_x`. -/
+  /-- An object `P` with `e(P) = 2`, stable at the anchor; on a K3 surface, the skyscraper sheaf
+  `𝒪_x`. The proofs use only `e(P) = 2` and the fields below. -/
   point : C
   /-- The letters: `letter j` is `V_{j+1} = T_{Y_{j+1}}^{ε_{j+1}}`, an exact autoequivalence. -/
   letter : ℕ → TriEquiv C
@@ -306,16 +309,16 @@ structure TowerHypotheses (C : Type*) [Category C] [HasZeroObject C] [HasShift C
   /-- The objects with the self-extensions of a point, `e(E) = dim Ext¹(E, E) = 2`; the wall
   inputs are stated for them. -/
   pointLike : ObjectProperty C
-  /-- `e(𝒪_x) = 2`. -/
+  /-- `e(P) = 2`. -/
   pointLike_point : pointLike point
   /-- An exact autoequivalence preserves `Ext¹(E, E)`. -/
   pointLike_letter : ∀ j E, pointLike E → pointLike ((letter j).e.functor.obj E)
-  /-- `𝒪_x ≠ 0`. -/
+  /-- `P ≠ 0`. -/
   point_nonzero : ¬IsZero point
-  /-- `𝒪_x` is stable at the geometric anchor (Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2
-  and Lemma 6.7; the draft's "Visibility on the cover"). -/
+  /-- `P` is stable at the anchor. For `P = 𝒪_x` at a geometric anchor on a K3 surface of Picard
+  rank one this is Bayer–Bridgeland, arXiv:1310.8266, Theorem 2.2 and Lemma 6.7; the draft's "Visibility on the cover"). -/
   point_semistable : ∃ φ, anchor.P φ point
-  /-- A stable `𝒪_x` is its own single constituent, isotropic. -/
+  /-- A stable `P` is its own single constituent, isotropic. -/
   carrier_point : carrier anchor point
   /-- A letter carries `P_s(φ)` to `P_{V s}(φ)` and its stable objects to stable objects,
   preserving the Mukai pairing, hence isotropy (Bridgeland, arXiv:math/0212237, §8). -/
