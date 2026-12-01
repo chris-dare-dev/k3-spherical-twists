@@ -78,8 +78,9 @@ theorem hnMass_hnSHigher (z₀ z₁ : ℂ) (h : ⊥ < M.subKer) :
       ((finrank k V - finrank k (LinearMap.range M.evalA) : ℕ) : ℝ) * ‖z₀‖ +
         ‖z₁ + (finrank k (LinearMap.range M.evalA) : ℂ) * z₀‖ := by
   have hk := LinearMap.finrank_range_add_finrank_ker M.evalA
-  have hker : finrank k (LinearMap.ker M.evalA) = finrank k V - finrank k (LinearMap.range M.evalA) :=
-    by omega
+  have hker :
+      finrank k (LinearMap.ker M.evalA) = finrank k V - finrank k (LinearMap.range M.evalA) := by
+    omega
   show ∑ i : Fin 2, ‖M.subquotCharge z₀ z₁ (![⊥, M.subKer, ⊤] i.castSucc)
     (![⊥, M.subKer, ⊤] i.succ)‖ = _
   rw [Fin.sum_univ_two]
