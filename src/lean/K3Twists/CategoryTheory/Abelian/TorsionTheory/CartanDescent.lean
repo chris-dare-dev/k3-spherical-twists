@@ -81,8 +81,9 @@ the null curves and the line bundles `𝒪_{Cᵢ}(κᵢ)` the two classes are `F
 ## Which fields have no geometric instance
 
 None of the fields has a geometric instance in the library: it has no coherent sheaves on a K3
-surface and no tilts of them. The missing input is the bounded derived category of a K3
-surface, a `2`-Calabi–Yau triangulated category, with its hearts, so the instance is a model:
+surface and no tilts of them. The proofs are abelian; the missing input is a `2`-Calabi–Yau
+triangulated category with a configuration of `(-2)`-curves and its hearts, such as the bounded
+derived category of a K3 surface, of a local ADE surface or of `T*ℙ¹`, so the instance is a model:
 `K3TwistsTest/CartanDescentModel.lean` meets every field in finite-dimensional vector spaces,
 together with a certificate. The matrix side is checked on real objects: the Cartan matrix of
 every exceptional fibre `Mukai.FundamentalCycle` has an integer certificate

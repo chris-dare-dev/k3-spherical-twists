@@ -91,8 +91,10 @@ theorem selfExtDim_eq_zero_of_isSphericalObject {k : Type w} [Field k] {C : Type
 
 /-- **The 2-Calabi–Yau inputs of the Mukai budget** on a `k`-linear pretriangulated category `C`,
 with a class map `v : K₀(C) → Λ` and a bilinear form `q` on `Λ` (Mukai's sign: `χ = -q ∘ v`).
-`C` stands for `D^b(X)` of a K3 surface, `v` for the Mukai vector and `q` for the Mukai
-pairing. -/
+Every field is a fact about a `2`-Calabi–Yau category with such a class map: for `D^b(X)` of a K3
+surface, `v` is the Mukai vector and `q` the Mukai pairing; a K3 category in the sense of
+Huybrechts–Macrì–Stellari (arXiv:0710.1645, §2.1) or the Kuznetsov component of a cubic fourfold
+is another instance. -/
 structure TwoCYHypotheses (k : Type w) [Field k] (C : Type u) [Category.{v} C] [HasZeroObject C]
     [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
     [Linear k C] {Λ : Type w'} [AddCommGroup Λ] (q : LinearMap.BilinForm ℤ Λ) (v : K₀ C →+ Λ) :
@@ -100,20 +102,24 @@ structure TwoCYHypotheses (k : Type w) [Field k] (C : Type u) [Category.{v} C] [
   /-- Every Hom-space is finite-dimensional. -/
   homFinite : SerreFunctor.HomFinite k C
   /-- A Serre functor naturally isomorphic to the shift by two: Serre duality
-  `Hom(A, B)^* ≅ Hom(B, A⟦2⟧)`, natural in both variables (Bondal–Kapranov; for a K3 surface,
-  Huybrechts, *Fourier–Mukai transforms in algebraic geometry*, Ch. 3). -/
+  `Hom(A, B)^* ≅ Hom(B, A⟦2⟧)`, natural in both variables: the definition of a `2`-Calabi–Yau
+  category (Bondal–Kapranov; for a K3 surface, Huybrechts, *Fourier–Mukai transforms in algebraic
+  geometry*, Ch. 3). -/
   serre : ∃ D : SerreFunctor.SerreFunctorData k C, Nonempty (D.S ≅ shiftFunctor C (2 : ℤ))
   /-- **Mukai's lemma**: for a distinguished triangle `A → D → B → A⟦1⟧` with `Hom(A, B) = 0`,
-  `e(A) + e(B) ≤ e(D)` (Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.5). -/
+  `e(A) + e(B) ≤ e(D)` (Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.5, stated for a K3 surface;
+  the proof uses Serre duality with `S ≅ [2]` and holds in any `2`-Calabi–Yau category). -/
   mukai : ∀ T ∈ distTriang C, (∀ f : T.obj₁ ⟶ T.obj₃, f = 0) →
     selfExtDim k T.obj₁ + selfExtDim k T.obj₃ ≤ selfExtDim k T.obj₂
-  /-- **`e` is even.** On `D^b(X)` of a K3 surface, Serre duality gives
-  `dim Hom(E, E⟦i⟧) = dim Hom(E, E⟦2 - i⟧)`, so `e(E) ≡ χ(E, E) = -v(E)² (mod 2)`, and the Mukai
-  lattice is even (Huybrechts, *Fourier–Mukai transforms in algebraic geometry*, Ch. 10). -/
+  /-- **`e` is even.** In a `2`-Calabi–Yau category Serre duality gives
+  `dim Hom(E, E⟦i⟧) = dim Hom(E, E⟦2 - i⟧)`, so `e(E) ≡ χ(E, E) = -q(v(E), v(E)) (mod 2)`, and
+  `e` is even when `q` is: the Mukai lattice of a K3 surface is even (Huybrechts, *Fourier–Mukai
+  transforms in algebraic geometry*, Ch. 10). -/
   even : ∀ X : C, Even (selfExtDim k X)
   /-- **Riemann–Roch for simple objects**: if `End(E) = k` and `E` has no negative
   self-extensions, then `e(E) = 2 + q(v(E), v(E))`. With Serre duality `χ(E, E) = 2 - e(E)`, and
-  `χ(E, E) = -q(v(E), v(E))` (Mukai; Huybrechts, *Fourier–Mukai transforms in algebraic geometry*,
+  `χ(E, E) = -q(v(E), v(E))` for a class map of Mukai's sign; in any `2`-Calabi–Yau category
+  (for a K3 surface: Mukai; Huybrechts, *Fourier–Mukai transforms in algebraic geometry*,
   Ch. 10). Stated only for such objects: on all objects it fails at `0` and on direct sums. -/
   riemannRoch : ∀ X : C, Module.finrank k (X ⟶ X) = 1 →
     (∀ n : ℤ, n < 0 → ∀ f : X ⟶ X⟦n⟧, f = 0) →

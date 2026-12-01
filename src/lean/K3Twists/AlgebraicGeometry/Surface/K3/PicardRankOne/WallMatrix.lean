@@ -63,8 +63,11 @@ theorem pairing_smul_add_smul_self (d : R) (s₀ s₁ : MukaiVector R) (x y : R)
 
 end CommRing
 
-/-- **The trichotomy of a Picard-rank-one wall.** Two integral roots of pairing `g ∈ ℕ` span a
-wall of finite type iff `g ≤ 1`, of affine type iff `g = 2`, and indefinite iff `g ≥ 3`. -/
+/-- **The trichotomy of a wall with two spherical simples**, in the Mukai lattice of Picard rank
+one. Two integral roots of pairing `g ∈ ℕ` span a wall of finite type iff `g ≤ 1`, of affine type
+iff `g = 2`, and indefinite iff `g ≥ 3`. This is a fact about the Gram matrix of any two roots
+(`Quiver.Kronecker.rank_two_trichotomy`); in Picard rank one, between two stable spheres of one
+phase only `g ≥ 3` occurs (`AlgebraicGeometry.K3.PicardRankOne.RankOneWall.three_le_pairing`). -/
 theorem wallMatrix_trichotomy {d : ℤ} {s₀ s₁ : MukaiVector ℤ} (h₀ : IsRoot d s₀)
     (h₁ : IsRoot d s₁) {g : ℕ} (h01 : MukaiVector.pairing d s₀ s₁ = g) :
     ((wallMatrix d ![s₀, s₁]).PosDef ↔ g ≤ 1) ∧
