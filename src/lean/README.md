@@ -258,6 +258,10 @@ make lean        # build (any warning fails it), tests, linters, umbrella, axiom
 | Isometries of determinant one in dimension three: `charpoly M = (X - 1)(X² - (t - 1)X + 1)`, `t = tr M`. For the Mukai form of signature `(2, 1)` and `M` preserving the component `r > 0` of the timelike cone: `t ≥ -1`; a complex eigenvalue of modulus `> 1` exactly when `t > 3`; `t = 3`, `M ≠ 1` exactly when `(M - 1)³ = 0 ≠ (M - 1)²` (one Jordan block; an isometry with `(M - 1)² = 0` is `1`); `M¹² = 1` when `t < 3` is an integer; `Mⁿ = 1 + n(M - 1) + (n choose 2)(M - 1)²` in the unipotent case | `Matrix.charpoly_eq_of_isometry`, `Matrix.neg_one_le_trace`, `Matrix.exists_one_lt_norm_root_iff`, `Matrix.trace_eq_three_iff`, `Matrix.eq_one_of_sub_one_sq_eq_zero`, `Matrix.pow_twelve_eq_one`, `Matrix.pow_eq_of_sub_one_pow_three` |
 | The ghost lemma (Christensen, Adv. Math. 136 (1998)): in a pretriangulated category a composite of `n + 1` ghosts for a class `P` kills every morphism from an object built from `P` by `n` extensions, or from a retract of one; for `thick(S)`, a composite of `ℓ` morphisms inducing zero on every `Hom(S⟦i⟧, -)` kills `Hom(W, -)` for `W` in the `ℓ`-th level | `CategoryTheory.ObjectProperty.comp_eq_zero_of_isGhostComp`, `CategoryTheory.ObjectProperty.comp_eq_zero_of_retractClosure`, `CategoryTheory.ObjectProperty.isGhost_shiftSum`, `CategoryTheory.ObjectProperty.comp_eq_zero_of_thickLevel` |
 | A family with, for each member, a coordinate where it is a unit and all others vanish is linearly independent; over a nontrivial commutative ring a finitely generated submodule holds only finitely many of its members | `linearIndependent_of_isolated_unit`, `finite_setOf_mem_of_isolated_unit` |
+| Convex sequences with unit corners: if `a(m + 1) - a(m) = g - 2e_m` with `e : ℤ → ℕ` non-increasing, equal to `g` far to the left and `0` far to the right, then `a` is convex and `a_m = c + Σ_{j ∈ J} \|m - j\|` with `#J = g` and `e_m = #{j ∈ J : m < j}`; `c = a_{m₁} - Σ_{q < n} e_{m₁ + q}` for every interval `[m₁, m₁ + n]` containing `J`, so `c ≥ 0` when that sum is at most `a_{m₁}`; the increment of `Σ_{j ∈ J} \|m - j\|` is `#J - 2#{j : m < j}` | `UnitCorners.exists_eq_add_sum_abs`, `UnitCorners.convex`, `UnitCorners.const_eq`, `UnitCorners.const_nonneg`, `UnitCorners.exists_multiset_of_antitone`, `Multiset.sum_abs_sub_succ` |
+| Over a field, a monic quintic with no root and no monic quadratic factor is irreducible, the quadratic factors being excluded by two coefficient equations once the cubic cofactor is solved for; the fitted quintics `x⁵ - 53x⁴ + 381x³ - 293x² + 79x - 3`, `x⁵ - 269x⁴ + 2109x³ - 2021x² + 295x - 3`, `x⁵ - 80x⁴ + 597x³ - 509x² + 106x - 3` are irreducible over `ℚ` (modulo `17`, `13`, `5`), and the cubics `x³ - 30x² + 18x - 5`, `x³ - 111x² + 99x - 5` too (no root modulo `7`) | `Polynomial.irreducible_monicQuintic`, `Polynomial.FittedQuintics.irreducible_quinticOne`, `irreducible_quinticTwo`, `irreducible_quinticThree`, `irreducible_cubicOne`, `irreducible_cubicTwo` |
+| The certificates of the closed towers of `T₂T₁T₀` and `T₂T₁T₀⁻¹` on a double plane: with the four-by-four tower matrices `M`, the deck matrices `!![19, -72; 33, -125]`, `!![19, 42; 33, 73]` and `D` with columns `∓(1, 0), (1, 1), (1, 2), (7, 12)`, `DM = ∓ND` and `(2, 3, 6, 36)M = 3ℓ₀DM`; `DMⁿ = εⁿNⁿD`; the values `6, 651, 69000, 7313349` and `6, 537, 49398, 4544079` with `b_{n+2} = 106b_{n+1} - b_n`, `b_{n+2} = 92b_{n+1} - b_n` | `Matrix.DoublePlaneTower.certificate_one`, `certificate_two`, `closedValueOne_values`, `closedValueTwo_values`, `closedValueOne_succ_succ`, `closedValueTwo_succ_succ`, `Matrix.mul_pow_eq_of_intertwine`, `Matrix.vecMul_pow_eq_of_certificate` |
+| A hyperbolic matrix of `SL(2, ℤ)`, read in `ℝ`, has Gelfand radius `sl2Rate \|tr\|`, for either sign of the trace | `Matrix.gelfandRadius_realSL`, `Matrix.realSL_pow` |
 
 ## What is proved from stated inputs
 
@@ -653,6 +657,8 @@ category, stability condition or K3 surface.
 | **`e^η = ρ_s` on a heaviest edge with letters of both signs**: if an edge `S_i, S_j` carries letters `T_a`, `T_b` acting on parity-graded classes as `T_{S_i}`, `T_{S_j}⁻¹` (the signed letters `U_s`, `V_s` of the form with rows `(0, -s)`, `(s, 0)`), with the parity-signed Euler pairings bounded by the counts, then `ρ_s ≤ e^η` for `s > 0`, and `e^η = ρ_s` on a bipartite configuration with counts at most `s ≥ 1`; the edge then has multiplicity at least `s` | `HomTwistSystem₀.HeaviestEdgeHypotheses`, `le_exp_homExponent_of_heaviestEdge`, `HeaviestEdgeHypotheses.le_h`, `HomTwistSystem.exp_homExponent_eq_of_heaviestEdge`, `signRule_edge` |
 | The ADE corollary: a simply laced bipartite configuration (every finite ADE diagram is a tree) with such an edge has `e^η = (1 + √5)/2`, at every valence; a single centre has `η = 0` | `HomTwistSystem.exp_homExponent_eq_goldenRatio`, `homExponent_eq_zero_of_subsingleton` |
 | Inverse letters: the bounds for `T_a⁻¹` from symmetry of `h` | `HomTwistSystem₀.upper_inv`, `lower_inv`, `withInverses` |
+| **The generator norm and the centres**: for symmetric `h`, any object `G` and a word `g = s_r ⋯ s_1` with syllables `T_{a_i}^{e_i}` and centres `c_i`, `h(G, gG) ≤ h(G, G) + Σ_i \|e_i\| h(G, c_i)(h(G, c_i) + Σ_{j < i} \|e_j\| h(G, c_j) h(c_i, g_{(j,i)} c_j))`, hence with `q ≥ h(G, c_i)` the bound `h(G, G) + q² Σ \|e_i\| + q² Σ_{i<j} \|e_i\|\|e_j\| h(c_j, g_{(i,j)} c_i)`; (U) for a power of a letter | `HomTwistSystem.h_generator_le`, `HomTwistSystem.h_generator_le_sq`, `HomTwistSystem.h_zpow_le`, `HomTwistSystem.h_sylWord_le` |
+| **A run of a twist** (`RunTwistSystem`): `\|H(x T_b^N y) - \|N\| μ_b(x) μ^b(y)\| ≤ H(xy)` for the centre norm `H(g) = Σ h(S_k, g S_c)` and the column and row masses over the entries that are not shifts of `S_b`; one syllable `\|X(x T_a^n)_{kb} - \|n\| p_{ab} X(x)_{ka}\| ≤ X(x)_{kb}`, the column of the centre unchanged, the exceptional row; both directions `H(xT_b^n y) + H(xT_b^{-j} y) ≥ (n + j) μ_b(x) μ^b(y)`; next to a long run, `μ_b ≥ c₁H` and `H(gh) ≤ KH(g)H(h)` give `H(xT_b^N y) ≥ (Nc₁²/2) H(x)H(y)` for `N ≥ 2K/c₁²` and the law `c₁²/(2B)` at a cut with `H(g₁)H(g₂) ≤ BN H(x)H(y)`, `B = AK` before the run and `A²K²` one letter into it | `RunTwistSystem.abs_centreNorm_run_sub_le`, `abs_entry_run_sub_le`, `entry_run_centre`, `entry_zpow_of_isShift`, `both_directions`, `centreNorm_run_ge`, `law_at_cut`, `law_at_cut_before`, `law_at_cut_one` |
 
 `HomTwistSystem₀.HeaviestEdgeHypotheses` has a class map on the orbit of `S_i` under `T_a`, `T_b`
 and four fields: the class of `S_i` is the first basis vector; `T_a` and `T_b` act on classes by the
@@ -684,6 +690,19 @@ model of the heaviest-edge hypotheses: on `ℤ^ι` with a skew form `B(u, v) = u
 `|B(u, v)| + 2[u = v]` and the twists `v ↦ v - B(e_i, v) e_i` form a twist system with the signed
 alphabet, every hypothesis of the equality holds, and it gives `e^η = ρ_s` for two centres at every
 `s ≥ 1` and `e^η = (1 + √5)/2` for `A₂` and `D₄`.
+
+`RunTwistSystem` adds to a twist system a predicate `IsShift U i` (`U` is a shift of `S_i`), the
+properties of shifts that a count sees, and the **run bound**
+`|h(U, T_a^N V) - |N| h(U, S) h(S, V)| ≤ h(U, V)` for `U`, `V` not shifts of `S = S_{c(a)}`. The run
+bound rests on the module structure of `Ext^*(S, V)` over `k[u]/u²`; it has no published proof and no
+human review. In a 2-Calabi–Yau category it follows from the count of the fibres of
+`V → T_S^N V` (`TwistTower.abs_a_add_sub_le` below). The instance `eulerTwistSystem` does not
+satisfy it (its letters are reflections). [K3TwistsTest/SkewTwistModel.lean](K3TwistsTest/SkewTwistModel.lean)
+is its consistency model, the skew model: line bundles of degrees `0, 3, 6` on an elliptic curve, the
+vectors `v_c = (1, 3c)` under the deck representation `ρ(T_i) v = v - det(v_i, v) v_i`, the count
+`|det(u, v)|`, with every pair pure: `det(u, T_i^N v) = det(u, v) - N det(u, v_i) det(v_i, v)`. The
+model is not spherical, and `D = T₀T₁T₂` acts on it with linear growth,
+`h(v_c, Dᴺ v_{c'}) = |3(c' - c) - 9N|`.
 
 ### The mass comparison and Theorem C
 
@@ -1104,11 +1123,31 @@ the 2-Calabi–Yau category `D^b(X)` of a K3 surface with its twist functors.
 | Asymptotic translation length `τ(g) = lim dist(p, gⁿ p)/n` of an isometric action (Fekete); a Hempel-type inequality `dist(p, gp) ≤ a log h(S_k, g S_k) + b` for a summand of the split generator gives `h_cat(g) ≥ τ(g)/a` | `translationLength`, `tendsto_translationLength`, `MassComparisonHypotheses.translationLength_div_le_hcat` |
 | Under hypothesis `(N)` at the later fractional turns, `h(A₀, A_k) ≥ 2 cosh Σ c_i`, strictly for `k ≥ 2` | `GeodesicChain.two_cosh_le_hom`, `GeodesicChain.two_cosh_lt_hom` |
 | `h(E, TⁿD) = h(E, D) + n h(E, S) h(S, D) - 2r_n` with `r_n` the rank of `Hom^*(E, P_n) → Hom^*(E, D)`, `r_n ≤ h(E, D)`, the parity count, and the case `r_n = 1` | `Pretriangulated.SphericalTwistData.totalHom_twistPow`, `rankDefect_le`, `totalHom_twistPow_modEq`, `totalHom_twistPow_of_rankDefect_eq_one` |
+| **The tower of a twist** (`TwistTower`): no class of `V_m = Hom^*(E, T_S^m F)` dies without a past, `ker(V_{m+1} → V_{m+1+n}) ⊂ im(V_m → V_{m+1})` in every degree; `e_m + s_{m+1} = g` and `a_{m+1} - a_m = g - 2e_m` for the classes that end and start; the run bound `\|a_{m+n} - ng\| ≤ a_m`; both directions `a_n + a_{-j} ≥ (n + j)g` | `Pretriangulated.TwistTower.ker_comp_le_range`, `endCount_add_startCount`, `a_succ_sub`, `abs_a_add_sub_le`, `both_directions` |
+| **Twisting is convex**: given `ι_{m+1} ∘ ψ ∘ δ_m = 0` (or `a_{m+1} ≤ g`) at every `m`, the graded form `dim ker(V_{m+1} → V_{m+2})` in degree `j + 1` at most `dim ker(V_m → V_{m+1})` in degree `j`, `e_m` non-increasing, `a` convex, and `h(E, T_S^m F) = c + Σ_{i=1}^{g} \|m - j_i\|` with integer twisting numbers `j_i`, `c ≥ 0` and `e_m = #{i : j_i > m}` | `Pretriangulated.TwistTower.kerDim_succ_le`, `endCount_succ_le`, `endCount_antitone`, `convex`, `exists_eq_add_sum_abs`, `eventually_endCount_eq_zero`, `eventually_endCount_eq_g`, `sum_endCount_le` |
+| **Closed towers** (`ClosedTowerHypotheses`): a tower bound `c_{n+1} ≤ c_n M` with `c_0 = r` and a deck bound `3\|ℓ(NⁿD)_j\| ≤ c_n(j)`, with `DM = εND`, `ε = ±1`, and `rM = 3ℓDM`, are both equalities for `n ≥ 1`: `c_n(j) = (rMⁿ)_j = 3\|ℓ(Nⁿ v_j)\|`; so for `T₂T₁T₀` and `T₂T₁T₀⁻¹` on a double plane `b_n = h(𝒪, Wⁿ𝒪(2H))` is the closed value of the certificate | `Matrix.ClosedTowerHypotheses.count_eq`, `ClosedTowerHypotheses.count_le`, `Matrix.DoublePlaneTower.count_eq_one`, `count_eq_two` |
+| **The entropy gap** (`EntropyGapHypotheses`): from the deck bound `ρ(N(γ)) ≤ λ(γ)` on a subgroup `Γ₀` and a power `gᵐ = γz` of every element with `γ ∈ Γ₀`, `N(z) = 1`, `λ(γz) = λ(γ)`, the deck bound `ρ(N(g)) ≤ λ(g)` for every `g`; when `N(g)` is hyperbolic with `b ≡ 0 (mod 3)`, `λ(g) ≥ 2 + √3` | `EntropyGapHypotheses.gelfandRadius_le`, `EntropyGapHypotheses.two_add_sqrt_three_le`, `two_add_sqrt_three_le_of_mem` |
 
 [K3TwistsTest/HempelChainModel.lean](K3TwistsTest/HempelChainModel.lean) gives the models: the
 straight chain of the double plane (`h(𝒪, A_j) = 3F_{2j}`, every turn integral) is a
 `GeodesicChain`, and `S = 0` with `TⁿD = D`, `P_n = 0` is a `SphericalTwistData` in any such
 category.
+
+`TwistTower` holds, in the same setting, the objects `F_m = T_S^m F` for `m ∈ ℤ` with their twist
+triangles, the fibres `P_n(F_m)` of the composites `F_m → F_{m+n}` with their triangles, the
+octahedral triangles `P_1(F_m) → P_{n+1}(F_m) → P_n(F_{m+1})`, and the counts `h(E, W_m) = g` and
+`h(E, P_n(F_m)) = ng`, `g = h(E, S) h(S, F)`; the second count is the field `cell_count` of
+`SphericalTwistData` along the tower, without published proof or human review. Convexity takes as a
+hypothesis at each `m` the vanishing `ι_{m+1} ∘ ψ ∘ δ_m = 0` (`TwistTower.OmegaVanishes`), which in a
+2-Calabi–Yau category comes from Serre duality and sphericity when `E` is not a shift of `F_{m+1}`;
+that argument comes from the notes too. `ClosedTowerHypotheses` holds the counts `h(S, Wⁿ P_j)` with
+the tower bound (from towers computed by hand in the notes) and the deck bound (from the action of the
+covering involution on `Ext`), and `EntropyGapHypotheses` the deck bound on `Γ₀` and the power of
+every element in `Γ₀` up to `ι[1]`; none of these has a published proof or a human review. The
+library has no derived category of a double plane:
+[K3TwistsTest/ClosedTowerModel.lean](K3TwistsTest/ClosedTowerModel.lean) (`c_n = rMⁿ`) and
+[K3TwistsTest/EntropyGapModel.lean](K3TwistsTest/EntropyGapModel.lean) (the deck representation with
+`λ = ρ ∘ N`) are the consistency models.
 
 ## Layout
 
@@ -1142,6 +1181,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/LargeVolumeExpansion.lean` | the second-order expansion `Σ_j ‖a r_j - ς_j + itδ_j‖ = R a + L t + C + O(1/t)` | `Complex` |
 | `Analysis/Complex/ConformalShift.lean` | the stable-class inequality `\|ς\| ≤ 4(1 + \|u\|/w)\|Z\|` above a height, the map `g̃` of a shift of the B-field along `ω`, its determinant and its distortion bound | `Complex` |
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
+| `Algebra/BigOperators/UnitCorners.lean` | convex sequences with unit corners: the multiset of corners of a non-increasing count, the formula `c + Σ \|m - j\|`, convexity, the constant | `UnitCorners`, `Multiset` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/TwistCountCone.lean` | the cone lemma for two twists `U`, `V` with `n ≥ 3`: words of syllables, the cut inequality, growth `2^{syl}`, faithfulness of the count representation | `Matrix` |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
@@ -1151,6 +1191,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/HomDefect.lean` | the defect identity for `Hom(S, -)` on a distinguished triangle, its uniqueness and its values at `t = ±1` | `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/Ghost.lean` | ghosts, the ghost lemma, the levels of `thick(S)` | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Triangulated/SphericalTwistData.lean` | `SphericalTwistData`: the twist count with its rank defect | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/TwistTower.lean` | `TwistTower`: the tower of a twist, no class dies without a past, the run bound, convexity and the twisting numbers | `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/HomSplitting.lean` | Hom groups that split along a triangle or a Postnikov tower for degree reasons; the count through a quotient for `Hom(-, X)` | `CategoryTheory.Pretriangulated`, `CategoryTheory.Triangulated` |
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Algebra/Module/Submodule/FlagLift.lean` | two lifts of a flag across a submodule coincide when `Hom(J, K/D) = 0` | `Submodule` |
@@ -1160,6 +1201,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/GroupAction/TwistSystem/Orbit.lean` | the orbit of the centres; invariance of `P_q` and `η` under maps compatible on it | root |
 | `GroupTheory/GroupAction/TwistSystem/Bipartite.lean` | the coupling graph of the centres and the bipartite bound `e^η ≤ ρ_s` | root |
 | `GroupTheory/GroupAction/TwistSystem/TightSeed.lean` | count cocycles over a twist system: a tight rate bounds `η` from below | root |
+| `GroupTheory/GroupAction/TwistSystem/GeneratorNorm.lean` | words by syllables, (U) for a power of a letter, the generator norm bounded by the counts between the centres | root |
+| `GroupTheory/GroupAction/TwistSystem/RunBound.lean` | `RunTwistSystem`: the run bound, the centre norm and masses, a run of a twist, one syllable, both directions, the law next to a long run | root |
 | `GroupTheory/GroupAction/TwistSystem/HeaviestEdge.lean` | `HeaviestEdgeHypotheses`: `e^η = ρ_s` on a heaviest edge with letters of both signs, the golden ratio for ADE, a single centre | root |
 | `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |
 | `GroupTheory/GroupAction/FourPointEnvelope.lean` | `GrowthNorm`: the metric `log(K H(g⁻¹h))`, the doubling test, the envelope with `s = 0`, the stopping rule, the zero-entropy bound, the transfer step; the instance from the mass comparison inputs | `Gromov`, root |
@@ -1176,6 +1219,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Matrix/SignRule.lean` | count and signed letters, the sign rule with the parity-graded form, word-level domination | `Matrix` |
 | `LinearAlgebra/Matrix/SpecialLinearGroup/DeckRepresentation.lean` | the deck representation of three twists in `SL(2, ℤ)`: ping-pong on six slope intervals, faithfulness, words without a turn along `D`, the coordinates `(r, c)`, the cusp matrices | `DoublePlaneDeck` |
 | `LinearAlgebra/Matrix/SpecialLinearGroup/TraceGap.lean` | the trace gap `\|tr\| ≥ 4` for `b ≡ 0 (mod 3)`, the subgroup `a ≡ d ≡ 1`, `b ≡ 0`, `sl2Rate 4 = 2 + √3` | `DoublePlaneDeck`, `Matrix` |
+| `LinearAlgebra/Matrix/SpecialLinearGroup/EntropyGap.lean` | `EntropyGapHypotheses`: the deck bound for every element from a subgroup and a power, the gap `2 + √3`; real matrices of `SL(2, ℤ)` | root, `Matrix` |
+| `LinearAlgebra/Matrix/ClosedTower.lean` | `ClosedTowerHypotheses`: a tower bound against a signed bound through a rectangular intertwiner; the certificates of `T₂T₁T₀` and `T₂T₁T₀⁻¹` | `Matrix`, `Matrix.DoublePlaneTower` |
 | `LinearAlgebra/Lattice/Mukai/PicardRankOne.lean` | the Mukai lattice of a Picard-rank-one K3 in coordinates: module structure, pairing, roots, punctures | `MukaiVector` |
 | `LinearAlgebra/Lattice/Mukai/DoublePlaneDeck.lean` | the three-by-three deck representation `ρ₃` of a double plane, its comparison with `ρ`, `⊗L^n`, the Euler form and `χ⁻`, the symmetry `θ₃` | `DoublePlaneDeck` |
 | `LinearAlgebra/Lattice/Mukai/Rotation.lean` | the rotation `Φ = T_𝒪 ∘ (⊗L)`, chain words, its matrix, characteristic polynomial and orders | root, `MukaiVector` |
@@ -1380,6 +1425,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `NumberTheory/SUnitSpectral.lean` | the S-unit theorem for spectral moduli of a matrix semigroup and its family form | `Matrix` |
 | `LinearAlgebra/Matrix/SingularReduction.lean` | spectral radius of a restriction; invertible letter matrices from singular ones | `Module.End`, `Matrix` |
 | `RingTheory/Polynomial/DoublePlaneCubics.lean` | the cubics `P_s` and block matrices `M_s` of the double plane: real roots, irreducibility, primes, units | `Polynomial.DoublePlane` |
+| `RingTheory/Polynomial/FittedQuintics.lean` | monic quintics with no root and no quadratic factor; the fitted quintics and cubics are irreducible over `ℚ` | `Polynomial`, `Polynomial.FittedQuintics` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LetterObstruction.lean` | no fixed letter matrices for `T₀^{±1}, T₁^{±1}, T₃^{±1}`; the unit test | `AlgebraicGeometry.K3.PicardRankOne.DoublePlane` |
 | `Analysis/Topical/Basic.lean` | monotone homogeneous maps, the cycle time, other starts, sub-solutions | `MonotoneHomogeneous` |
 | `Analysis/Topical/CollatzWielandt.lean` | Collatz–Wielandt bounds, the ratio test, the linear case | `MonotoneHomogeneous` |
