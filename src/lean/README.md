@@ -1158,10 +1158,14 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | Module under `K3Twists/` | Job | Namespace |
 |---|---|---|
 | `Analysis/SpecificLimits/GrowthRate.lean` | exponential growth rates of sequences: Fekete with a constant and with a gap, padding, a submultiplicative sequence without polynomial envelope, doubling and the envelope, the dyadic two-sided bound, the prefix lemma | `Real` |
-| `Analysis/Subadditive.lean` | Fekete's lemma between two linear bounds | root (`Subadditive`) |
+| `Analysis/SpecificLimits/Concentration.lean` | concentration of weights at `Nτ` from a bound on exponential moments: the finite-sum Chernoff bound with a polynomial factor | root |
 | `Analysis/SpecialFunctions/CoshChain.lean` | the chain inequality for hyperbolic cosines, the chain bound with a constant, the sharp constant at `arcosh(3/2)` | `Real`, `Quiver.Kronecker` |
+| `Analysis/SpecialFunctions/SinhRatio.lean` | `sinh(3h/2)/sinh(h/2) = n² - 1`, `sinh(5h/4)/sinh(h/4) = n² + n - 1`, the ratios `ρ_k` seen by the holes on the axis of a two-twist translation and their lower bounds | `Real` |
+| `Analysis/Subadditive.lean` | Fekete's lemma between two linear bounds | root (`Subadditive`) |
 | `Analysis/SpecialFunctions/Integrals/RotatedHeart.lean` | the two integrals over the rotated hearts | root |
 | `GroupTheory/Commutator/ForkWord.lean` | fork words are conjugate to a two-letter period | root |
+| `GroupTheory/Quasimorphism.lean` | quasimorphisms and their homogenization: existence by Fekete, distance at most the defect, homogeneity, conjugation invariance | root |
+| `GroupTheory/FreeGroup/PairCount.lean` | the pair count of a reduced word, a quasimorphism of defect one; the shifting number `τ = -½ f̄` of two-twist words, its values, and integrality on the even subgroup | `FreeGroup` |
 | `Analysis/Matrix/GelfandRadius.lean` | rates of nonnegative matrices, certificates and variational bounds for the Gelfand radius, the `SL₂` rate and the Thurston matrices | `Matrix` |
 | `Analysis/Matrix/BipartiteCompression.lean` | the compression of bipartite multitwists to Thurston matrices and the rate of their words | `Matrix.BipartiteCompression` |
 | `Analysis/Matrix/JointSpectralRadius.lean` | word maxima in a monoid, the joint spectral radius, a pair of unipotent matrices and the triangle | `Monoid`, `Matrix` |
@@ -1219,6 +1223,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Matrix/SignRule.lean` | count and signed letters, the sign rule with the parity-graded form, word-level domination | `Matrix` |
 | `LinearAlgebra/Matrix/SpecialLinearGroup/DeckRepresentation.lean` | the deck representation of three twists in `SL(2, ℤ)`: ping-pong on six slope intervals, faithfulness, words without a turn along `D`, the coordinates `(r, c)`, the cusp matrices | `DoublePlaneDeck` |
 | `LinearAlgebra/Matrix/SpecialLinearGroup/TraceGap.lean` | the trace gap `\|tr\| ≥ 4` for `b ≡ 0 (mod 3)`, the subgroup `a ≡ d ≡ 1`, `b ≡ 0`, `sl2Rate 4 = 2 + √3` | `DoublePlaneDeck`, `Matrix` |
+| `LinearAlgebra/Matrix/SpecialLinearGroup/QTwistCountRep.lean` | the `q`-deformed count representation `ψ_s` of two twists, `ψ_1` as the count representation, the trace symmetry `tr ψ_{s⁻¹} = tr ψ_s` | `Matrix` |
+| `LinearAlgebra/Matrix/SpecialLinearGroup/TwistDescent.lean` | the count representation over `ℤ`: the congruence modulo `(n², n; n, n²)`, one step of the Euclidean descent, injectivity by ping-pong, stabilizers of `e_j` and cosets | `Matrix` |
 | `LinearAlgebra/Matrix/SpecialLinearGroup/EntropyGap.lean` | `EntropyGapHypotheses`: the deck bound for every element from a subgroup and a power, the gap `2 + √3`; real matrices of `SL(2, ℤ)` | root, `Matrix` |
 | `LinearAlgebra/Matrix/ClosedTower.lean` | `ClosedTowerHypotheses`: a tower bound against a signed bound through a rectangular intertwiner; the certificates of `T₂T₁T₀` and `T₂T₁T₀⁻¹` | `Matrix`, `Matrix.DoublePlaneTower` |
 | `LinearAlgebra/Lattice/Mukai/PicardRankOne.lean` | the Mukai lattice of a Picard-rank-one K3 in coordinates: module structure, pairing, roots, punctures | `MukaiVector` |
@@ -1250,6 +1256,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Matrix/ZMatrix/SignCoherence.lean` | sign coherence of the roots of a positive semidefinite symmetric Z-matrix | `Matrix` |
 | `LinearAlgebra/Matrix/ZMatrix/OneSummand.lean` | roots of an orthogonal sum lie in one summand | `LinearMap.BilinForm` |
 | `LinearAlgebra/Matrix/IsotropicRankTwo.lean` | a symmetric `2 × 2` matrix is isotropic iff minus its determinant is a square | `Matrix` |
+| `LinearAlgebra/Matrix/QuadraticPencil.lean` | the quotient of two positive definite binary quadratic forms lies between the roots of `det (Q' - tQ)` and attains them; quotients of sums; suprema over dense directions | `Matrix` |
 | `LinearAlgebra/Matrix/Cartan/Basic.lean` | finite-type Cartan matrices from certificates; `E₆`, `E₇`, `E₈`, `Ẽ₈` | `Matrix`, `CartanMatrix` |
 | `LinearAlgebra/Matrix/Cartan/Opposition.lean` | `(1 + ι)C⁻¹` for `E₆`, `E₇`, `E₈` and the `D₄` leaf | `CartanMatrix` |
 | `LinearAlgebra/Matrix/Cartan/Determinant.lean` | the determinants of `Aₙ` and `Dₙ` | `Matrix`, `CartanMatrix` |
@@ -1271,6 +1278,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Combinatorics/DT/RowSeries.lean` | the row series of a transported point: closed form, alternating class, cycles, transition under the deep reflection, changes of winding origin, normalized limits | `RowSeries` |
 | `Combinatorics/Enumerative/PlanePartition.lean` | a verified enumerator of plane partitions as finite lower sets of `ℕ³`; their numbers up to six | `PlanePartition` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/CentralCharge.lean` | central charges, the half-turn of a twist, the opening example | `AlgebraicGeometry.K3.PicardRankOne` |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/ChargeSinh.lean` | `Z_z(δ) = -dr(z - h)(z - h̄)` and `\|Z_z(δ)\| = 2 Im(z) √d sinh d(z, h)` for a root with hole `h`; finitely many roots of bounded charge | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallArithmetic.lean` | the integers of a wall with two spherical simples | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/ThetaWords.lean` | `⊗𝒪(mH)` in Picard rank one; the word `Θ = (- ⊗ 𝒪(H)) ∘ T_𝒪` in each degree | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Tile.lean` | the tiles and the cusp element for `d = 1, 2`: half-turns on the projective line, their product, the reflections on classes, the length of `c^n t₀` | same |
@@ -1288,6 +1296,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/ObjectProperty/CoreflectionShift.lean` | coreflections into a shifted class: the radical after a tilt represents `Ext¹`; full subcategories, adjoint equivalences and autoequivalences; a single brick; representing objects; existence from a chain condition | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Subobject/FullyFaithful.lean` | subobjects along a fully faithful functor: the image of a subobject, order reflection, the order isomorphism | `CategoryTheory.Functor`, `CategoryTheory.Subobject` |
 | `CategoryTheory/MassProfile/Basic.lean` | profiles `Obj → ℝ≥0` with the arrow action, `Hom` profiles, limits of normalized profiles, the Thompson and half-Hilbert pseudometrics of profiles | `Profile` |
+| `CategoryTheory/MassProfile/Displacement.lean` | the stretch factor `P(g)`, the displacement `½ log (P(g) P(g⁻¹))` in the half-Hilbert pseudometric, submultiplicativity; `DisplacementHypotheses`: the entropy as a lower bound | `Profile`, root (`DisplacementHypotheses`) |
+| `CategoryTheory/MassProfile/OrbitDisc.lean` | the Hilbert pseudometric from the range of ratios; the mass on an orbit disc and `d_S(Q, Q') = ¼ log (λ_max/λ_min)` | root, `Profile` |
 | `CategoryTheory/MassProfile/FibreFunctor.lean` | fibre-functor profiles: `μ_F ≥ \|⟨w_F, v⟩\|` with parity | root (`FibreFunctorProfile`) |
 | `CategoryTheory/MassProfile/ClassInfimum.lean` | class infima of profiles: order properties, equivariance, lower bounds and limits, upper semicontinuity, attainment, fibre-functor parity | `Profile`, `FibreFunctorProfile` |
 | `CategoryTheory/MassProfile/LargeVolume.lean` | `LargeVolumeHypotheses`: the large-volume limit of the masses, the cusp point `[R]` and the point measurement as its value on translates | root (`LargeVolumeHypotheses`) |
