@@ -125,7 +125,8 @@ theorem eventually_abs_norm_charge_sub_le {κ : ℝ} (hκ : 0 < κ) (f : ℝ × 
     have hpos : 0 < t ^ 2 / κ * |f.1| + c := by linarith
     have hexp : largeVolumeExpected κ t f = t ^ 2 / κ * |f.1| + c := by
       simp [largeVolumeExpected, hr, c]
-    have h := abs_sub_le_of_sq_sub_sq (largeVolumeNorm_nonneg κ t f) hpos (normSq_charge_sub_sq hκ t hr)
+    have h :=
+      abs_sub_le_of_sq_sub_sq (largeVolumeNorm_nonneg κ t f) hpos (normSq_charge_sub_sq hκ t hr)
     rw [hexp]
     refine h.trans ?_
     simp only [largeVolumeBound, ne_eq, hr, not_false_eq_true, ↓reduceIte]

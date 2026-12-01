@@ -18,9 +18,9 @@ surface with `Pic X = ℤH`, `H² = 2d`, `d > 0` (`ClassSum`), for every family 
   `CuspParameters.lean` (`orbitCharge`); it is the geometric charge `charge d (b + it)` moved by
   `x + iy ↦ x + tτy` (`orbitCharge_eq`);
 * the mass of a sum is `Σ_j ‖r_jP + c_jQ - s_j‖` over its summands (`sumMass`);
-* the HN vector of a summand `(r, c, s)` is `(r, 2dc)`, so the HN sum is `Σ_j ‖r_jP + c_jQ‖`, and the
-  mass differs from it by at most `Σ_j |s_j|` for every `n`: the field `abs_mass_sub_le` holds with
-  no height at all;
+* the HN vector of a summand `(r, c, s)` is `(r, 2dc)`, so the HN sum is `Σ_j ‖r_jP + c_jQ‖`, and
+  the mass differs from it by at most `Σ_j |s_j|` for every `n`: the field `abs_mass_sub_le` holds
+  with no height at all;
 * the test objects are the line bundles `𝒪, 𝒪(H), 𝒪(2H)`, with HN vectors `(1, 0)`, `(1, 2d)`,
   `(1, 4d)`.
 
@@ -85,8 +85,8 @@ lemma abs_norm_orbitCharge_sub_le (hd : 0 < d) (b t : ℝ) (τ : ℂ) (x : Mukai
     field_simp
   rw [h]
   refine (abs_norm_sub_norm_le _ _).trans (le_of_eq ?_)
-  rw [orbitCharge, sub_sub_cancel_left, norm_neg, show ((x.s : ℂ)) = ((x.s : ℝ) : ℂ) by push_cast; rfl,
-    norm_real, Real.norm_eq_abs]
+  rw [orbitCharge, sub_sub_cancel_left, norm_neg,
+    show ((x.s : ℂ)) = ((x.s : ℝ) : ℂ) by push_cast; rfl, norm_real, Real.norm_eq_abs]
 
 /-- `(sumMass Z U : ℝ) = Σ_j ‖Z(x_j)‖`. -/
 lemma coe_sumMass (Z : ClassCharge) (U : ClassSum) :

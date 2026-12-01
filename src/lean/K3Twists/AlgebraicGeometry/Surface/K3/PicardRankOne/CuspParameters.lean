@@ -54,7 +54,8 @@ noncomputable def cuspTau (τ : ℂ) : ℂ := cuspQ d a b τ / (2 * cuspP d a b 
 `x + iy ↦ x + tτy` is `rP + cQ - s` on the class `(r, c, s)`. -/
 theorem conformal_charge_eq (t : ℝ) (τ : ℂ) (r c s : ℝ) :
     let Z := charge (d : ℂ) (b + t * I) ⟨r, c, s⟩
-    (Z.re : ℂ) + Z.im * (t * τ) = r * cuspP d (d * t ^ 2) b τ + c * cuspQ d (d * t ^ 2) b τ - s := by
+    (Z.re : ℂ) + Z.im * (t * τ) =
+      r * cuspP d (d * t ^ 2) b τ + c * cuspQ d (d * t ^ 2) b τ - s := by
   intro Z
   have hZ : Z = ((d * r * t ^ 2 - (s - 2 * d * b * c + d * b ^ 2 * r) : ℝ) : ℂ) +
       ((t * (2 * d * (c - r * b)) : ℝ) : ℂ) * I := by
@@ -127,7 +128,8 @@ theorem cuspTau_eq_of_ne_zero {d b t : ℝ} (hd : d ≠ 0) (hb : b ≠ 0) (ht : 
     (hP : cuspP d (d * t ^ 2) b τ ≠ 0)
     (hτ : τ - (1 / (2 * b) - b / (2 * t ^ 2) : ℝ) ≠ 0) :
     cuspTau d (d * t ^ 2) b τ = -1 / (2 * b) -
-      ((1 / (4 * b ^ 2) + 1 / (4 * t ^ 2) : ℝ) : ℂ) / (τ - (1 / (2 * b) - b / (2 * t ^ 2) : ℝ)) := by
+      ((1 / (4 * b ^ 2) + 1 / (4 * t ^ 2) : ℝ) : ℂ) /
+        (τ - (1 / (2 * b) - b / (2 * t ^ 2) : ℝ)) := by
   have hd' : (d : ℂ) ≠ 0 := by exact_mod_cast hd
   have hb' : (b : ℂ) ≠ 0 := by exact_mod_cast hb
   have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht

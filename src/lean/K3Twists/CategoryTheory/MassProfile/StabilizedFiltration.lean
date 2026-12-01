@@ -35,7 +35,7 @@ published field and two identities.
   and torsion degrees off the limit factors, whose possible types are listed in Bayer's Lemma 4.2.
 
 On the orbit of `σ_t` under the real matrices fixing `1` and sending `i` to `τ`, the HN filtrations
-do not change and the mass is `Σ_j ‖a(r_j + κδ_jτ) - ς_j‖`; it is within `Σ_j |ς_j|` of `a ℓ_τ`,
+do not change and the mass is `Σ_j ‖a(r_j + κ δ_j τ) - ς_j‖`; it is within `Σ_j |ς_j|` of `a ℓ_τ`,
 the polygon length of the vectors `(r_j, δ_j)` (`Complex.abs_sum_norm_sub_polygonLength_le`).
 -/
 

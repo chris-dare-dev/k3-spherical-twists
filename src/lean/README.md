@@ -1038,6 +1038,11 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/Birkhoff2.lean` | the ratio map of a `2 × 2` matrix, Birkhoff's contraction coefficient `tanh(Δ/4)` | `Matrix` |
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
+| `Analysis/Complex/OrbitMass.lean` | orbit masses `Σ ‖α_j + c_jτ‖`: convex, Lipschitz with constant `Σ \|c_j\|`, within `Σ \|α_j\|` of `‖τ‖ Σ \|c_j\|` | `Complex` |
+| `Analysis/Complex/PolygonLength.lean` | polygon lengths `Σ ‖ρ + κθτ‖` of HN vectors: the error bound at large volume, shears as Möbius maps and their iterates, merging, the rim, continuity and the limit at infinity | `Complex`, `Multiset` |
+| `Analysis/Complex/ClosedDisc.lean` | the closed disc `ℍ ∪ ℝ ∪ {∞}` as the unit disc through the Cayley map, polygon lengths on it, and the closed embedding by three values | `Complex` |
+| `Analysis/Complex/LargeVolumeExpansion.lean` | the second-order expansion `Σ_j ‖a r_j - ς_j + itδ_j‖ = R a + L t + C + O(1/t)` | `Complex` |
+| `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
 | `Analysis/Normed/Algebra/PowerBound.lean` | the polynomial envelope of powers from an annihilating polynomial; complex matrices | root, `Matrix` |
@@ -1110,6 +1115,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/MassProfile/ClassInfimum.lean` | class infima of profiles: order properties, equivariance, lower bounds and limits, upper semicontinuity, attainment, fibre-functor parity | `Profile`, `FibreFunctorProfile` |
 | `CategoryTheory/MassProfile/LargeVolume.lean` | `LargeVolumeHypotheses`: the large-volume limit of the masses, the cusp point `[R]` and the point measurement as its value on translates | root (`LargeVolumeHypotheses`) |
 | `CategoryTheory/MassProfile/ProjectiveJoin.lean` | profiles as real functionals, the action as a continuous linear map, equivariance of projective joins and of joins of `Hom` profiles | `Profile` |
+| `CategoryTheory/MassProfile/LargeVolumeDisc.lean` | `LargeVolumeDiscHypotheses`: the cusp law as a cluster-set theorem, every limit at the large-volume cusp is a point of the closed disc, convergence iff `τ_eff` converges | root (`LargeVolumeDiscHypotheses`) |
+| `CategoryTheory/MassProfile/StabilizedFiltration.lean` | `StabilizedFiltrationHypotheses`: the expansion of masses at large volume and the large-volume limit from a stabilized HN filtration; `LargeVolumeHypotheses.ofStabilized` | root |
 | `CategoryTheory/Abelian/TorsionTheory/Radical.lean` | the radical as a coreflection: monic counit, existence on Noetherian objects or from coproducts, generators, `Ext¹`, a torsion pair from a potential | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Triangulated/TStructure/HeartAbelian.lean` | the heart of a t-structure is abelian; its short exact sequences are distinguished triangles | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Homology.lean` | the cohomology functor `H⁰` of a t-structure with values in a heart is homological | `CategoryTheory.Triangulated.TStructure` |
@@ -1131,6 +1138,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PointMassEstimates.lean` | the inequalities inside Lemma A.1 and the constant `K` | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PointMass.lean` | the point-mass corollary from its inputs (`PointMassHypotheses` extends `MassComparisonHypotheses`) | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LargeVolume.lean` | the instance of `LargeVolumeHypotheses` on the classes of Picard rank one with the geometric charges at `z = it` | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/CuspParameters.lean` | the parameters `P`, `Q`, `τ_eff` of the moved geometric stability conditions, `Im(P̄Q)`, the Möbius form of `τ_eff`, the growth of `‖P‖ + ‖Q‖` | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/LargeVolumeDisc.lean` | the instances of `LargeVolumeDiscHypotheses` and `StabilizedFiltrationHypotheses` on the classes of Picard rank one | same |
+| `AlgebraicGeometry/Surface/K3/HeightArithmetic.lean` | the real inequalities behind stability above a height, `χ` of two roots of Picard rank one, the quadratic forms vanishing on line bundles | `HeightArithmetic`, `MukaiVector`, `PeriodForm` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/TwistWords.lean` | standard words and the words `Θ`, `Ψ` of the mass section | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/EulerTwistSystem.lean` | the twist system of `𝒪_X` and `𝒪_X(H)` read through the Euler pairing, with positive exponent | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/PeriodicWitness.lean` | the periodic witness `(T_S T_B)ⁿ` and the bound `η ≥ log(d + 1)` for the Euler-pairing system | same |
@@ -1275,6 +1285,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/MassAdditivity.lean` | partial charges and their jumps, the mass from the jumps, flag reassembly iff additive mass |
 | `Triangulated/StabilityCondition/Mass/CutLoss.lean` | additivity at equal phases and on biproducts; the cut-loss lemma and its dual; the cell count |
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
+| `Triangulated/StabilityCondition/Mass/Conformal.lean` | masses along a conformal orbit: `τ ↦ M_{σ,p_τ}(E)` is an orbit mass, convex and Lipschitz | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
 | `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |

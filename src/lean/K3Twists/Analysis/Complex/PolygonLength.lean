@@ -25,7 +25,7 @@ the objects with HN vectors `V`. The carrier is a multiset of vectors of `ℝ ×
 ## Main statements
 
 * `Complex.abs_sum_norm_sub_polygonLength_le`: the masses at large volume differ from `a ℓ_τ` by
-  at most `Σ |ς_j|`: `|Σ_j ‖a(r_j + κδ_jτ) - ς_j‖ - a ℓ_τ| ≤ Σ_j |ς_j|`.
+  at most `Σ |ς_j|`: `|Σ_j ‖a(r_j + κ δ_j τ) - ς_j‖ - a ℓ_τ| ≤ Σ_j |ς_j|`.
 * `Complex.polygonLength_shear`: under the shear `θ ↦ θ - ρe/κ`, the length at `τ` is
   `‖1 - eτ‖` times the length of the original vectors at `τ/(1 - eτ)`.
 * `Complex.shearMoebius_iterate` and `Complex.tendsto_shearMoebius_iterate`: the iterates of
@@ -93,7 +93,7 @@ lemma _root_.Multiset.abs_sum_map_sub_sum_map_le {α : Type*} (V : Multiset α) 
       _ ≤ _ := add_le_add le_rfl ih
 
 /-- **Masses at large volume and polygon lengths.** For triples `(r_j, δ_j, ς_j)` and `a > 0`,
-`|Σ_j ‖a(r_j + κδ_jτ) - ς_j‖ - a ℓ_τ| ≤ Σ_j |ς_j|`, where `ℓ_τ` is the length of the vectors
+`|Σ_j ‖a(r_j + κ δ_j τ) - ς_j‖ - a ℓ_τ| ≤ Σ_j |ς_j|`, where `ℓ_τ` is the length of the vectors
 `(r_j, δ_j)`. -/
 theorem abs_sum_norm_sub_polygonLength_le (κ : ℝ) (τ : ℂ) {a : ℝ} (ha : 0 ≤ a)
     (W : Multiset (ℝ × ℝ × ℝ)) :
@@ -111,7 +111,7 @@ theorem abs_sum_norm_sub_polygonLength_le (κ : ℝ) (τ : ℂ) {a : ℝ} (ha : 
   refine (abs_norm_sub_norm_le _ _).trans (le_of_eq ?_)
   rw [sub_sub_cancel_left, norm_neg, Complex.norm_real, Real.norm_eq_abs]
 
-/-- The same bound divided by `a > 0`: `|Σ_j ‖a(r_j + κδ_jτ) - ς_j‖/a - ℓ_τ| ≤ Σ_j |ς_j|/a`. -/
+/-- The same bound divided by `a > 0`: `|Σ_j ‖a(r_j + κ δ_j τ) - ς_j‖/a - ℓ_τ| ≤ Σ_j |ς_j|/a`. -/
 theorem abs_sum_norm_div_sub_polygonLength_le (κ : ℝ) (τ : ℂ) {a : ℝ} (ha : 0 < a)
     (W : Multiset (ℝ × ℝ × ℝ)) :
     |(W.map fun w ↦ ‖(a : ℂ) * ((w.1 : ℂ) + κ * w.2.1 * τ) - w.2.2‖).sum / a -

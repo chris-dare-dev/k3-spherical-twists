@@ -228,7 +228,8 @@ theorem discTriple_injective {κ : ℝ} (hκ : κ ≠ 0) {x : Fin 3 → ℝ} (hx
 theorem isClosedEmbedding_discTriple {κ : ℝ} (hκ : κ ≠ 0) {x : Fin 3 → ℝ}
     (hx : Function.Injective x) :
     Topology.IsClosedEmbedding fun z : closedBall (0 : ℂ) 1 ↦ discTriple κ x z := by
-  have : CompactSpace (closedBall (0 : ℂ) 1) := isCompact_iff_compactSpace.1 (isCompact_closedBall _ _)
+  have : CompactSpace (closedBall (0 : ℂ) 1) :=
+    isCompact_iff_compactSpace.1 (isCompact_closedBall _ _)
   exact ((continuous_discTriple κ x).comp continuous_subtype_val).isClosedEmbedding
     ((discTriple_injective hκ hx).comp Subtype.val_injective)
 
