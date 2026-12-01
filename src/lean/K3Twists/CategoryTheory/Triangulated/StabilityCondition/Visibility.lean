@@ -169,8 +169,8 @@ structure VisibilityCore (Obj Stab Mark V : Type*) [AddAction ℤ Obj] [Topologi
   /-- The sphere of `ℓ` is stable near its marked hole. For a K3 surface this is Bayer–
   Bridgeland, arXiv:1310.8266, Lemma 5.3. For the Kuznetsov component of a cubic fourfold every
   root class carries a stable spherical object at a generic stability condition (BLMNPS,
-  Theorem 29.2 (1)); that the stability conditions near the hole are generic enough is an
-  argument of the research notes with no published proof and no human review. -/
+  Theorem 29.2 (1)); that the stability conditions near the hole are generic enough has no
+  published proof and no human review. -/
   exists_stable_sphere : ∀ ℓ, ∃ σ, Sees σ ℓ ∧ Stable σ (sphere ℓ)
 
 namespace VisibilityCore
