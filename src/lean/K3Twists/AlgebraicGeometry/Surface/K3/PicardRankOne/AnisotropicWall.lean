@@ -3,21 +3,30 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.WallMatrix
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallStep
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallStep.SphereCount
 
 /-!
 # In Picard rank one every wall is anisotropic, and the tower theorem follows
 
 Let `X` be a K3 surface with `Pic X = ℤH`, `H² = 2d`, and let a named wall (`WallStep`) have its
 class map in the Mukai lattice `MukaiVector ℤ` with the Mukai pairing. This file proves that every
-phase of such a wall has no isotropic sum of stable sphere classes, from two cited facts and the
+phase of such a wall has no isotropic sum of stable sphere classes, from three cited facts and the
 lattice:
 
-* **at most two sphere types**: in Picard rank one a phase of a wall has at most two stable
-  spherical objects up to isomorphism (Bayer–Bridgeland, arXiv:1310.8266, Lemma 3.3 and
-  Proposition 3.4);
 * **Riemann–Roch**: the class of a stable rigid object is a root, `v² = -2` (Mukai; Huybrechts,
-  *Fourier–Mukai transforms in algebraic geometry*, Ch. 10).
+  *Fourier–Mukai transforms in algebraic geometry*, Ch. 10);
+* **Serre duality**: non-isomorphic stable spheres of one phase pair nonnegatively, since
+  `⟨v(S), v(T)⟩ = -χ(S, T) = dim Ext¹(S, T)` when `Hom(S, T) = 0 = Hom(T, S)`;
+* **the period**: the charge does not send the rank-three Mukai lattice into a real line
+  (Bridgeland, arXiv:math/0307164, §8: the charge is the pairing with a period whose real and
+  imaginary parts span a positive definite plane).
+
+From these, **a phase has at most two sphere types** (`RankOneWall.card_le_two`, a theorem):
+the classes of three distinct sphere types of one phase would be linearly independent
+(`WallStep.linearIndependent_sphereClass`), while a charge that does not send the lattice of rank
+three into a line is plain (`AddMonoidHom.isPlain_of_finrank_le_three`), so no three independent
+classes have charges on one real line. This is the spherical case of Bayer–Bridgeland,
+arXiv:1310.8266, Lemma 3.3 and Proposition 3.4, which the library cited for it before.
 
 Then (`RankOneWall.anisotropic`): one sphere has no isotropic sum (`Matrix.noIsotropic_one`); two
 spheres of pairing `g` have one only at `g = 2` (`Matrix.isotropicSphereSum_two_iff`, which
@@ -45,6 +54,9 @@ has Gram matrix `[[-2, d + 2], [d + 2, -2]]` and is anisotropic for `d ≥ 1`
 ## Main results
 
 * `MukaiVector.eq_neg_of_pairing_eq_two`: two roots of pairing `2` are opposite.
+* `MukaiVector.isPlain_of_not_collinear`: a charge on the Mukai lattice that does not send it
+  into a real line is plain.
+* `RankOneWall.card_le_two`, `RankOneWall.finite`: at most two sphere types in each phase.
 * `RankOneWall.anisotropic`: a rank-one wall has no isotropic sphere sum at any phase.
 * `WallTowerHypotheses.tower_of_rankOne`: the tower theorem in Picard rank one, through the split
   tower theorem.
@@ -97,6 +109,20 @@ theorem eq_neg_of_pairing_eq_two {d : ℤ} (hd : 0 < d) {s t : MukaiVector ℤ} 
     · exact h
   ext <;> simp <;> lia
 
+instance : Module.Finite ℤ (MukaiVector ℤ) :=
+  Module.Finite.equiv (toMukaiLatticeEquiv (R := ℤ)).symm
+
+/-- The Mukai lattice of Picard rank one has rank three. -/
+theorem finrank_eq_three : Module.finrank ℤ (MukaiVector ℤ) = 3 := by
+  rw [(toMukaiLatticeEquiv (R := ℤ)).finrank_eq]
+  simp [MukaiLattice, Module.finrank_prod]
+
+/-- **A charge on the Mukai lattice of Picard rank one that does not send it into a real line is
+plain**: the lattice has rank three. -/
+theorem isPlain_of_not_collinear (Z : MukaiVector ℤ →+ ℂ)
+    (hZ : ∀ u : ℂ, ∃ x, ∀ r : ℝ, Z x ≠ r * u) : Z.IsPlain :=
+  Z.isPlain_of_finrank_le_three finrank_eq_three.le hZ
+
 end MukaiVector
 
 namespace AlgebraicGeometry.K3.PicardRankOne
@@ -108,18 +134,28 @@ variable {C : Type u} [Category.{w} C] [HasZeroObject C] [HasShift C ℤ]
   {b : MukaiBudget C} {d : ℤ} {v : K₀ C →+ MukaiVector ℤ} {carrier : Slicing C → ObjectProperty C}
   {t₁ t₂ : Slicing C}
 
-/-- **The Picard-rank-one inputs at a wall.** The classes of stable spheres are roots, and each
-phase has at most two sphere types. -/
+/-- **The Picard-rank-one inputs at a wall.** The classes of stable spheres are roots,
+non-isomorphic stable spheres of one phase pair nonnegatively, and the charge does not send the
+Mukai lattice into a real line. That each phase has finitely many, and at most two, sphere types
+is then a theorem (`RankOneWall.finite`, `RankOneWall.card_le_two`). -/
 structure RankOneWall (W : WallStep b (mukaiForm d) v carrier t₁ t₂) : Prop where
   /-- **Riemann–Roch**: a stable rigid object `S` has `End(S) = k`, `Ext¹(S, S) = 0` and, by Serre
   duality, `Ext²(S, S) = k`, so `v(S)² = -χ(S, S) = -2` (Mukai; Huybrechts, *Fourier–Mukai
   transforms in algebraic geometry*, Ch. 10). -/
   isRoot : ∀ φ S, W.IsSphere φ S → IsRoot d (classOf C v S)
-  /-- Finitely many sphere types in each phase. -/
-  finite : ∀ φ, Finite (W.SphereType φ)
-  /-- **At most two sphere types** in each phase of a wall, in Picard rank one
-  (Bayer–Bridgeland, arXiv:1310.8266, Lemma 3.3 and Proposition 3.4). -/
-  card_le_two : ∀ φ, Nat.card (W.SphereType φ) ≤ 2
+  /-- **Serre duality**: non-isomorphic stable spheres `S`, `T` of one phase are simple objects
+  of the abelian category `P_w(φ)` (Bridgeland, arXiv:math/0212237, Lemma 5.2), so
+  `Hom(S, T) = 0 = Hom(T, S)`, and by Serre duality `Ext²(S, T) = Hom(T, S)^∨ = 0`; with Mukai's
+  sign `⟨v(S), v(T)⟩ = -χ(S, T) = dim Ext¹(S, T) ≥ 0` (Huybrechts, *Fourier–Mukai transforms in
+  algebraic geometry*, Ch. 10). -/
+  pairing_nonneg : ∀ φ S T, W.IsSphere φ S → W.IsSphere φ T → ¬Nonempty (S ≅ T) →
+    0 ≤ pairing d (classOf C v S) (classOf C v T)
+  /-- **The charge is not collinear**: no real line `ℝu` contains the charges of all classes. The
+  charge of a stability condition in Bridgeland's component is the pairing with a period whose
+  real and imaginary parts span a positive definite plane (Bridgeland, arXiv:math/0307164,
+  Theorem 1.1 and §8); in Picard rank one the Mukai pairing is nondegenerate on the lattice
+  `ℤ ⊕ ℤH ⊕ ℤ`, so the charge does not send it into a line. -/
+  charge_not_collinear : ∀ u : ℂ, ∃ x, ∀ r : ℝ, W.wall.Z x ≠ r * u
 
 namespace RankOneWall
 
@@ -129,6 +165,32 @@ theorem isRoot_sphereClass (hW : RankOneWall W) {φ : ℝ} (i : W.SphereType φ)
     IsRoot d (W.sphereClass φ i) := by
   obtain ⟨S, hS, rfl⟩ := WallStep.SphereType.exists_eq_mk W i
   exact hW.isRoot φ S hS
+
+/-- The diagonal of the Gram matrix of a phase is `-2`. -/
+theorem gram_self (hW : RankOneWall W) {φ : ℝ} (i : W.SphereType φ) : W.gram φ i i = -2 :=
+  hW.isRoot_sphereClass i
+
+/-- Distinct sphere types of one phase pair nonnegatively. -/
+theorem gram_nonneg (hW : RankOneWall W) {φ : ℝ} (i j : W.SphereType φ) (hij : i ≠ j) :
+    0 ≤ W.gram φ i j := by
+  obtain ⟨S, hS, rfl⟩ := WallStep.SphereType.exists_eq_mk W i
+  obtain ⟨T, hT, rfl⟩ := WallStep.SphereType.exists_eq_mk W j
+  rw [WallStep.gram_apply, WallStep.sphereClass_mk, WallStep.sphereClass_mk, mukaiForm_apply]
+  exact hW.pairing_nonneg φ S T hS hT fun h => hij ((WallStep.SphereType.mk_eq_mk_iff W hS hT).2 h)
+
+/-- The charge of a rank-one wall is plain. -/
+theorem isPlain (hW : RankOneWall W) : W.wall.Z.IsPlain :=
+  isPlain_of_not_collinear _ hW.charge_not_collinear
+
+/-- Finitely many sphere types in each phase. -/
+theorem finite (hW : RankOneWall W) (φ : ℝ) : Finite (W.SphereType φ) :=
+  W.finite_sphereType hW.isPlain hW.gram_self hW.gram_nonneg
+
+/-- **At most two sphere types** in each phase of a wall, in Picard rank one: the spherical case
+of Bayer–Bridgeland, arXiv:1310.8266, Lemma 3.3 and Proposition 3.4, here a theorem
+(`WallStep.card_sphereType_le_two`). -/
+theorem card_le_two (hW : RankOneWall W) (φ : ℝ) : Nat.card (W.SphereType φ) ≤ 2 :=
+  W.card_sphereType_le_two hW.isPlain hW.gram_self hW.gram_nonneg
 
 /-- **A wall in Picard rank one is anisotropic**: no phase has an isotropic sum of the classes of
 its stable spheres. -/

@@ -322,7 +322,12 @@ structure CentralAnnihilatorHypotheses (C : Type*) [Category* C] [Preadditive C]
   letter_preservesZeroMorphisms : ∀ i, (letter i).PreservesZeroMorphisms
   /-- **The linearity criterion** (a field): each letter commutes with `z`. For a twist at a
   centre `S` it follows from `z_S = 0` and `Ext^{-1}(S, S) = 0` through the twist kernel
-  (Seidel–Thomas, arXiv:math/0001043, §2); that argument needs functorial cones. -/
+  (Seidel–Thomas, arXiv:math/0001043, §2); that argument needs functorial cones. For the
+  functions of the maximal ideal at the image of an ADE fibre and every spherical object on the
+  fibre, the kernel argument is written out in notes that have no published proof and no human
+  review. The obstruction it gives is silent at the nodes of the fibre and on components of
+  multiplicity at least two, where every such function already kills the curve with an embedded
+  point; how that object deforms is not formalized. -/
   letter_commutes : ∀ i, (letter i).CommutesWithCenter z
   /-- The seed, for instance a point `𝒪_x`. -/
   seed : C
