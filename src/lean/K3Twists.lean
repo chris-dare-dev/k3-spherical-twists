@@ -380,6 +380,7 @@ import K3Twists.Order.Valuation
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Budget
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Cut
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Ext
+import K3Twists.RepresentationTheory.Quiver.Kronecker.ExtDuality
 import K3Twists.RepresentationTheory.Quiver.Kronecker.FibreFunctorProfile
 import K3Twists.RepresentationTheory.Quiver.Kronecker.HarderNarasimhan
 import K3Twists.RepresentationTheory.Quiver.Kronecker.HomProfile
@@ -390,6 +391,8 @@ import K3Twists.RepresentationTheory.Quiver.Kronecker.PairingOne
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Preprojective
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Radical
 import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRep
+import K3Twists.RepresentationTheory.Quiver.Kronecker.ShortExact
+import K3Twists.RepresentationTheory.Quiver.Kronecker.TowerCore
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoCopyExclusion
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoExtensions
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoExtensions.Mass
