@@ -23,8 +23,8 @@ file proves:
 * `homogenization_conj`: `φ̄` is invariant under conjugation;
 * `IsQuasimorphism.homogenization`: `φ̄` is a quasimorphism of defect at most `4D`.
 
-The sharp bound `2D` for the defect of `φ̄` (Bavard; Calegari, *scl*, Lemma 2.58) needs the
-commutator calculus of stable commutator length and is not proved here.
+The sharp bound `2D` for the defect of `φ̄` (Bavard; Calegari, *scl*, Lemma 2.58) is
+`IsQuasimorphism.homogenization_two_mul` in `GroupTheory/Quasimorphism/Defect.lean`.
 
 Mathlib has no quasimorphisms.
 

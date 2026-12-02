@@ -34,10 +34,10 @@ least one; `τ(T₁²) + τ(T₂²) = -2 ≠ -1 = τ(T₁² T₂²)`, so it is n
 particular on the kernel of the map to the free product of two groups of order two, `τ` is an
 integer (`FreeGroup.exists_int_shiftNumber_eq`).
 
-What is not here: the bound `1` for the defect of `τ` itself. The homogenization bounds of
-`GroupTheory/Quasimorphism.lean` give `|τ(gh) - τ(g) - τ(h)| ≤ 2`
-(`FreeGroup.abs_shiftNumber_mul_sub_le`); the bound `1` needs Bavard's lemma that homogenization
-at most doubles the defect.
+The homogenization bounds of `GroupTheory/Quasimorphism.lean` give
+`|τ(gh) - τ(g) - τ(h)| ≤ 2` (`FreeGroup.abs_shiftNumber_mul_sub_le`). The bound `1`, from Bavard's
+lemma that homogenization at most doubles the defect, is `FreeGroup.abs_shiftNumber_mul_sub_le_one`
+in `GroupTheory/FreeGroup/ShiftNumber.lean`.
 
 ## References
 
