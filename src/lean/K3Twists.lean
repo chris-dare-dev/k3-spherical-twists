@@ -269,9 +269,13 @@ import K3Twists.LinearAlgebra.BilinearForm.ReflectionGrowth
 import K3Twists.LinearAlgebra.Dimension.ExactSequenceDefect
 import K3Twists.LinearAlgebra.Dual.PairOrbit
 import K3Twists.LinearAlgebra.ExteriorPower.PluckerFour
+import K3Twists.LinearAlgebra.ExteriorPower.PluckerFourLattice
+import K3Twists.LinearAlgebra.ExteriorPower.PluckerFourSignature
+import K3Twists.LinearAlgebra.Lattice.Arithmetic.DiscriminantAction
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.Gluing
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.KahlerSignature
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.Orthogonal
+import K3Twists.LinearAlgebra.Lattice.Arithmetic.RationalModel
 import K3Twists.LinearAlgebra.Lattice.Arithmetic.TorsionFree
 import K3Twists.LinearAlgebra.Lattice.Arrangement
 import K3Twists.LinearAlgebra.Lattice.Arrangement.A2Sum
@@ -296,6 +300,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.CentralCharge
 import K3Twists.LinearAlgebra.Lattice.Mukai.CuspRay
 import K3Twists.LinearAlgebra.Lattice.Mukai.DoublePlaneDeck
 import K3Twists.LinearAlgebra.Lattice.Mukai.Eichler
+import K3Twists.LinearAlgebra.Lattice.Mukai.ExponentialCharge
 import K3Twists.LinearAlgebra.Lattice.Mukai.GeometricChamber
 import K3Twists.LinearAlgebra.Lattice.Mukai.HalfTurn
 import K3Twists.LinearAlgebra.Lattice.Mukai.HalfTurnAbs
@@ -312,6 +317,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.Rotation
 import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
 import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
+import K3Twists.LinearAlgebra.Lattice.Mukai.TensorLineDiscriminant
 import K3Twists.LinearAlgebra.Lattice.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Dense
