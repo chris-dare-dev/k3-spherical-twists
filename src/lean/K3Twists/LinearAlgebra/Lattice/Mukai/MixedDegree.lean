@@ -35,8 +35,9 @@ lies in `NS`:
 
 So the charge of a B-field and Kähler class with a transcendental part is the charge of a vector
 of the Mukai lattice of `NS` that is not isotropic. The converse (every positive charge with
-nonzero value on `pt` arises this way when `T` is negative definite) and the statement about the
-component `P⁺` are not here.
+nonzero value on `pt` arises this way when `T` is negative definite and nonzero) is
+`Mukai.exists_eq_expRe_of_isPosPlane` in `LinearAlgebra/Lattice/Mukai/ExponentialCharge.lean`; the
+statement about the component `P⁺` is not here.
 -/
 
 namespace Mukai
