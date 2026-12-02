@@ -1338,7 +1338,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/SerreFunctor/CompositionTrace.lean` | the composition–trace pairing of a Serre functor, the degree-two lemma for functors commuting with shifts, the Euler form and the orthogonality lemma | `CategoryTheory.SerreFunctor.SerreFunctorData`, `CategoryTheory.Functor`, `CategoryTheory.Triangulated` |
 | `CategoryTheory/Triangulated/SerreFunctor/SphericalCriterion.lean` | a simple rigid object with `S E ≅ E⟦2⟧` is `2`-spherical | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `CategoryTheory/Triangulated/SerreFunctor/StableExt.lean` | Ext between stable objects at a Serre functor of dimension two: concentration in one degree for integral phase difference, and two ends | `CategoryTheory.SerreFunctor.SerreFunctorData` |
-| `CategoryTheory/Triangulated/SerreFunctor/PhaseGap.lean` | the integral phase gap: `dim Hom(S₁, S₂⟦m + 1⟧)` is the absolute value of `χ(S₁, S₂)` for stable objects of phase difference `m` | `CategoryTheory.SerreFunctor.SerreFunctorData` |
+| `CategoryTheory/Triangulated/SerreFunctor/IntegralPhaseGap.lean` | the integral phase gap: `dim Hom(S₁, S₂⟦m + 1⟧)` is the absolute value of `χ(S₁, S₂)` for stable objects of phase difference `m` | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `Topology/Spectral/ConstructibleCover.lean` | finite and directed covers of a spectral space by constructible sets | `Topology` |
 | `RingTheory/Polynomial/Basic.lean` | multiplication by `X` enlarges every nonzero finite-dimensional subspace of `K[X]` | `Polynomial` |
 | `RingTheory/Polynomial/Chebyshev.lean` | powers under `x² = tx - 1` through Chebyshev polynomials; `2 × 2` Cayley–Hamilton | `Polynomial.Chebyshev`, `Matrix` |

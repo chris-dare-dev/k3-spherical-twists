@@ -134,8 +134,8 @@ import K3Twists.CategoryTheory.Triangulated.HomSplitting
 import K3Twists.CategoryTheory.Triangulated.PostnikovTower
 import K3Twists.CategoryTheory.Triangulated.SerreClosure
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.IntegralPhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
-import K3Twists.CategoryTheory.Triangulated.SerreFunctor.PhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
