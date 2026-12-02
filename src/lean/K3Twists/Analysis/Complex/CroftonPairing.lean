@@ -31,10 +31,9 @@ and a class `v` the point mass `δ_v`. Then:
 So the stability conditions and the semirigid objects of an abelian surface live in one cone of
 measures with one pairing that computes both masses and Hom counts.
 
-Not here: the restriction to measures on the unit vectors of nonnegative square with the
-homogeneous extension, the continuity of the pairing for the weak topology, and the converse
-`μ_{e^{iψ}Ω} = μ_Ω` (invariance of the Lebesgue measure on the circle under rotation and
-reflection).
+The restriction to measures on the unit vectors of nonnegative square with the homogeneous
+extension, the continuity of the pairing for the weak topology, and the converse
+`μ_{e^{iψ}Ω} = μ_Ω̄ = μ_Ω` are in `Analysis/Complex/CroftonPairing/Sphere.lean`.
 -/
 
 open MeasureTheory Complex Real Set

@@ -51,8 +51,9 @@ projection.
 * `NegSplitting.null_projN_eq_iff`: the real null vectors over `w ∈ N` with `B(w, w) > 0` are
   the vectors `w + √(B(w, w)) e` with `e ∈ K`, `q(e) = 1`.
 
-The topology of the closure of the projective period domain (continuity, compactness, the
-closed ball) is not here.
+The topology of the closure of the projected period domain (continuity, closures, surjectivity
+iff `K ≠ 0`, the types of the projected boundary points) is in
+`LinearAlgebra/Lattice/Arrangement/Projection/Closure.lean`.
 -/
 
 open Module

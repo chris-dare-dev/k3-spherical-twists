@@ -21,8 +21,8 @@ Mathlib's `E 6`) it exchanges `α₁ ↔ α₆` and `α₃ ↔ α₅`. For `D₄
 leaf the vector is `(2, 2, 1, 1)`, leaf first and centre second (`D_four_mulVec_leaf`).
 
 The longest element itself and the identification of `(1 + ι) C⁻¹ f` with `λ - w₀λ` are the
-standard theory of root systems and are not formalized here; neither are the types `A_n` and
-`D_n` for general `n`.
+standard theory of root systems and are not formalized here. The types `A_n` and `D_n` for
+general `n` are in `Cartan/OppositionAD.lean`.
 -/
 
 namespace CartanMatrix

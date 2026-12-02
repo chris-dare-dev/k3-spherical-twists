@@ -17,7 +17,8 @@ The second exterior power of `R⁴` is written in the six Plücker coordinates
   `c · c' = c₁₂ c'₃₄ - c₁₃ c'₂₄ + c₁₄ c'₂₃ + c₂₃ c'₁₄ - c₂₄ c'₁₃ + c₃₄ c'₁₂` (`pairing`),
 
 so that `(a ∧ b) ∧ (c ∧ d) = det(a, b, c, d) e₁ ∧ e₂ ∧ e₃ ∧ e₄`
-(`pairing_wedge_wedge`). Over `ℝ` it has signature `(3, 3)`; that is not proved here.
+(`pairing_wedge_wedge`). Over `ℝ` it has signature `(3, 3)`
+(`LinearAlgebra/ExteriorPower/PluckerFourSignature.lean`).
 
 * `pairing_wedge_self`: **decomposable classes are isotropic**, `(a ∧ b) · (a ∧ b) = 0` (the
   Plücker relation);
@@ -26,8 +27,9 @@ so that `(a ∧ b) ∧ (c ∧ d) = det(a, b, c, d) e₁ ∧ e₂ ∧ e₃ ∧ e�
 
 For the flat four-torus `T = ℝ⁴/ℤ⁴`, `H²(T, ℤ) = Λ² ℤ⁴` with the cup product as the wedge form,
 and a class `a ∧ b` is the class of the subtorus spanned by `a` and `b`. The integral statement
-(a primitive isotropic class is `± a ∧ b` for a basis of a saturated sublattice of rank two) and
-the integrality of `g` when `Λ² g` is integral are not here.
+(a primitive isotropic class is `± a ∧ b` for a basis of a saturated sublattice of rank two) is in
+`LinearAlgebra/ExteriorPower/PluckerFourLattice.lean`; the integrality of `g` when `Λ² g` is
+integral is not here.
 -/
 
 namespace Plucker
