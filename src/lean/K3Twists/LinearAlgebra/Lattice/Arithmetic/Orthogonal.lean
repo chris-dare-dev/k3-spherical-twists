@@ -41,8 +41,10 @@ signature `(2, ρ)`:
 * `eq_zero_of_smul_eq`: a vector of `κ^⊥` with nonzero `K`-part has no nonzero real multiple in
   the image of `L`, hence none in the image of `L ⊗ ℚ`.
 
-The additivity of the signatures over the splitting and the statement for saturated `M'` with a
-degenerate form (which needs ranks over `ℚ`) are not here.
+The additivity of the signatures over the splitting is in
+`LinearAlgebra/Lattice/Arithmetic/KahlerSignature.lean`, and the statements for saturated
+sublattices with a degenerate form, by ranks over `ℚ`, in
+`LinearAlgebra/Lattice/Arithmetic/RationalModel.lean`.
 -/
 
 open Matrix
