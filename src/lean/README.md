@@ -1344,6 +1344,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/SerreFunctor/CompositionTrace.lean` | the composition–trace pairing of a Serre functor, the degree-two lemma for functors commuting with shifts, the Euler form and the orthogonality lemma | `CategoryTheory.SerreFunctor.SerreFunctorData`, `CategoryTheory.Functor`, `CategoryTheory.Triangulated` |
 | `CategoryTheory/Triangulated/SerreFunctor/SphericalCriterion.lean` | a simple rigid object with `S E ≅ E⟦2⟧` is `2`-spherical | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `CategoryTheory/Triangulated/SerreFunctor/StableExt.lean` | Ext between stable objects at a Serre functor of dimension two: concentration in one degree for integral phase difference, and two ends | `CategoryTheory.SerreFunctor.SerreFunctorData` |
+| `CategoryTheory/Triangulated/SerreFunctor/IntegralPhaseGap.lean` | the integral phase gap: `dim Hom(S₁, S₂⟦m + 1⟧)` is the absolute value of `χ(S₁, S₂)` for stable objects of phase difference `m` | `CategoryTheory.SerreFunctor.SerreFunctorData` |
 | `CategoryTheory/Triangulated/SerreFunctor/OneBend.lean` | `OneBendHypotheses` (the visibility interface near a puncture and the tower next to a hole); Ext between spherical objects one hole apart splits along the tower, and in Picard rank one it is nonzero in two degrees; the half-turn hypothesis of the separated-degree count | `CategoryTheory.Triangulated` |
 | `Topology/Spectral/ConstructibleCover.lean` | finite and directed covers of a spectral space by constructible sets | `Topology` |
 | `RingTheory/Polynomial/Basic.lean` | multiplication by `X` enlarges every nonzero finite-dimensional subspace of `K[X]` | `Polynomial` |
@@ -1372,6 +1373,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Order/IntervalClass/Splitting.lean` | flag lifts, the diamond property, the splitting law for the radical in an extension | root (`IsFlagLift`, `IntervalClass`) |
 | `Order/HarderNarasimhan/PairLattice.lean` | the lattice of pairs `(U, D')` with `I(U) ≤ D'`: modularity, the HN filtrations on the two sides of the bundle–point wall, greatest minimizers of `len I(U) / dim U` | `Order` |
 | `RepresentationTheory/Quiver/Kronecker/HarderNarasimhan.lean` | slope and charge functions on subrepresentations, existence, the two sides of a wall, the HN filtrations of the rigid representation | `Quiver.Kronecker` |
+| `RepresentationTheory/Quiver/Kronecker/WallChamber.lean` | on the wall every representation of the doubled Kronecker quiver is semistable of one phase | `Quiver.Kronecker` |
 | `Order/Valuation.lean` | valuations on a lattice: modularity, maximizers, Topkis's theorem, the chain lemma | `Order` |
 | `Order/HarderNarasimhan/Polytope.lean` | the HN polytope, with a vertical edge | `Order.ChargeFunction`, `Order.SlopeFunction` |
 | `Order/HarderNarasimhan/Destabilizer.lean` | the maximal destabilizer; the first prefix of an HN filtration is it, through Topkis's theorem | `Order.ChargeFunction` |
@@ -1400,6 +1402,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `RepresentationTheory/Quiver/Preprojective/SingleVertex.lean` | the wall of one sphere from real objects: finite-dimensional vector spaces, their subspaces, the realization hypotheses and the formal wall model | `Quiver.Preprojective` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Visibility.lean` | punctures, clear sight lines, the lattice arguments of visibility on the cover, the finite search | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityOnCover.lean` | the lemma "Visibility on the cover" from its inputs | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityCore.lean` | the rank-one inputs of "Visibility on the cover" as an instance of `VisibilityCore`; the parabola chart and the Klein-model segments agree | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LiuExample.lean` | Liu's Example 9.3: the lattice arithmetic, the chain of the third wall, the corrected `h¹` from the first two filtrations; the class of Example 9.7 | `AlgebraicGeometry.K3.PicardRankOne.LiuExample` |
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
@@ -1417,7 +1420,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/Arrangement.lean` | positive periods, the stratum trichotomy, two roots | `Mukai` |
 | `LinearAlgebra/Lattice/Arrangement/Lorentzian.lean` | two roots with pairing above two: the orthogonal complement of their span is nondegenerate of signature `(1, n - 1)` and holds no positive semidefinite plane | `QuadraticForm`, `Mukai` |
 | `LinearAlgebra/Lattice/Arrangement/SignatureTwoOne.lean` | signature `(2, 1)` without coordinates: three vectors of negative square on one ray are independent, at most two sphere classes on a ray, roots of pairing two are opposite, distinct roots pair to at least three, reverse Cauchy–Schwarz and the two halves of the negative cone; real models of integral forms; the charge of a positive period and its support property over any real space | `Mukai` |
+| `LinearAlgebra/Lattice/Arrangement/Visibility.lean` | segments to holes in the Klein model of any symmetric form: finitely many obstacles for a locally finite set of roots, the first obstacle, a sum of roots on a clear segment is one root; rays to an integral isotropic vector | `Mukai` |
 | `LinearAlgebra/Lattice/Arrangement/A2Sum.lean` | the lattices `A₂ ⊕ ⟨-4⟩`, `A₂ ⊕ ⟨-6⟩`, `A₂ ⊕ ⟨-12⟩` of discriminant 12, 18, 36: signature `(2, 1)`, roots, isotropic vectors and their divisibility | `Mukai.A2Sum` |
+| `LinearAlgebra/Lattice/Arrangement/A2Sum/Visibility.lean` | the holes of `A₂ ⊕ ⟨-4⟩` at height `c`; a hole is visible from `e` exactly when its height is least in its direction; the hidden hole `7λ₁ + 5e` | `Mukai.A2Sum` |
 | `LinearAlgebra/Lattice/Arrangement/Projection.lean` | an orthogonal splitting `N ⊕ K` with `K` negative definite: positive planes project to positive planes, `\|c\| < A`, the conformal positive lifts and their count, Cauchy–Schwarz on `K`; the Gram identities of the closure and the fibre over a point of type I | `Mukai` |
 | `LinearAlgebra/Lattice/Arrangement/AbelianChart.lean` | the charge from its modulus in every rank, the model of signature `(2, ρ)`, the chart closure of the period domain as a closed ball, moduli on determining classes separate its points, the normalized profile as a closed embedding | `Mukai`, `Mukai.AbelianChart` |
 | `LinearAlgebra/Lattice/Arithmetic/Orthogonal.lean` | nondegenerate sublattices by the adjugate (`det G • x ∈ N + N^⊥`, `N^⊥⊥ = N`); the lattices `N_κ`, `M_κ` of a real class `κ` and the orthogonal splitting `κ^⊥ = span N_κ ⊕ K` | `IntegralLattice` |
@@ -1516,12 +1521,14 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Budget.lean` | `MukaiBudget` (`e : C → ℕ`, invariant under isomorphism, Mukai's lemma: Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.5) and the Mukai budget lemma along Hom-orthogonal towers and HN filtrations |
 | `Triangulated/StabilityCondition/Budget/StableFactors.lean` | `MukaiBudget.StableFactorHypotheses` (the rigid-factor lemma: Bayer–Bridgeland, arXiv:1310.8266, Lemma 2.6 (a)); only rigid stable factors for a rigid object |
 | `Triangulated/StabilityCondition/Budget/SphericalSeed.lean` | a rigid object has only spherical HN factors at every slicing, given the slice fields |
+| `Triangulated/StabilityCondition/Budget/Anisotropic.lean` | in an anisotropic lattice a simple or stable object of nonzero class has `e ∈ {0} ∪ {4, 6, …}` |
 | `Triangulated/StabilityCondition/Tower.lean` | carrying the point once as at most once plus existence; a path of walls (`Leg`); `TowerHypotheses` and the tower theorem, also through the budget |
 | `Triangulated/StabilityCondition/SplitTower.lean` | the slice fields, transport steps and paths, `SplitTowerHypotheses` and the split tower theorem; the old inputs give the new ones |
 | `Triangulated/StabilityCondition/WallStep.lean` | a named wall, the sphere types of each phase and their Gram matrix; a lost carrier forces an isotropic sphere sum at one phase; the split tower theorem over paths of named walls |
 | `Triangulated/StabilityCondition/WallStep/SphereCount.lean` | three sphere types of one phase have independent classes; at most two sphere types in a phase of a plain wall |
 | `Triangulated/StabilityCondition/WallStep/RigidLayers.lean` | at a plain wall every layer of a rigid object is a rigid layer of at most two stable spheres; the Picard-rank-one form |
 | `Triangulated/StabilityCondition/WallStep/SignatureTwoOne.lean` | `WallStep.SignatureTwoOneWall`: the rank-one wall inputs over any lattice of signature `(2, 1)`; at most two sphere types, pairing at least three, anisotropy and the tower theorem |
+| `Triangulated/StabilityCondition/Visibility.lean` | `VisibilityCore`: visibility on the cover without points or a chart, over a lattice of signature `(2, 1)`; stable spheres are the marked spheres seen along clear segments |
 | `Triangulated/StabilityCondition/WallAlgorithm.lean` | HN filtrations with nonzero factors; the outgoing clause for a wall group without the point, and a wall crossing from the slice fields; on the rank-free form, a wall crossing from existence statements, the carrier clause from a named wall, the factors after a wall, and the transport step of a grouping and a named wall |
 | `Triangulated/SerreFunctor/TwoCalabiYau.lean` | `TwoCYHypotheses`: Hom-finiteness, Serre functor `≅ ⟦2⟧`, Mukai's lemma, evenness of `e`, Riemann–Roch for simple objects (Mukai's sign) |
 | `Triangulated/StabilityCondition/Weak/Foundation/Slicing/Evaluation.lean` | the evaluation lemma, as far as it holds in any slicing |
@@ -1552,6 +1559,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/Conformal.lean` | masses along a conformal orbit: `τ ↦ M_{σ,p_τ}(E)` is an orbit mass, convex and Lipschitz | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/Comparison.lean` | subadditivity along Postnikov towers; the masses of two stability conditions with nearby slicings and charges are comparable | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
+| `Triangulated/StabilityCondition/Mass/RootRecovery.lean` | proportional masses have equivalent charges over any real space spanned by roots with nonzero integral pairings |
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
 | `Triangulated/StabilityCondition/Mass/QuadraticFamily.lean` | the masses of objects of classes `a + jb + j²c` with `Z(c) ≠ 0` are unbounded |
 | `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |
