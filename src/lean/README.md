@@ -759,6 +759,33 @@ vectors `v_c = (1, 3c)` under the deck representation `ρ(T_i) v = v - det(v_i, 
 model is not spherical, and `D = T₀T₁T₂` acts on it with linear growth,
 `h(v_c, Dᴺ v_{c'}) = |3(c' - c) - 9N|`.
 
+`DoublePlaneRunSystem` specializes `RunTwistSystem` to three spherical centres with the counts of
+the line bundles `𝒪, L, L²` of a double plane (`2` on the diagonal, `3`, `3`, `6` off it), a
+symmetric count, and one consequence of freeness: for a reduced word `x` by syllables that does not
+end at `b`, `x⁻¹ S_k` is a shift of `S_b` only if `x` is empty and `k = b`. On words whose syllables
+have at least three letters it proves the cone condition `X(x)_{kc} ≤ θ_{bc} p_{bc} X(x)_{kb}`, the
+column share `μ_b(x) ≥ H(x)/7` (`H(x)/9` for syllables of two letters), the weak reverse triangle
+inequality `X(xy)_{kc} ≤ Θ_b X(x)_{kb} X(y)_{bc}` with `Θ = (7/6, 5/3, 7/6)` for products that need
+not be reduced, and the law `H(g₁ g₂) ≥ H(g₁) H(g₂) / 331` at the shallow cuts of such a word. The
+freeness field rests on the freeness of the group of the three twists, which the notes derive from
+the identity `D = ι^*(-) ⊗ L^{-3}[1]` (no published proof and no human review); the real-object
+instance needs a 2-Calabi–Yau category with its twist functors.
+[K3TwistsTest/SphericalSkewModel.lean](K3TwistsTest/SphericalSkewModel.lean) is the consistency
+model: the skew model with the count `|det(u, v)| + 2[u = ±v]`, whose centres have exactly these
+counts, with freeness by ping-pong on the six intervals of slopes.
+
+`TwoCentreCertificate` is a certificate for a set `S` of line bundles `L^s` in degree `d`
+(`p(a, b) = 2 + d (a - b)²`): rationals `U_σ(z)`, `L_σ(z)`, `ρ_σ(z)` indexed by the states
+`σ = (a', a)` of a word (its last two centres), with the decidable conditions (C1)–(C4). A
+`BlockWord` is a word by syllables with its counts `h(L^z, X_i)` and block lengths `a_i`, whose
+fields are the statements about one syllable from the notes (no published proof and no human
+review). The propagation lemma `BlockWord.propagation` gives, at every syllable,
+`η_i(z) = h(L^z, X_i)/a_i` in `[L_σ(z), U_σ(z)]`, `η_i(c_i) ≤ 1` and `ρ_i(z) ≤ ρ_σ(z)`, and
+`BlockWord.block_succ_ge` the growth `a_{i+1} ≥ L_σ(c_{i+1}) a_i`. The join of two words and the growth theorem are not formalized.
+[K3TwistsTest/TwoCentreCertificateModel.lean](K3TwistsTest/TwoCentreCertificateModel.lean) gives a
+block word for every word with no error in any interval, and a certificate for two centres in
+degree `10` checked by `decide +kernel`.
+
 ### The mass comparison and Theorem C
 
 `MassComparisonHypotheses` adds masses to the twist-system layer: objects with a group of
@@ -1285,6 +1312,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/GroupAction/TwistSystem/TightSeed.lean` | count cocycles over a twist system: a tight rate bounds `η` from below | root |
 | `GroupTheory/GroupAction/TwistSystem/GeneratorNorm.lean` | words by syllables, (U) for a power of a letter, the generator norm bounded by the counts between the centres | root |
 | `GroupTheory/GroupAction/TwistSystem/RunBound.lean` | `RunTwistSystem`: the run bound, the centre norm and masses, a run of a twist, one syllable, both directions, the law next to a long run | root |
+| `GroupTheory/GroupAction/TwistSystem/Syllables.lean` | reduced words by syllables: long syllables, the two ends of a word, the inverse word | `Syllables`, root |
+| `GroupTheory/GroupAction/TwistSystem/LongSyllables.lean` | `DoublePlaneRunSystem`: the cone conditions, the column share, a weak reverse triangle inequality and the law with `1/331` for words whose syllables are long | root |
+| `GroupTheory/GroupAction/TwistSystem/TwoCentreCertificate.lean` | `TwoCentreCertificate`, `BlockWord`: certificates that remember the last two centres of a word in line-bundle twists, and the propagation lemma | `TwoCentreCertificate`, root |
 | `GroupTheory/GroupAction/TwistSystem/HeaviestEdge.lean` | `HeaviestEdgeHypotheses`: `e^η = ρ_s` on a heaviest edge with letters of both signs, the golden ratio for ADE, a single centre | root |
 | `GroupTheory/GroupAction/TwistSystem/Adjoint.lean` | `AdjTwistSystem₀`: the exponent theorem over a monoid with adjoints and constants; positivity in place of sphericity; inverse letters from symmetry at the centres | root |
 | `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |

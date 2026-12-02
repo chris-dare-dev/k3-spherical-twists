@@ -283,9 +283,12 @@ import K3Twists.GroupTheory.GroupAction.TwistSystem.Adjoint
 import K3Twists.GroupTheory.GroupAction.TwistSystem.Bipartite
 import K3Twists.GroupTheory.GroupAction.TwistSystem.GeneratorNorm
 import K3Twists.GroupTheory.GroupAction.TwistSystem.HeaviestEdge
+import K3Twists.GroupTheory.GroupAction.TwistSystem.LongSyllables
 import K3Twists.GroupTheory.GroupAction.TwistSystem.Orbit
 import K3Twists.GroupTheory.GroupAction.TwistSystem.RunBound
+import K3Twists.GroupTheory.GroupAction.TwistSystem.Syllables
 import K3Twists.GroupTheory.GroupAction.TwistSystem.TightSeed
+import K3Twists.GroupTheory.GroupAction.TwistSystem.TwoCentreCertificate
 import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProduct
 import K3Twists.GroupTheory.Quasimorphism
 import K3Twists.GroupTheory.Quasimorphism.Defect
