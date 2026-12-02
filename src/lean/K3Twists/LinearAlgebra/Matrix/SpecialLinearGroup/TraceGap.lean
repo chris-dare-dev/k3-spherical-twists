@@ -19,7 +19,7 @@ and `N₀` of `T_𝒪`, hence `N(Θ) = u N₀` and every deck matrix, and all it
 It does not contain `-1`. (Inside `SL(2, ℤ)` the image of the group `⟨Θ, L ∣ Θ³⟩` cannot contain
 `-1`, which has order two; so the subgroup with `a ≡ d ≡ 1` is the right statement of the image,
 and it maps isomorphically onto the image of `Γ⁰(3)` in `PSL(2, ℤ)`. That the image is all of
-`upperGammaOne 3` is not proved here.)
+`upperGammaOne 3` is `CyclicFreeProduct.range_deckHom`.)
 
 ## Main results
 

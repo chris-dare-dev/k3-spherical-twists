@@ -20,8 +20,9 @@ For `k = 3` they generate it freely. With `x = Θ = L T_𝒪` and `y = L` this i
 double plane modulo the shifts, `T i` is the twist along `L^{i+1}`, and the deck matrices give a
 faithful representation: `N(x) = u N₀`, `N(y) = u` send `T i` to `u N(T_i) u⁻¹`, where `N` is the
 faithful deck representation of the free group on three twists
-(`DoublePlaneDeck.deckRep_injective`). The case `k = 4`, which needs a faithful model of the group
-with one cone point of order four, is not treated here.
+(`DoublePlaneDeck.deckRep_injective`). Freeness for every `k ≥ 1`, in particular `k = 4`, is
+`CyclicFreeProduct.kernelBasis_injective` in
+`GroupTheory/PresentedGroup/CyclicFreeProductKernel.lean`.
 
 ## Main results
 
