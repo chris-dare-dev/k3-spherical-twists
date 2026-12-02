@@ -18,8 +18,8 @@ recovers `e^{-iπφ}` up to the factor `i`:
 
 The first identity, applied to every HN factor, turns the real part of the twisted charge sum
 `Re Σ e^{-iπφ_j} W(B_j)` of an object into `(π/2) ∫₀^1 Im(e^{-iπθ} Σ_i W(H^i_θ E)) dθ`. That
-categorical statement needs the cohomology objects of the hearts `𝒫((θ, θ + 1])` as functions of
-`θ` and is not formalized here.
+categorical statement, with the cohomology objects of the hearts `𝒫((θ, θ + 1])` as functions of
+`θ`, is `Slicing.re_sum_eq_integral_heartCohomology`.
 -/
 
 open Complex Real intervalIntegral
