@@ -124,6 +124,38 @@ theorem tendsto_mass (E : Obj) :
         mul_le_mul_of_nonneg_left hdiff (inv_pos.2 ha).le
     _ = H.κ * (|L| + |C| + |K|) * t⁻¹ := by field_simp
 
+/-- **The large-volume mass inequality.** For every object `E` there are `t_E` and `C_E` with
+`|m_{σ_t}(E) - (t²/κ) R(E)| ≤ C_E t` for all `t ≥ t_E`; with `κ = 2/ω²` this is
+`|m_{σ_t}(E) - ½ t² ω² R(E)| ≤ C_E t`. Uses `mass_eq` and `sum_abs_rank`. -/
+theorem exists_abs_mass_sub_le (E : Obj) :
+    ∃ t₀ C : ℝ, ∀ t ≥ t₀, |H.mass t E - t ^ 2 / H.κ * H.rank E| ≤ C * t := by
+  set K := ((H.factors E).map (Complex.largeVolumeBound H.κ)).sum
+  set L := ((H.factors E).map fun f ↦ if f.1 = 0 then |f.2.1| else 0).sum
+  set C := ((H.factors E).map (Complex.largeVolumeConst H.κ)).sum
+  have hκ := H.κ_pos
+  have hev : ∀ᶠ t in atTop, |H.mass t E - t ^ 2 / H.κ * H.rank E| ≤ (|L| + |C| + |K|) * t := by
+    filter_upwards [H.mass_eq E, Complex.eventually_abs_sum_sub_le hκ (H.factors E),
+      eventually_ge_atTop 1] with t hm herr ht
+    have ht0 : 0 < t := by linarith
+    rw [Complex.sum_largeVolumeExpected, H.sum_abs_rank, ← hm] at herr
+    have h1 : |H.mass t E - t ^ 2 / H.κ * H.rank E| ≤ |t * L + C| + K / t := by
+      have := abs_sub_abs_le_abs_sub (H.mass t E - t ^ 2 / H.κ * H.rank E) (t * L + C)
+      have e : H.mass t E - t ^ 2 / H.κ * H.rank E - (t * L + C) =
+          H.mass t E - (t ^ 2 / H.κ * H.rank E + t * L + C) := by ring
+      rw [e] at this
+      linarith
+    have h2 : |t * L + C| ≤ |L| * t + |C| * t := by
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_mul, abs_of_pos ht0]
+      nlinarith [abs_nonneg C]
+    have h3 : K / t ≤ |K| * t := by
+      rw [div_le_iff₀ ht0]
+      have htt : 1 ≤ t * t := by nlinarith
+      nlinarith [le_abs_self K, mul_le_mul_of_nonneg_left htt (abs_nonneg K)]
+    nlinarith
+  obtain ⟨t₀, ht₀⟩ := eventually_atTop.1 hev
+  exact ⟨t₀, |L| + |C| + |K|, ht₀⟩
+
 end StabilizedFiltrationHypotheses
 
 /-- **`LargeVolumeHypotheses` from a stabilized filtration.** Given equivariant masses, a ray whose
