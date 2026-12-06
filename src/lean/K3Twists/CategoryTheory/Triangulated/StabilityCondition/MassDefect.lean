@@ -399,7 +399,7 @@ theorem heartWeight_heartHomology_shift (a : ℝ) {Y : C} (F : HNFiltration C σ
 
 omit [IsTriangulated C] in
 /-- `|sin(π(φ + k - a))| = |sin(π(φ - a))|`, and the sine is nonnegative on the window. -/
-private lemma sin_window_eq_abs {a φ : ℝ} {k : ℤ} (h : a < φ + k ∧ φ + k ≤ a + 1) :
+lemma sin_window_eq_abs {a φ : ℝ} {k : ℤ} (h : a < φ + k ∧ φ + k ≤ a + 1) :
     Real.sin (Real.pi * (φ + k - a)) = |Real.sin (Real.pi * (φ - a))| := by
   have hnn : 0 ≤ Real.sin (Real.pi * (φ + k - a)) :=
     Real.sin_nonneg_of_nonneg_of_le_pi (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos])
@@ -410,7 +410,7 @@ private lemma sin_window_eq_abs {a φ : ℝ} {k : ℤ} (h : a < φ + k ∧ φ + 
 
 omit [IsTriangulated C] in
 /-- The unique `k` with `φ + k ∈ (a, a + 1]` is `⌊a + 1 - φ⌋`. -/
-private lemma window_iff_eq_floor {a φ : ℝ} {k : ℤ} :
+lemma window_iff_eq_floor {a φ : ℝ} {k : ℤ} :
     (a < φ + k ∧ φ + k ≤ a + 1) ↔ k = ⌊a + 1 - φ⌋ := by
   rw [eq_comm, Int.floor_eq_iff]
   constructor
@@ -533,7 +533,7 @@ theorem heartWeight_add_sub_eq (hT : T ∈ distTriang C) (k : ℤ) :
   ring
 
 /-- `ℓ_a(I^k_a) ≤ ℓ_a(Hᵏ_a T₃)`: the image is a quotient of `Hᵏ_a T₃`. -/
-private lemma heartWeight_connectingImage_le (hT : T ∈ distTriang C) (k : ℤ) :
+lemma heartWeight_connectingImage_le (hT : T ∈ distTriang C) (k : ℤ) :
     σ.heartWeight a (K₀.of C (σ.slicing.connectingImage C a T k).obj) ≤
       σ.heartWeight a (K₀.of C (((σ.slicing.heartHomology C a).shift k).obj T.obj₃).obj) := by
   have h₃ := σ.heartWeight_X₂ a
@@ -542,7 +542,8 @@ private lemma heartWeight_connectingImage_le (hT : T ∈ distTriang C) (k : ℤ)
   rw [h₃]
   linarith [σ.heartWeight_nonneg a (image ((σ.slicing.heartHomology C a).shift k |>.map T.mor₂))]
 
-private lemma finite_support_heartWeight_connectingImage (hT : T ∈ distTriang C) :
+/-- Only finitely many connecting images `I^k_a` have nonzero weight. -/
+lemma finite_support_heartWeight_connectingImage (hT : T ∈ distTriang C) :
     (Function.support fun k : ℤ ↦
       σ.heartWeight a (K₀.of C (σ.slicing.connectingImage C a T k).obj)).Finite := by
   refine (σ.finite_support_heartWeight_heartHomology_shift a T.obj₃).subset fun k hk ↦ ?_
