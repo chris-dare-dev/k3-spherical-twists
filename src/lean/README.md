@@ -1281,6 +1281,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
 | `Analysis/Convex/StarRescale.lean` | strictly star-shaped compact sets: the continuous gauge and the homeomorphism onto the closed ball | root |
+| `Analysis/Convex/RootGauge.lean` | the root gauge `inf Σ \|a_w\| f(w)` over decompositions into a weighted set of vectors: upper bounds from decompositions, lower bounds from linear forms and from `‖W v‖`, the seminorm, the largest seminorm bounded by the weight | `RootGauge` |
+| `Analysis/Convex/RootGauge/AffineA2.lean` | the root gauge of `Â₂` at `W(α₁) = 1`, `W(α₂) = i`, `W(δ) = εe^{iθ}`: `N(α₁ - α₂) = 2` at `θ = 3π/4` and `→ √2` at `θ = π/4`, so `W ↦ N_W` is discontinuous at `W(δ) = 0` | `RootGauge.AffineA2` |
 | `Analysis/Complex/OrbitMass.lean` | orbit masses `Σ ‖α_j + c_jτ‖`: convex, Lipschitz with constant `Σ \|c_j\|`, within `Σ \|α_j\|` of `‖τ‖ Σ \|c_j\|` | `Complex` |
 | `Analysis/Complex/PolygonLength.lean` | polygon lengths `Σ ‖ρ + κθτ‖` of HN vectors: the error bound at large volume, shears as Möbius maps and their iterates, merging, the rim, continuity and the limit at infinity | `Complex`, `Multiset` |
 | `Analysis/Complex/ClosedDisc.lean` | the closed disc `ℍ ∪ ℝ ∪ {∞}` as the unit disc through the Cayley map, polygon lengths on it, and the closed embedding by three values | `Complex` |
@@ -1322,7 +1324,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/GroupAction/TwistSystem/TwoCentreCertificate.lean` | `TwoCentreCertificate`, `BlockWord`: certificates that remember the last two centres of a word in line-bundle twists, and the propagation lemma | `TwoCentreCertificate`, root |
 | `GroupTheory/GroupAction/TwistSystem/HeaviestEdge.lean` | `HeaviestEdgeHypotheses`: `e^η = ρ_s` on a heaviest edge with letters of both signs, the golden ratio for ADE, a single centre | root |
 | `GroupTheory/GroupAction/TwistSystem/Adjoint.lean` | `AdjTwistSystem₀`: the exponent theorem over a monoid with adjoints and constants; positivity in place of sphericity; inverse letters from symmetry at the centres | root |
-| `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |
+| `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, finitely many objects of bounded height, the mass domination system and the exponent theorem in mass form | root |
 | `GroupTheory/GroupAction/FourPointEnvelope.lean` | `GrowthNorm`: the metric `log(K H(g⁻¹h))`, the doubling test, the envelope with `s = 0`, the stopping rule, the zero-entropy bound, the transfer step; the instance from the mass comparison inputs | `Gromov`, root |
 | `GroupTheory/GroupAction/FreeTwistGroup.lean` | a group of twists with a free basis: one object determines the element, the twist of a marked object, the word and conjugacy problems | `FreeTwistGroup` |
 | `GroupTheory/GroupAction/TileGallery.lean` | one free orbit of lifted tiles, galleries and cutting words, the stabiliser of an end, the relation for every window | `TileGallery` |
@@ -1430,6 +1432,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/MassProfile/OrbitDisc.lean` | the Hilbert pseudometric from the range of ratios; the mass on an orbit disc and `d_S(Q, Q') = ¼ log (λ_max/λ_min)` | root, `Profile` |
 | `CategoryTheory/MassProfile/FibreFunctor.lean` | fibre-functor profiles: `μ_F ≥ \|⟨w_F, v⟩\|` with parity | root (`FibreFunctorProfile`) |
 | `CategoryTheory/MassProfile/ClassInfimum.lean` | class infima of profiles: order properties, equivariance, lower bounds and limits, upper semicontinuity, attainment, fibre-functor parity | `Profile`, `FibreFunctorProfile` |
+| `CategoryTheory/MassProfile/OrdinaryInverse.lean` | `OrdinaryMassMapData`: eight equivalent tests for a sequence whose masses converge to those of a point, and three equivalent forms of the embedding question for the mass map; the consistency model | root (`OrdinaryMassMapData`) |
+| `CategoryTheory/MassProfile/EvenTwistClosure.lean` | the closure of a finite family under even twists; mass ratios converge uniformly on it under the signed twist estimate and finiteness | `EvenTwistClosure` |
 | `CategoryTheory/MassProfile/LargeVolume.lean` | `LargeVolumeHypotheses`: the large-volume limit of the masses, the cusp point `[R]` and the point measurement as its value on translates | root (`LargeVolumeHypotheses`) |
 | `CategoryTheory/MassProfile/ProjectiveJoin.lean` | profiles as real functionals, the action as a continuous linear map, equivariance of projective joins and of joins of `Hom` profiles | `Profile` |
 | `CategoryTheory/MassProfile/LargeVolumeDisc.lean` | `LargeVolumeDiscHypotheses`: the cusp law as a cluster-set theorem, every limit at the large-volume cusp is a point of the closed disc, convergence iff `τ_eff` converges | root (`LargeVolumeDiscHypotheses`) |
@@ -1687,6 +1691,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/MassDefect.lean` | `H⁰` of the hearts `P((a, a+1])`, weighted charges, the sine-weighted mass, the mass defect identity, Ikeda subadditivity |
 | `Triangulated/StabilityCondition/MassAdditivity.lean` | partial charges and their jumps, the mass from the jumps, flag reassembly iff additive mass |
 | `Triangulated/StabilityCondition/Mass/CutLoss.lean` | additivity at equal phases and on biproducts; the cut-loss lemma and its dual; the cell count |
+| `Triangulated/StabilityCondition/Mass/HereditaryA2.lean` | the mass of an extension with ordered phases, masses determined on generators of sums of shifts, charges at phases two apart; the stable norm of two independent stable classes |
 | `Triangulated/StabilityCondition/Mass/TwoSlicings.lean` | lax charges; the truncation inequality for two slicings with nearby phases and the rotated sum over the HN factors of the second |
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
 | `Triangulated/StabilityCondition/Mass/ConjugateLinear.lean` | masses for `z ↦ ‖az + bz̄‖`, normalized by `‖a‖`, tend to twice the directional profile as `b/a → e^{2iψ}` |
