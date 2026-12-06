@@ -34,6 +34,12 @@ midpoint of two null vectors with the same component `v_N`, and the linear form
 `w ↦ B(v_N, w)` gives the lower bound by the Cauchy–Schwarz inequality on the negative
 semidefinite part.
 
+**Off the positive planes.** If the form is positive semidefinite on the span of the rows of `W`
+but this span is not a positive definite plane, then `N_W = |W|`
+(`gauge_eq_norm_of_not_isPositivePlane`): every vector differs from a vector of `C⁺` by a vector
+of `C⁺` in the kernel of `W` (a multiple of a null vector of the span, or of a vector of positive
+square in the kernel when the rows are proportional), up to an arbitrarily small perturbation.
+
 ## Main definitions
 
 * `PositiveConeGauge.posCone B`: the cone `C⁺ = {v : B v v ≥ 0}`.
@@ -46,6 +52,7 @@ semidefinite part.
 * `PositiveConeGauge.le_gauge`: `N_W` is the largest seminorm bounded by `|W|` on `C⁺ ∪ Δ`.
 * `PositiveConeGauge.gauge_sq_eq`: the formula for `N_W` when `Δ` is empty and the rows of `W`
   are orthogonal of the same length.
+* `PositiveConeGauge.gauge_eq_norm_of_not_isPositivePlane`: `N_W = |W|` off the positive planes.
 -/
 
 open ConicGauge
@@ -378,5 +385,160 @@ theorem gauge_sq_eq (R : RowData B W) (hΔ : ∀ δ ∈ (∅ : Set V), -δ ∈ (
       · rw [hq0]; simp
 
 end Formula
+
+/-! ## The gauge off the positive planes -/
+
+section Degenerate
+
+variable {Δ : Set V} {hΔ : ∀ δ ∈ Δ, -δ ∈ Δ} {he : ∃ e, 0 < B e e} {W : V →ₗ[ℝ] ℂ}
+
+/-- If `k` has non-negative square, `W k = 0` and `v + k` has non-negative square, then
+`N_W(v) ≤ |W(v)|`. -/
+theorem gauge_le_norm_of_add {v k : V} (hk : k ∈ posCone B) (hWk : W k = 0)
+    (hvk : v + k ∈ posCone B) : gauge B Δ hΔ he W v ≤ ‖W v‖ := by
+  have h := map_add_le_add (gauge B Δ hΔ he W) (v + k) (-k)
+  rw [add_neg_cancel_right] at h
+  have h1 := gauge_le_norm (hΔ := hΔ) (he := he) (W := W) (Or.inl hvk)
+  have h2 := gauge_le_norm (hΔ := hΔ) (he := he) (W := W) (Or.inl (neg_mem_posCone B hk))
+  rw [W.map_add, hWk, add_zero] at h1
+  rw [W.map_neg, hWk, neg_zero, norm_zero] at h2
+  linarith
+
+omit [Module ℝ V] in
+/-- A non-negative quadratic polynomial without constant term has no linear term. -/
+theorem eq_zero_of_forall_nonneg {β γ : ℝ} (h : ∀ t : ℝ, 0 ≤ 2 * t * β + t ^ 2 * γ) : β = 0 := by
+  by_contra hβ
+  set δ := 1 / (|γ| + 1) with hδ
+  have hδpos : 0 < δ := by positivity
+  have hδγ : δ * γ < 1 := by
+    rw [hδ, one_div, inv_mul_lt_iff₀ (by positivity)]
+    linarith [le_abs_self γ]
+  have := h (-β * δ)
+  have hβ2 : 0 < β ^ 2 := by positivity
+  nlinarith [mul_pos hβ2 hδpos]
+
+/-- For `e` with `e² > 0` every vector becomes of non-negative square after adding a large
+multiple of `e`. -/
+theorem exists_add_smul_mem_posCone {e : V} (he : 0 < B e e) (v : V) :
+    ∃ t : ℝ, v + t • e ∈ posCone B := by
+  set K := |B v v| + |B v e| + |B e v| + 1 with hK
+  set t := K / B e e + 1 with ht
+  have hK1 : 1 ≤ K := by
+    have := abs_nonneg (B v v); have := abs_nonneg (B v e); have := abs_nonneg (B e v); linarith
+  have ht1 : 1 ≤ t := by have : 0 ≤ K / B e e := div_nonneg (by linarith) he.le; linarith
+  have htK : K ≤ t * B e e := by
+    rw [ht, add_mul, div_mul_cancel₀ _ he.ne']; linarith
+  refine ⟨t, ?_⟩
+  rw [mem_posCone]
+  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
+  have ht0 : 0 ≤ t := by linarith
+  have h1 : t * B e e * t ≥ K * t := by nlinarith
+  have h5 : t * |B v v| ≥ |B v v| := by nlinarith [abs_nonneg (B v v)]
+  have h6 : t * B v e ≥ -(t * |B v e|) := by nlinarith [neg_le_abs (B v e)]
+  have h7 : t * B e v ≥ -(t * |B e v|) := by nlinarith [neg_le_abs (B e v)]
+  have h2 : -B v v ≤ |B v v| := neg_le_abs _
+  have h8 : K * t = t * |B v v| + t * |B v e| + t * |B e v| + t := by rw [hK]; ring
+  nlinarith
+
+/-- **The gauge off the positive planes.** Let `B` be symmetric and nondegenerate with a positive
+definite plane, and `W(v) = B(a, v) + i B(b, v)`. If the form is positive semidefinite on the span
+of `a` and `b` but this span is not a positive definite plane (some nonzero combination of `a`,
+`b` has square zero), then `N_W = |W|`. -/
+theorem gauge_eq_norm_of_not_isPositivePlane (hsymm : ∀ x y, B x y = B y x)
+    (hnondeg : ∀ x, x ≠ 0 → ∃ y, B x y ≠ 0)
+    (hplane : ∃ p q : V, ∀ s t : ℝ, (s, t) ≠ (0, 0) → 0 < B (s • p + t • q) (s • p + t • q))
+    {a b : V} (hW : ∀ v, W v = ⟨B a v, B b v⟩)
+    (hpsd : ∀ s t : ℝ, 0 ≤ B (s • a + t • b) (s • a + t • b))
+    (hnot : ∃ s t : ℝ, (s, t) ≠ (0, 0) ∧ B (s • a + t • b) (s • a + t • b) = 0) (v : V) :
+    gauge B Δ hΔ he W v = ‖W v‖ := by
+  refine le_antisymm ?_ (norm_le_gauge v)
+  obtain ⟨s, t, hst, hnull⟩ := hnot
+  set e := s • a + t • b with he_def
+  by_cases he0 : e = 0
+  · -- The rows are proportional: a vector of positive square in their kernel.
+    obtain ⟨r, hr⟩ : ∃ r : V, ∀ k, B r k = 0 → W k = 0 := by
+      by_cases ht : t = 0
+      · have hs : s ≠ 0 := by rintro rfl; exact hst (by simp [ht])
+        have ha : a = 0 := by
+          have : s • a = 0 := by simpa [he_def, ht] using he0
+          exact (smul_eq_zero.mp this).resolve_left hs
+        refine ⟨b, fun k hk => ?_⟩
+        rw [hW, ha, hk]; simp; rfl
+      · refine ⟨a, fun k hk => ?_⟩
+        have h0 : B e k = 0 := by rw [he0]; simp
+        simp only [he_def, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+          smul_eq_mul, hk, mul_zero, zero_add] at h0
+        have hbk : B b k = 0 := (mul_eq_zero.mp h0).resolve_left ht
+        rw [hW, hk, hbk]; rfl
+    obtain ⟨p, q, hpq⟩ := hplane
+    obtain ⟨k₀, hk₀r, hk₀⟩ : ∃ k₀ : V, B r k₀ = 0 ∧ 0 < B k₀ k₀ := by
+      by_cases h : B r q = 0 ∧ B r p = 0
+      · refine ⟨1 • p + 0 • q, by simp [h.2], hpq 1 0 (by simp)⟩
+      · refine ⟨B r q • p + (-B r p) • q, ?_, hpq _ _ ?_⟩
+        · simp only [map_add, map_smul, smul_eq_mul]; ring
+        · intro h'
+          simp only [Prod.mk.injEq, neg_eq_zero] at h'
+          exact h ⟨h'.1, h'.2⟩
+    obtain ⟨c, hc⟩ := exists_add_smul_mem_posCone hk₀ v
+    refine gauge_le_norm_of_add (k := c • k₀) ?_ (hr _ (by simp [hk₀r])) hc
+    rw [mem_posCone]; simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    rw [← mul_assoc]; exact mul_nonneg (mul_self_nonneg c) hk₀.le
+  · -- A nonzero null vector `e` of the span, orthogonal to the span.
+    have horth : ∀ x : V, (∃ s' t' : ℝ, x = s' • a + t' • b) → B e x = 0 := by
+      rintro x ⟨s', t', hx⟩
+      refine eq_zero_of_forall_nonneg (γ := B x x) fun l => ?_
+      have hexp : B (e + l • x) (e + l • x) = 2 * l * B e x + l ^ 2 * B x x := by
+        simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
+          hnull]
+        rw [hsymm x e]; ring
+      have hmem : e + l • x = (s + l * s') • a + (t + l * t') • b := by
+        rw [he_def, hx]; module
+      have := hpsd (s + l * s') (t + l * t')
+      rwa [← hmem, hexp] at this
+    have hWe : W e = 0 := by
+      rw [hW, hsymm a e, hsymm b e, horth a ⟨1, 0, by simp⟩, horth b ⟨0, 1, by simp⟩]; rfl
+    have heC : e ∈ posCone B := by rw [mem_posCone, hnull]
+    -- If `(v, e) ≠ 0`, subtract a multiple of `e`.
+    have hmain : ∀ w : V, B w e ≠ 0 → gauge B Δ hΔ he W w ≤ ‖W w‖ := by
+      intro w hw
+      set c := -B w w / (2 * B w e)
+      refine gauge_le_norm_of_add (k := c • e) ?_ (by rw [map_smul, hWe, smul_zero]) ?_
+      · rw [mem_posCone]; simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, hnull]; simp
+      · rw [mem_posCone]
+        simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
+          hnull]
+        rw [hsymm e w]
+        have : c * B w e = -B w w / 2 := by
+          simp only [c]; field_simp
+        nlinarith [this]
+    by_cases hv : B v e = 0
+    · -- Otherwise perturb `v` in a direction pairing with `e`.
+      obtain ⟨y, hy⟩ := hnondeg e he0
+      refine le_of_forall_pos_le_add fun ε hε => ?_
+      set δ := ε / (‖W y‖ + gauge B Δ hΔ he W y + 1) with hδ
+      have hden : 0 < ‖W y‖ + gauge B Δ hΔ he W y + 1 := by
+        have := apply_nonneg (gauge B Δ hΔ he W) y; positivity
+      have hδpos : 0 < δ := div_pos hε hden
+      have hw : B (v + δ • y) e ≠ 0 := by
+        simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hv,
+          zero_add]
+        rw [hsymm y e]
+        exact mul_ne_zero hδpos.ne' hy
+      have h1 := hmain _ hw
+      have h2 := map_add_le_add (gauge B Δ hΔ he W) (v + δ • y) (-(δ • y))
+      rw [add_neg_cancel_right, map_neg_eq_map, map_smul_eq_mul, Real.norm_eq_abs,
+        abs_of_pos hδpos] at h2
+      have h3 : ‖W (v + δ • y)‖ ≤ ‖W v‖ + δ * ‖W y‖ := by
+        rw [map_add, map_smul]
+        refine (norm_add_le _ _).trans ?_
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδpos]
+      have h4 : δ * (‖W y‖ + gauge B Δ hΔ he W y) ≤ ε := by
+        rw [hδ, div_mul_eq_mul_div, div_le_iff₀ hden]
+        have := apply_nonneg (gauge B Δ hΔ he W) y
+        nlinarith
+      nlinarith
+    · exact hmain v hv
+
+end Degenerate
 
 end PositiveConeGauge
