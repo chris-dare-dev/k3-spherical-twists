@@ -519,6 +519,51 @@ and the missing input is a triangulated category with its space of stability con
 interface on the one-point space at a prestability condition with injective charge and Ikeda
 subadditivity.
 
+### The stable-norm graph and projective K3 surfaces
+
+`StableNormGraphHypotheses` records, over a space of stability conditions, the quotient `M` by
+`ℂ`, the normalized co-ordinates `Ψ = (p, W, ν)` (masses of marked objects and the central charge
+divided by the mass of a generator `G`, and the stable norm divided by the same mass) and the least
+value `c` of `ν` on the unit sphere. The stable norm is not constructed in this library: the fields
+are its definition and elementary lemmas (continuity, compactness and metrizability of the closure
+of the image, the action of autoequivalences). From them and from a lemma of point-set topology
+(`Topology.isOpenEmbedding_closureCorestrict_of_isCompact_superlevel`) the library proves the
+compactification theorem: if `Ψ` is injective and the superlevel sets `{c ∘ Ψ ≥ ε}` are compact,
+then `Ψ` is an open embedding of `M` into the closure of its image, with dense image equal to the
+locus where `ν` is a norm, and the boundary is where `ν` has a kernel.
+
+`ProjectiveK3Hypotheses` is a complex projective K3 surface as one structure: `D^b(X)` (Hom-finite,
+idempotent complete, `2`-Calabi–Yau, the Euler form on the Mukai lattice), the even Mukai lattice,
+the powers of a very ample line bundle with Orlov's split generator `𝒪_X ⊕ L⁻¹ ⊕ L⁻²`
+(arXiv:0804.1163, Theorem 4), Bridgeland's covering theorem onto `P₀⁺(X)` (arXiv:math/0307164,
+Theorems 1.1 and 13.3) with its deck group transitive on the fibres (Bayer–Bridgeland,
+arXiv:1310.8266, Theorem 1.1), the line bundles `L^j`, `0 ≤ j ≤ n`, determining a deck
+transformation (Beilinson; Huybrechts, *Fourier–Mukai transforms*, Corollary 5.23; the Torelli
+theorem), the spherical objects and their twists (Seidel–Thomas), non-empty moduli at generic
+stability conditions (Bayer–Macrì, arXiv:1203.4613, Theorem 6.8; generic conditions are dense,
+arXiv:1902.08184, Lemma 12.13), and the theorem of Kikuta, Koseki and Ouchi that the masses of the
+spherical objects determine the point up to `ℂ` (arXiv:2504.12253, Theorem 1.2).
+
+| Assertion | Lean |
+|---|---|
+| Conditions (T), (R), (F) with the powers `L^j`, `0 ≤ j ≤ n` | `ProjectiveK3Hypotheses.conditionT`, `conditionR`, `conditionF` |
+| Non-empty moduli at every stability condition, in every phase of the ray, given that semistable classes form a closed condition | `ProjectiveK3Hypotheses.exists_semistable` |
+| `Ψ` is injective | `ProjectiveK3Hypotheses.injective_Ψ` |
+| Finitely many points of bounded generator mass in a fibre, up to even shifts; finitely many spherical objects of bounded mass up to shift, so countably many | `ProjectiveK3Hypotheses.fibreFinite`, `finite_marked_mass_le`, `countable_mark` |
+| The superlevel sets are compact | `ProjectiveK3Hypotheses.isCompact_superlevel` |
+| `Ψ` is a homeomorphism of `Stab†(X)/ℂ` onto the open dense locus of the compact metrizable closure where `ν` is a norm; the boundary is where `ν` has a kernel; `Ψ` is equivariant | `ProjectiveK3Hypotheses.compactification` |
+
+Three statements of the general theory enter as named hypotheses of these theorems, not as fields:
+finiteness in a fibre from (T), (R), (F) (`StableNormGraphHypotheses.FibreCriterion`), compactness
+of the superlevel sets from it (`StableNormGraphHypotheses.SuperlevelCriterion`), finiteness of
+rigid objects of bounded mass up to shift (`StabilitySpaceHypotheses.FiniteRigidUpToShift`), and,
+for non-empty moduli, the closedness of semistable classes
+(`StabilitySpaceHypotheses.SemistableClassClosed`). `ProjectiveK3Hypotheses` has no instance from
+real objects (Mathlib has no derived category of a K3 surface) and no consistency model (its
+fields ask for nonzero spherical objects, which the degenerate models of the other interfaces do
+not have). [K3TwistsTest/StableNormGraphModel.lean](K3TwistsTest/StableNormGraphModel.lean)
+builds `StableNormGraphHypotheses` on the one-point space and applies the compactification theorem.
+
 ### The mass boundary
 
 Limits of normalized masses and the invariants that tell them apart. Everything below holds for
@@ -1524,10 +1569,15 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Visibility.lean` | punctures, clear sight lines, the lattice arguments of visibility on the cover, the finite search | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityOnCover.lean` | the lemma "Visibility on the cover" from its inputs | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityCore.lean` | the rank-one inputs of "Visibility on the cover" as an instance of `VisibilityCore`; the parabola chart and the Klein-model segments agree | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/TwoChambers.lean` | the two chambers of a line bundle: the sight line to the cusp of an integer is clear on either side of the wall above height `1/√d`, with the ray and the segment of a root of rank one | same |
+| `AlgebraicGeometry/Surface/K3/Projective.lean` | `ProjectiveK3Hypotheses`: a projective K3 surface as one structure of hypotheses (the category, the Mukai lattice, a very ample line bundle and Orlov's generator, the covering theorem and its deck group, the spherical objects and their twists, non-empty moduli, masses determine the point); conditions (T), (R), (F); non-empty moduli at every stability condition | `AlgebraicGeometry.K3` |
+| `AlgebraicGeometry/Surface/K3/Compactification.lean` | the compactification of `Stab†(X)/ℂ` by masses, periods and the stable norm: injectivity, finitely many sheets, countably many spherical objects, compact superlevel sets, the compactification theorem | `AlgebraicGeometry.K3.ProjectiveK3Hypotheses` |
+| `AlgebraicGeometry/Surface/K3/RationalCurveCharge.lean` | the real inequalities behind the stability of `𝒪_C(-1)` for a smooth rational curve and the charges at a node in nonzero rank | `AlgebraicGeometry.K3.RationalCurveCharge` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LiuExample.lean` | Liu's Example 9.3: the lattice arithmetic, the chain of the third wall, the corrected `h¹` from the first two filtrations; the class of Example 9.7 | `AlgebraicGeometry.K3.PicardRankOne.LiuExample` |
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
 | `Topology/Order/Selection.lean` | the selection lemma in increment form | root |
+| `Topology/Compactification/SuperlevelEmbedding.lean` | a continuous injective map to a Hausdorff space with compact superlevel sets of a positive function is an open embedding into the closure of its image, onto the locus where the function is positive | `Topology` |
 | `Topology/MetricSpace/FourPoint.lean` | Gromov's four-point inequality on a function, Lemma 1 on equally spaced points, Theorem A for a left-invariant pseudometric on a group, the converse on a cyclic group | `Gromov` |
 | `Combinatorics/SimpleGraph/TreeMetric.lean` | paths in a tree through the graph distance: crossing an edge, concatenation, unique geodesic points, medians; lines, their convexity, nearest vertices | `SimpleGraph` |
 | `Combinatorics/SimpleGraph/TreeLines.lean` | deep and shallow points, `TreeLinesHypotheses` and Theorem C: the four-point inequality on a tree with lines | `SimpleGraph`, `Gromov` |
@@ -1707,6 +1757,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
+| `Triangulated/StabilityCondition/StableNormGraph.lean` | `StableNormGraphHypotheses`: the quotient by `ℂ`, the normalized co-ordinates `(p, W, ν)` and the least value `c` of `ν`; the compactification theorem from injectivity and compact superlevel sets; split generators, conditions (T), (R), (F) and the finiteness criteria as named statements |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |
 
