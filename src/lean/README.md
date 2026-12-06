@@ -4,7 +4,7 @@ The statements of the study that Lean 4 and Mathlib can check today: the identit
 
   lim m_σ(Φ^{±n} 𝒪_x)^{1/n} = exp h_cat(Φ) = exp h_cat(Φ⁻¹),
 
-derived from a stated list of geometric inputs. Lean 4.36.0, Mathlib `v4.36.0` and `DerivedAlgGeo` ([derived-alg-geo-lean](https://github.com/chris-dare-dev/derived-alg-geo-lean), at the revision `lakefile.toml` pins), no `sorry`, no axiom beyond Lean's three standard ones.
+derived from a stated list of geometric inputs. Lean 4.36.0, Mathlib `v4.36.0` and `DerivedAlgGeo` ([derived-alg-geo-lean](https://github.com/chris-dare-dev/derived-alg-geo-lean), at the revision the lakefile pins), no `sorry`, no axiom beyond Lean's three standard ones.
 
 The statements follow the research draft *Harder–Narasimhan towers of spherical twist words on a Picard-rank-one K3 surface*; references to it are by name, because its numbering is still changing.
 
@@ -1745,7 +1745,7 @@ These follow Mathlib and derived-alg-geo-lean, so that files can move to either.
   is an explicit hypothesis; a structure that packages such inputs ends in `Hypotheses` (as
   `PointMassHypotheses`), and each field's docstring gives its source.
 - **Foundations from derived-alg-geo-lean.** Import them from `DerivedAlgGeo`, which
-  `lakefile.toml` requires at a pinned revision; do not copy them. Lake builds the imported
+  the lakefile requires at a pinned revision; do not copy them. Lake builds the imported
   modules with this library's Lean and Mathlib, so a new pin must compile there without a
   warning. No declaration of `K3Twists` may have the name of one of `DerivedAlgGeo`: a file that
   imports both fails. Where the two libraries already state the same fact with different
