@@ -1386,6 +1386,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Matrix/Cartan/OppositionAD.lean` | `(1 + ι)C⁻¹` for `A_n` and `D_n`, every `n`: the matrices with `CP = 1 + J` and their nonnegativity | `CartanMatrix` |
 | `LinearAlgebra/Matrix/Cartan/Determinant.lean` | the determinants of `Aₙ` and `Dₙ` | `Matrix`, `CartanMatrix` |
 | `Combinatorics/Quiver/Kronecker/CartanMatrix.lean` | the wall matrix `[[2, -g], [-g, 2]]` of two spheres and its trichotomy | `Quiver.Kronecker` |
+| `AlgebraicGeometry/Moduli/Semistable/Interface.lean` | `SemistableModuliInterface`: the stacks of semistable objects, conditions (O) and (C), good moduli spaces, Θ-reductivity and S-completeness as named predicates, with the existence theorem of Alper–Halpern-Leistner–Heinloth as a field; the theorems on the stacks as statements, the existence theorem reduced to four of them, and closedness of the locus where limits exist | root (`SemistableModuliInterface`) |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallMatrix.lean` | the wall matrix of two spherical simples in Picard rank one | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/WallMatrix.lean` | the wall matrix of the curve wall and of a wall of pairing two | `AlgebraicGeometry.K3` |
 | `Combinatorics/Quiver/TypeA/Roots.lean` | the Tits form of `A_n` and its positive roots, the intervals | `Quiver.TypeA` |
@@ -1708,6 +1709,11 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
+| `Triangulated/StabilityCondition/Moduli/Local.lean` | semistability near `σ` tested in `P_σ(φ)`: the mass argument with `Re(e^{-iπφ}Z)`, the radius `IsRadius`, semistable objects near `σ` of bounded charge lie in `P_σ(φ)`, and a semistable criterion by subobjects in `P_σ(φ)`, with close slicings only |
+| `Triangulated/StabilityCondition/Moduli/Closed.lean` | a uniform phase gap for a finite set of charges; semistability of a class is a closed condition in a space of stability conditions, with sequences, and on a quotient |
+| `Triangulated/StabilityCondition/StableNorm/Calibrated.lean` | `CalibratedRealization`: an abstract calibrated realization (a subadditive volume with `\|Z\| ≤ vol ∘ ι` and `vol(ι[A]) ≤ \|Z(A)\|` on stable objects), its stable norm by Fekete, `\|Z\| ≤ ‖ι‖ ≤ m_σ(E)/k` on objects of class `k w`, and the realization by the classes |
+| `Triangulated/Families/ExtendTriangle.lean` | a distinguished triangle extends along a triangulated functor when morphisms into the shifted first vertex lift up to an automorphism (a triangle of families across a point of a curve) |
+| `Triangulated/DiscreteValuation/ElementaryModification.lean` | `DVRFamilyHypotheses`: families over a discrete valuation ring with `i_*`, the uniformizer and the vanishing of negative morphisms; the morphism `t` with `ts = st = ϖ` and the uniqueness of an elementary modification |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |
 
 Five of these files began as adaptations of mattrobball/BridgelandStability under Apache-2.0;

@@ -265,7 +265,8 @@ theorem semistable_iff_forall_imPhase_le [IsTriangulated C] (hη : σ.IsRadius �
     have hXτ : τ.slicing.P ψ₁ X := τ.slicing.semistable_of_isCoreflection_geProp
       (τ.slicing.isCoreflection_geProp_of_top hT hX hY) hEle
     have hX0 : ¬IsZero X := fun hX0 => by
-      have hElt : τ.slicing.ltProp C ψ₁ E := τ.slicing.ltProp_ext₂ hT (h0' hX0) hY
+      have hElt : τ.slicing.ltProp C ψ₁ E :=
+        τ.slicing.ltProp_ext₂ hT (τ.slicing.ltProp_of_isZero C hX0 ψ₁) hY
       exact lt_irrefl _ (τ.slicing.phiPlus_lt_of_ltProp hE0 hElt)
     have hY0 : ¬IsZero Y := fun hY0 =>
       hns ψ₁ (τ.slicing.semistable_of_geProp_of_leProp
@@ -298,8 +299,6 @@ theorem semistable_iff_forall_imPhase_le [IsTriangulated C] (hη : σ.IsRadius �
     exact hY0 (IsZero.of_iso (isZero_zero C) (by
       refine ⟨0, 0, ?_, (isZero_zero C).eq_of_src _ _⟩
       simpa [hy0] using hy.symm))
-where
-  h0' {X : C} (hX0 : IsZero X) {ψ : ℝ} : τ.slicing.ltProp C ψ X := τ.slicing.ltProp_of_isZero C hX0 ψ
 
 end Near
 

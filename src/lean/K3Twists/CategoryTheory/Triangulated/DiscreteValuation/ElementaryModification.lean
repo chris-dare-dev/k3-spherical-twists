@@ -106,8 +106,8 @@ variable {E E' : D} {Q : Dκ} {s : E' ⟶ E} {p : E ⟶ H.iStar.obj Q}
 /-- Morphisms from a family into `E'` are determined by their composite with `s`. -/
 theorem eq_of_comp_eq (hT : Triangle.mk s p δ ∈ distTriang D) (hQ : H.Pκ Q) {X : D}
     (hX : H.PR X) {f g : X ⟶ E'} (hfg : f ≫ s = g ≫ s) : f = g :=
-  eq_of_comp_mor₁_eq_of_distTriang hT (fun y => H.hom_iStar_shift_eq_zero hX hQ (-1) (by norm_num) y)
-    hfg
+  eq_of_comp_mor₁_eq_of_distTriang hT
+    (fun y => H.hom_iStar_shift_eq_zero hX hQ (-1) (by norm_num) y) hfg
 
 /-- **The morphism `t`.** For `E ∈ 𝒫_R` and its elementary modification `E' --s--> E` along `p`,
 there is a unique `t : E → E'` with `t ≫ s = ϖ`. -/
