@@ -30,7 +30,7 @@ objects are analysed.
   `x_j > 0` and `Σ x_j ≤ ω·C`, `Re Z(A) ≥ ω²/2 - 1 - (ω·C)²/(2ω²)`;
 * `sum_re_charge_gt_max`: under `ω² > 2 + (ω·C)²/ω² + 2 max{β·C, 0}` this exceeds
   `max{β·C, 0}`, which is the real part of the charge of `𝒪_C(-1)` or zero;
-* `abs_charge_gt_third_of_rank_ne_zero`: at the node, for the period `e^{β + itH}` with
+* `abs_charge_gt_third_of_rank_ne_zero`: at the node, for the period `e^{β + i t H}` with
   `β·H = 0` and `(tH)² > 8/3`, a class `(r, D, s)` of square at least `-2` with `r ≠ 0` and real
   charge has `(D - rβ)² ≤ 0` (Hodge index), hence a charge of the sign of `r` and of absolute
   value greater than `1/3`.
@@ -115,7 +115,7 @@ theorem sum_re_charge_gt_max {ι : Type*} (s : Finset ι) (hs : s.Nonempty) {w y
 /-- **The charges at the node in nonzero rank.** Let `a = (tH)² > 8/3`. If
 `2r Z = v2 + r²a - X` with `r` a nonzero integer, `v2 ≥ -2` and `X ≤ 0`, then `Z` has the sign
 of `r` and `|Z| > 1/3`. Here `X = (D - rβ)²`, which is at most `0` when `D - rβ` is orthogonal
-to `H` (Hodge index), and `Z` is the real charge of `(r, D, s)` at the period `e^{β + itH}`. -/
+to `H` (Hodge index), and `Z` is the real charge of `(r, D, s)` at the period `e^{β + i t H}`. -/
 theorem abs_charge_gt_third_of_rank_ne_zero {r : ℤ} (hr : r ≠ 0) {a v2 X Z : ℝ}
     (ha : 8 / 3 < a) (hv2 : -2 ≤ v2) (hX : X ≤ 0) (hZ : 2 * r * Z = v2 + (r : ℝ) ^ 2 * a - X) :
     0 < r * Z ∧ 1 / 3 < |Z| := by
