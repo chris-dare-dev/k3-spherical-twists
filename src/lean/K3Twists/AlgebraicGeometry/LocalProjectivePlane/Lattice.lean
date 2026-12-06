@@ -95,7 +95,7 @@ def ch2 (v : PlaneClass) : ℝ := v.2.2 + (v.2.1 : ℝ) / 2
   simp only [ch2, Prod.snd_neg, Prod.fst_neg, Int.cast_neg]; ring
 @[simp] lemma rk_zsmul (k : ℤ) (v : PlaneClass) : rk (k • v) = k * rk v := rfl
 @[simp] lemma deg_zsmul (k : ℤ) (v : PlaneClass) : deg (k • v) = k * deg v := rfl
-@[simp] lemma ch2_zsmul (k : ℤ) (v : PlaneClass) : ch2 (k • v) = k * ch2 v := by
+lemma ch2_zsmul (k : ℤ) (v : PlaneClass) : ch2 (k • v) = k * ch2 v := by
   simp only [ch2, Prod.smul_snd, Prod.smul_fst, smul_eq_mul, Int.cast_mul]; ring
 
 /-- A class is determined by its rank, degree and `ch₂`. -/
