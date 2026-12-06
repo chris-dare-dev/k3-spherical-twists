@@ -641,11 +641,15 @@ punctured support bound `Mukai.exists_punctured_supportBound` with `v² ≥ -2` 
 | With semistable spherical representatives along the ray, `inf {m_*(S) : S spherical, v(S) = γ} = \|Z_*(γ)\|` | `RadialRayHypotheses.classInf_radialProfile` |
 | A continuous phase `φ` of a nonvanishing `C¹` path `z = \|z\| e^{iπφ}` with `\|Im(ż/z)\| ≤ λ` is `λ/π`-Lipschitz; on a ray the speed is `0` for a charge through the origin and at most `L` otherwise | `abs_sub_le_of_eq_norm_mul_exp`, `abs_im_div_add_mul_le` |
 | `RadialPhaseHypotheses` adds continuity of `φ^±` (Bridgeland, arXiv:math/0212237, §8) and, on each compact segment, finitely many continuous candidate phases of nonvanishing stable charges (Bridgeland, arXiv:math/0307164, Lemma 9.2 and the proof of Proposition 9.3): then `\|φ^±_t(E) - φ^±_u(E)\| ≤ (L/π)\|t - u\|`, and `φ^±_a(E)` converge as `a → 0+` | `RadialPhaseHypotheses.abs_phiPlus_sub_le`, `abs_phiMinus_sub_le`, `tendsto_phiPlus`, `tendsto_phiMinus` |
+| Along any path with `c₀`-Lipschitz charges and `‖w‖ ≤ K₀ \|Z_s(w)\|` for the stable classes `w ≠ ±δ`, given the continuity of the mass and the local bound by the stable factors at each point (`LocalFactorBound`): `e^{K₀c₀ s} m_s(E)` is nondecreasing if `\|Z_s(δ)\|` is, and `\|log m_s(E) - log m_t(E)\| ≤ K₀c₀ \|s - t\|` if `\|Z_s(δ)\|` is constant; the mass has a limit at a hole | `PathChargeBounds.monotoneOn_exp_mul_mass`, `PathChargeBounds.abs_log_mass_sub_le`, `PathChargeBounds.exists_tendsto_mass_nhdsGT` |
+| A continuous function with a local bound `f(u) ≤ f(t) + L\|u - t\|` at every point satisfies it globally | `le_add_mul_abs_of_continuousOn_of_eventually_le`, `abs_phiPlus_sub_le_of_local` |
 
 No field has an instance from real objects: the missing input is a triangulated category with a
 stability condition satisfying the support property, such as `D^b(X)` of a K3 surface with
 `Stab†(X)`. [K3TwistsTest/RadialLimitModel.lean](K3TwistsTest/RadialLimitModel.lean) builds the
-interface and `RadialPhaseHypotheses` on the constant ray at a prestability condition.
+interface and `RadialPhaseHypotheses` on the constant ray at a prestability condition, and
+[K3TwistsTest/PathVariationModel.lean](K3TwistsTest/PathVariationModel.lean) `PathChargeBounds` on
+the constant path.
 
 **The large-volume limit and the cusp point.** `LargeVolumeHypotheses` has equivariant mass
 profiles `m_{gσ} = g • m_σ`, the large-volume ray `σ_t` with its scale `ω²t²/2`, the rank
@@ -1373,6 +1377,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/Mukai/AffineWeyl/SeveralFibres.lean` | roots on several orthogonal fibres lie on one; the fundamental-alcove theorem for several fibres | `Mukai.FundamentalCycle` |
 | `LinearAlgebra/Lattice/Mukai/AffineWeyl/SeveralFibres/Index.lean` | the translation lattices of several orthogonal fibres and their index bounds | `Mukai.FundamentalCycle` |
 | `Combinatorics/Quiver/Kronecker/RealRoots.lean` | the real roots of the `g`-Kronecker quiver and their determinants | `Quiver.Kronecker` |
+| `Combinatorics/Quiver/Kronecker/RootDiscriminant.lean` | a real root from its pairing with one vertex: the discriminant identity | `Quiver.Kronecker` |
 | `Combinatorics/Quiver/Kronecker/CentralCharge.lean` | slopes of real roots and their limits, the imaginary cone, hom functionals, Cramer's rule, the separating functionals | `Quiver.Kronecker` |
 | `LinearAlgebra/Matrix/ZMatrix.lean`, `Matrix/ZMatrix/Integer.lean`, `Matrix/ZMatrix/Isotropic.lean` | symmetric Z-matrices: the ground-state identity, the M-matrix criterion, the affine kernel, integer certificates, isotropic sums of spheres, the wall matrix of a family and the Tits identity | `Matrix`, `LinearMap.BilinForm` |
 | `LinearAlgebra/Matrix/ZMatrix/AffineSupport.lean` | an isotropic sphere sum that pairs nonnegatively with its support spans an affine diagram | `Matrix` |
@@ -1528,11 +1533,14 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
 | `Topology/Order/Selection.lean` | the selection lemma in increment form | root |
+| `Topology/Order/LocalMonotone.lean` | monotonicity from a local one-sided bound; a local bound with a rate is global | root |
+| `Topology/Covering/HalfTurn.lean` | lifting over a map of the base; two half-turns make the square; a map which sends a point of a component into it preserves the component; a circuit acts by the same deck map at every base point | `IsCoveringMap` |
 | `Topology/MetricSpace/FourPoint.lean` | Gromov's four-point inequality on a function, Lemma 1 on equally spaced points, Theorem A for a left-invariant pseudometric on a group, the converse on a cyclic group | `Gromov` |
 | `Combinatorics/SimpleGraph/TreeMetric.lean` | paths in a tree through the graph distance: crossing an edge, concatenation, unique geodesic points, medians; lines, their convexity, nearest vertices | `SimpleGraph` |
 | `Combinatorics/SimpleGraph/TreeLines.lean` | deep and shallow points, `TreeLinesHypotheses` and Theorem C: the four-point inequality on a tree with lines | `SimpleGraph`, `Gromov` |
 | `Combinatorics/SimpleGraph/FreeGroupCayley.lean` | the Cayley tree of a free group, the lines traced by sequences, the axes of the letters and of `t₀ ⋯ t_{k-1}`, hypothesis (L) | `FreeGroup`, `SimpleGraph` |
 | `LinearAlgebra/Lattice/Mukai/Support.lean` | the support property, Finsler's lemma, signature `(2, n)`, constituents in a sector, the completed square and the root test, the real model of an integral Mukai lattice | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/NormalDisc.lean` | the normal disc of a root hyperplane: the gap and the support bound on the disc, smoothness from evenness, the punctured disc misses the root hyperplanes | `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/PeriodRecovery.lean` | polarization with the weight `c²` and recovery of a quadratic map from roots; line-bundle classes, the printed and the doubled basis of roots; the charge from its modulus; period recovery | `QuadraticMap`, `BilinearForm`, `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/PhaseGap.lean` | the lattice-gap lemma: finitely many classes of square at least `-2` and bounded charge, and the phase gap of their charges | `Mukai` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/SupportProperty.lean` | the support property of the central charge in Picard rank one | `AlgebraicGeometry.K3.PicardRankOne` |
@@ -1697,6 +1705,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/RadialLimit.lean` | charges along paths and rays; the variation estimate; `RadialRayHypotheses`, the radial limit and its class infimum |
 | `Triangulated/StabilityCondition/Mass/QuadraticFamily.lean` | the masses of objects of classes `a + jb + j²c` with `Z(c) ≠ 0` are unbounded |
 | `Triangulated/StabilityCondition/Mass/RadialPhase.lean` | a continuous phase of a moving charge; `RadialPhaseHypotheses`, the extremal phases Lipschitz on the ray and their radial limits |
+| `Triangulated/StabilityCondition/Mass/PathVariation.lean` | the mass and the extremal phases along a path with Lipschitz charges and a support bound away from a root: monotone after a weight, log-Lipschitz, the radial limit at a hole |
 | `Triangulated/StabilityCondition/Mass/HallCharacter.lean` | `HallEvaluationHypotheses`: weighted HN products in a Hall algebra, the character on one-sign sectors, the opposite-sign obstruction |
 | `Triangulated/StabilityCondition/Mass/TwistLadder.lean` | the mass above a cut from any HN filtration; ladder families and `TwistLadderHypotheses`; the twist bound, uniformly in the power for both signs; signed twist words and the several-centre estimate; zero loss and the opening example |
 | `Triangulated/StabilityCondition/Mass/TwistCone.lean` | the mass of a twist with an arbitrary centre: `\|m(F) - N m(Λ)\| ≤ m(E)` for a cone that is a sum of shifts of `Λ` |
