@@ -78,6 +78,7 @@ import K3Twists.Analysis.Complex.Sector
 import K3Twists.Analysis.Complex.UpperHalfPlane.PairOfPoints
 import K3Twists.Analysis.Complex.UpperHalfPlane.ProjectiveModel
 import K3Twists.Analysis.Convex.Birkhoff2
+import K3Twists.Analysis.Convex.ConicGauge
 import K3Twists.Analysis.Convex.HilbertMetric
 import K3Twists.Analysis.Convex.IFS
 import K3Twists.Analysis.Convex.ProjectiveCocycle
@@ -166,11 +167,14 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.Anisotropi
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.SphericalSeed
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.StableFactors
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.Truncation
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Compactification.FiniteFibre
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Endpoint
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.OneUnitOfWeight
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.StabilityCondition
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.IntersectingWalls
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Basic
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Examples
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.CirclePoint
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.Comparison
@@ -398,6 +402,7 @@ import K3Twists.LinearAlgebra.Matrix.ZMatrix.Isotropic
 import K3Twists.LinearAlgebra.Matrix.ZMatrix.OneSummand
 import K3Twists.LinearAlgebra.Matrix.ZMatrix.SignCoherence
 import K3Twists.LinearAlgebra.PoincareDuality
+import K3Twists.LinearAlgebra.QuadraticForm.PositiveConeGauge
 import K3Twists.LinearAlgebra.QuadraticForm.SignatureSum
 import K3Twists.LinearAlgebra.RootSystem.Spherical
 import K3Twists.LinearAlgebra.RootSystem.Stratum

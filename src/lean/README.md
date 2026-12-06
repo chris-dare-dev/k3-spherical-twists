@@ -1280,6 +1280,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/Birkhoff2.lean` | the ratio map of a `2 × 2` matrix, Birkhoff's contraction coefficient `tanh(Δ/4)` | `Matrix` |
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
+| `Analysis/Convex/ConicGauge.lean` | the largest seminorm bounded by a weight on a symmetric generating set: the infimum over decompositions, its seminorm laws and maximality | `ConicGauge` |
 | `Analysis/Convex/StarRescale.lean` | strictly star-shaped compact sets: the continuous gauge and the homeomorphism onto the closed ball | root |
 | `Analysis/Complex/OrbitMass.lean` | orbit masses `Σ ‖α_j + c_jτ‖`: convex, Lipschitz with constant `Σ \|c_j\|`, within `Σ \|α_j\|` of `‖τ‖ Σ \|c_j\|` | `Complex` |
 | `Analysis/Complex/PolygonLength.lean` | polygon lengths `Σ ‖ρ + κθτ‖` of HN vectors: the error bound at large volume, shears as Möbius maps and their iterates, merging, the rim, continuity and the limit at infinity | `Complex`, `Multiset` |
@@ -1560,6 +1561,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/Mukai/PointTransvection.lean` | the transvection along the point class on exponential classes and on `κ ⊥ pt`; the transvection of an even lattice preserves it | `BilinearForm`, `Mukai` |
 | `LinearAlgebra/Lattice/Arithmetic/Gluing.lean` | the gluing criterion: `-1` on a saturated nondegenerate sublattice of a unimodular lattice preserves the lattice iff the discriminant group is killed by two | `IntegralLattice` |
 | `LinearAlgebra/Lattice/Arithmetic/KahlerSignature.lean` | the signatures add over `κ^⊥ = span N_κ ⊕ K` | `IntegralLattice` |
+| `LinearAlgebra/QuadraticForm/PositiveConeGauge.lean` | the gauge `N_W` of the cone `{v² ≥ 0}` and a set of roots for a charge `W`: `\|W\| ≤ N_W`, maximality, and `N_W(v)² = \|W(v)\|² + c² max(0, -v²)` when there are no roots and the rows of `W` are orthogonal of length `c` | `PositiveConeGauge` |
 | `LinearAlgebra/QuadraticForm/SignatureSum.lean` | `sigPos` and `sigNeg` add over an orthogonal sum | `QuadraticForm` |
 | `LinearAlgebra/ExteriorPower/PluckerFour.lean` | Plücker coordinates on `Λ² R⁴`, the wedge form, the Plücker relation; isotropic classes are decomposable over a field | `Plucker` |
 | `LinearAlgebra/ExteriorPower/PluckerFourLattice.lean` | primitive isotropic classes of `Λ² ℤ⁴` are the classes `a ∧ b` of saturated planes, and conversely; Poincaré duality; a plane is Lagrangian iff `κ · PD(a ∧ b) = 0`; the null vectors of `κ^⊥` are the forms of Lagrangian planes | `Plucker` |
@@ -1707,6 +1709,9 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
+| `Triangulated/StabilityCondition/K3Type/Basic.lean` | families of K3 type (positive planes of rows, stable classes in `C⁺ ∪ Δ`, every class of `C⁺ ∪ Δ` semistable); the stable norm is the gauge `N_{Z_σ}` (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/K3Type/Examples.lean` | primitive decomposition in a free abelian group of finite rank; the inputs from the literature for K3 surfaces, twisted K3 surfaces, Kuznetsov components and abelian surfaces, and the proofs that they give K3 type (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/Compactification/FiniteFibre.lean` | finitely many points of bounded generator mass in a fibre of the central charge map from transitivity, a connected graph of rigid objects and faithfulness; compactness of the superlevel sets; the compactification (namespace `FiniteFibre`) |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |
 
