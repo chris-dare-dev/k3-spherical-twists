@@ -27,7 +27,7 @@ a Néron–Severi lattice.
    (an integral class of square zero), the class `w = (0, m u, b(u, D))` is orthogonal to `e`
    with `⟪w, w⟫ = m² b(u, u) = 2g ≠ 0`. For a root `a` and an integer `t`,
    `r_t = a + t (⟪a, e⟫ w - ⟪a, w⟫ e) - t² g ⟪a, e⟫ e`
-   is again a root (`selfPairing_eichlerRoot`: it is the image of `a` under the Eichler
+   is again a root (`apply_eichlerRoot`: it is the image of `a` under the Eichler
    transvection `E(e, t w)`), and `r_t / t² → -g ⟪a, e⟫ e`. One of the three roots
    `(1, 0, 1)`, `(1, ±u, u²/2 + 1)` pairs nonzero with `e`; replacing it by its negative if
    necessary, `e` is a limit of positive multiples of roots.
@@ -41,7 +41,7 @@ a Néron–Severi lattice.
 
 ## Main results
 
-* `selfPairing_eichlerRoot` — the root family `r_t`, for any symmetric bilinear form.
+* `apply_eichlerRoot` — the root family `r_t`, for any symmetric bilinear form.
 * `dense_setOf_natCast_smul_mem_range` — the rational span of a spanning lattice is dense.
 * `exists_tendsto_smul_root_of_isIsotropic` — the theorem, in the norm-free form.
 * `tendsto_inv_norm_smul_of_tendsto_smul`, `exists_tendsto_inv_norm_smul_root` — the normalized
