@@ -23,6 +23,8 @@ ALLOWED_DIRS = frozenset({"src", "tests", "data", ".github"})
 ALLOWED_FILES = (
     ".*",
     "README.md", "LICENSE", "Dockerfile", "Makefile", "pyproject.toml",
+    # the rules for agents; CLAUDE.md only imports AGENTS.md
+    "AGENTS.md", "CLAUDE.md",
     # the claims and their tables, which the article links to
     "CLAIMS.md",
     # the full reference the README points to
