@@ -4,6 +4,9 @@ import K3Twists.Algebra.Category.ModuleCat.LinearDual.Basic
 import K3Twists.Algebra.Homology.DerivedCategory.AbelianHeart
 import K3Twists.Algebra.Module.Submodule.FlagLift
 import K3Twists.Algebra.PoincareParity
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Fibres
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Hypotheses
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Lattice
 import K3Twists.AlgebraicGeometry.Surface.K3.CuspPoint
 import K3Twists.AlgebraicGeometry.Surface.K3.EllipticWithSection.AffineWeyl
 import K3Twists.AlgebraicGeometry.Surface.K3.EllipticWithSection.BPS
@@ -387,6 +390,7 @@ import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.EntropyGap
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.LayerRecursion
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.PeriodMatrix
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.QTwistCountRep
+import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.SymmetricAction
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TraceGap
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TwistCount
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.TwistDescent
