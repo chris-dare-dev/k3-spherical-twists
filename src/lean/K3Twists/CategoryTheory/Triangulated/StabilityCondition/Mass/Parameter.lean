@@ -31,8 +31,9 @@ extends the mass defect identity of `MassDefect.lean` to every `t`.
   parameter is subadditive on triangles
   (`PreStabilityCondition.WithClassMap.massParam_le_add_of_distTriang`).
 * **Additivity does not depend on `t`.** The mass with parameter `t` is additive on a triangle
-  for one `t` exactly when it is for all `t`, exactly when the cut composites vanish
-  (`PreStabilityCondition.WithClassMap.massParam_eq_add_tfae`).
+  for one `t` exactly when it is for all `t`, exactly when the cut composites vanish, with either
+  kind of truncation (`PreStabilityCondition.WithClassMap.massParam_eq_add_tfae`,
+  `CategoryTheory.Triangulated.Slicing.forall_cutVanishesGt_iff`).
 
 The proof of the inequality uses neither the comparison of HN polygons of Ikeda's proof nor the
 argument of Halpern-Leistner and Robotis: it weights the identity of one heart
@@ -42,6 +43,8 @@ argument of Halpern-Leistner and Robotis: it weights the identity of one heart
 
 * `PreStabilityCondition.WithClassMap.massParam`: the mass with parameter `t`.
 * `PreStabilityCondition.WithClassMap.sinMassParam`: `Σ_k e^{t(a - k)} ℓ_a(Hᵏ_a E)`.
+* `CategoryTheory.Triangulated.Slicing.CutVanishesGt`: the cut composite at a `(> t, ≤ t)` cut
+  vanishes.
 
 ## Main results
 
@@ -49,7 +52,10 @@ argument of Halpern-Leistner and Robotis: it weights the identity of one heart
 * `PreStabilityCondition.WithClassMap.massParam_add_sub_eq_integral`: the defect formula.
 * `PreStabilityCondition.WithClassMap.massParam_le_add_of_distTriang`: the triangle inequality.
 * `PreStabilityCondition.WithClassMap.massParam_eq_add_tfae`: additivity for one `t`, for all
-  `t`, and the vanishing of the cut composites are equivalent.
+  `t`, and the vanishing of the cut composites, at the cuts `(≥ t, < t)` or at the cuts
+  `(> s, ≤ s)`, are equivalent.
+* `CategoryTheory.Triangulated.Slicing.forall_cutVanishesGt_iff`: the cut composites vanish at
+  every cut `(> s, ≤ s)` exactly when they vanish at every cut `(≥ t, < t)`.
 * `PreStabilityCondition.WithClassMap.massParam_shift`, `massParam_biprod`: the values at a shift
   and at a direct sum.
 
@@ -78,6 +84,79 @@ namespace CategoryTheory.Triangulated
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+
+/-! ### The cut composites at strict cuts -/
+
+/-- The cut composite `Q_{>t} → Q → U⟦1⟧ → U_{≤t}⟦1⟧` of a map `δ : Q ⟶ U⟦1⟧` vanishes, for some
+choice of the `(> t, ≤ t)` truncation of `U` and of the coreflection of `Q` into `P(> t)`: the
+form of `Slicing.CutVanishes` for the `(> t, ≤ t)` truncations. -/
+def Slicing.CutVanishesGt (s : Slicing C) (t : ℝ) {U Q : C} (δ : Q ⟶ U⟦(1 : ℤ)⟧) : Prop :=
+  ∃ (U₁ U₂ : C) (ιU : U₁ ⟶ U) (πU : U ⟶ U₂) (εU : U₂ ⟶ U₁⟦(1 : ℤ)⟧) (Q₁ : C) (ιQ : Q₁ ⟶ Q),
+    Triangle.mk ιU πU εU ∈ distTriang C ∧ s.gtProp C t U₁ ∧ s.leProp C t U₂ ∧
+      (s.gtProp C t).IsCoreflection ιQ ∧ ιQ ≫ δ ≫ πU⟦(1 : ℤ)⟧' = 0
+
+namespace Slicing
+
+/-- A vanishing cut composite `ιQ ≫ δ ≫ πU⟦1⟧` stays zero when `ιQ` is replaced by a map that
+factors through it and `πU` by a map killing the first map of the triangle of `πU`. -/
+private lemma cut_comp_eq_zero_of_factor {U Q U₁ U₂ U₂' Q₁ Q₁' : C} (δ : Q ⟶ U⟦(1 : ℤ)⟧)
+    {ιU : U₁ ⟶ U} {πU : U ⟶ U₂} {εU : U₂ ⟶ U₁⟦(1 : ℤ)⟧}
+    (hU : Triangle.mk ιU πU εU ∈ distTriang C) (πU' : U ⟶ U₂') (hπ : ιU ≫ πU' = 0)
+    (ιQ : Q₁ ⟶ Q) (ιQ' : Q₁' ⟶ Q) (α : Q₁' ⟶ Q₁) (hα : α ≫ ιQ = ιQ')
+    (h0 : ιQ ≫ δ ≫ πU⟦(1 : ℤ)⟧' = 0) : ιQ' ≫ δ ≫ πU'⟦(1 : ℤ)⟧' = 0 := by
+  obtain ⟨φ, hφ⟩ := Triangle.yoneda_exact₂ _ hU πU' hπ
+  change πU' = πU ≫ φ at hφ
+  rw [hφ, Functor.map_comp, ← hα]
+  simp only [Category.assoc]
+  rw [reassoc_of% h0]
+  simp
+
+private lemma gtProp_of_geProp_of_lt (s : Slicing C) {r t : ℝ} (hrt : r < t) {X : C}
+    (hX : s.geProp C t X) : s.gtProp C r X := by
+  rcases hX with hX | ⟨F, hF, hge⟩
+  · exact Or.inl hX
+  · exact Or.inr ⟨F, hF, hrt.trans_le hge⟩
+
+private lemma ltProp_of_leProp_of_lt (s : Slicing C) {r t : ℝ} (hrt : r < t) {X : C}
+    (hX : s.leProp C r X) : s.ltProp C t X := by
+  rcases hX with hX | ⟨F, hF, hle⟩
+  · exact Or.inl hX
+  · exact Or.inr ⟨F, hF, hle.trans_lt hrt⟩
+
+/-- **The two kinds of cut agree when all cuts are taken.** For `δ : Q ⟶ U⟦1⟧`, the composites
+`Q_{>s} → Q → U⟦1⟧ → U_{≤s}⟦1⟧` vanish for every real `s` exactly when the composites
+`Q_{≥t} → Q → U⟦1⟧ → U_{<t}⟦1⟧` vanish for every real `t`. A cut at `t` is compared with the strict
+cut at some `s < t` below the phases of `U_{<t}`, and a strict cut at `s` with the cut at some
+`t > s` below the phases of `Q_{>s}`. -/
+theorem forall_cutVanishesGt_iff [IsTriangulated C] (s : Slicing C) {U Q : C}
+    (δ : Q ⟶ U⟦(1 : ℤ)⟧) : (∀ t, s.CutVanishesGt t δ) ↔ ∀ t, s.CutVanishes t δ := by
+  constructor
+  · intro h t
+    obtain ⟨U₁, U₂, ιU, πU, εU, hU, hU₁, hU₂⟩ := s.exists_split_geProp_ltProp t U
+    obtain ⟨Q₁, ιQ, hQ⟩ := s.exists_isCoreflection_geProp t Q
+    obtain ⟨r, hrt, hU₂r⟩ : ∃ r < t, s.leProp C r U₂ := by
+      rcases hU₂ with hZ | ⟨F, hF, hlt⟩
+      · exact ⟨t - 1, by linarith, Or.inl hZ⟩
+      · exact ⟨_, hlt, Or.inr ⟨F, hF, le_rfl⟩⟩
+    obtain ⟨V₁, V₂, ιV, πV, εV, Q₁', ιQ', hV, hV₁, -, hQ', h0⟩ := h r
+    have hQ₁ : s.gtProp C r Q₁ := gtProp_of_geProp_of_lt s hrt hQ.prop
+    exact ⟨U₁, U₂, ιU, πU, εU, Q₁, ιQ, hU, hU₁, hU₂, hQ,
+      cut_comp_eq_zero_of_factor δ hV πU (s.hom_eq_zero_of_gtProp_leProp hV₁ hU₂r _) ιQ' ιQ
+        (hQ'.lift hQ₁ ιQ) (hQ'.lift_comp hQ₁ ιQ) h0⟩
+  · intro h t
+    obtain ⟨U₁, U₂, ιU, πU, εU, hU, hU₁, hU₂⟩ := s.exists_split_gtProp_leProp t U
+    obtain ⟨Q₁, ιQ, hQ⟩ := s.exists_isCoreflection_gtProp t Q
+    obtain ⟨r, htr, hQ₁⟩ : ∃ r, t < r ∧ s.geProp C r Q₁ := by
+      rcases hQ.prop with hZ | ⟨F, hF, hgt⟩
+      · exact ⟨t + 1, by linarith, Or.inl hZ⟩
+      · exact ⟨_, hgt, Or.inr ⟨F, hF, le_rfl⟩⟩
+    obtain ⟨V₁, V₂, ιV, πV, εV, Q₁', ιQ', hV, hV₁, -, hQ', h0⟩ := h r
+    exact ⟨U₁, U₂, ιU, πU, εU, Q₁, ιQ, hU, hU₁, hU₂, hQ,
+      cut_comp_eq_zero_of_factor δ hV πU
+        (s.zero_of_geProp_ltProp_at C r hV₁ (ltProp_of_leProp_of_lt s htr hU₂) _) ιQ' ιQ
+        (hQ'.lift hQ₁ ιQ) (hQ'.lift_comp hQ₁ ιQ) h0⟩
+
+end Slicing
 
 namespace PreStabilityCondition.WithClassMap
 
@@ -490,12 +569,16 @@ end Additivity
 1. `m_{σ,t}(E) = m_{σ,t}(U) + m_{σ,t}(Q)` for some real `t`;
 2. `m_{σ,t}(E) = m_{σ,t}(U) + m_{σ,t}(Q)` for every real `t`;
 3. for every real `t` the cut composite `Q_{≥t} → Q → U⟦1⟧ → U_{<t}⟦1⟧` vanishes
-   (`Slicing.CutVanishes`). -/
+   (`Slicing.CutVanishes`);
+4. for every real `s` the cut composite `Q_{>s} → Q → U⟦1⟧ → U_{≤s}⟦1⟧` vanishes
+   (`Slicing.CutVanishesGt`). -/
 theorem massParam_eq_add_tfae {U E Q : C} {u : U ⟶ E} {e : E ⟶ Q} {δ : Q ⟶ U⟦(1 : ℤ)⟧}
     (hT : Triangle.mk u e δ ∈ distTriang C) :
     List.TFAE [∃ t : ℝ, σ.massParam t E = σ.massParam t U + σ.massParam t Q,
       ∀ t : ℝ, σ.massParam t E = σ.massParam t U + σ.massParam t Q,
-      ∀ t : ℝ, σ.slicing.CutVanishes t δ] := by
+      ∀ t : ℝ, σ.slicing.CutVanishes t δ,
+      ∀ s : ℝ, σ.slicing.CutVanishesGt s δ] := by
+  tfae_have 3 ↔ 4 := (σ.slicing.forall_cutVanishesGt_iff δ).symm
   tfae_have 1 → 3 := fun ⟨t, ht⟩ ↦ (σ.forall_cutVanishes_iff_mass_eq_add hT).2
     ((σ.massParam_eq_add_iff_mass_eq_add _ t hT).1 ht)
   tfae_have 3 → 2 := fun h t ↦ (σ.massParam_eq_add_iff_mass_eq_add _ t hT).2
