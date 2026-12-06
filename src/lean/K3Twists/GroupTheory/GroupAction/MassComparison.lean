@@ -163,7 +163,8 @@ structure MassComparisonHypotheses (Obj Γ Stab κ : Type*) [Group Γ] [MulActio
   twist : Obj → Γ
   /-- `T_{gE} = g T_E g⁻¹` (Seidel–Thomas, arXiv:math/0001043, Lemma 2.11). -/
   twist_conj : ∀ (g : Γ) E, Spherical E → twist (g • E) = g * twist E * g⁻¹
-  /-- `T_E V = V` when `Ext^*(E, V) = 0`: the twist triangle `Ext^*(E, V) ⊗ E → V → T_E V`. -/
+  /-- `T_E V = V` when `Ext^*(E, V) = 0`: the twist triangle `Ext^*(E, V) ⊗ E → V → T_E V`
+  (Seidel–Thomas, arXiv:math/0001043, §2). -/
   twist_smul_of_hom_eq_zero : ∀ E V, Spherical E → hom E V = 0 → twist E • V = V
   /-- (U_m): `m_σ(T_E V) ≤ m_σ(V) + h(E, V) m_σ(E)`, from the twist triangle and Ikeda
   subadditivity (arXiv:1612.00995, Proposition 3.3). -/

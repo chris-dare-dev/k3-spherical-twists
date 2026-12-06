@@ -689,8 +689,12 @@ structure WeylGalleryHypotheses {B : Type*} (M : CoxeterMatrix B) (Λ : Type*)
   /-- The pairing on classes, in the Mukai sign: minus the Euler form. -/
   form : LinearMap.BilinForm ℤ Λ
   form_symm : ∀ x y, form x y = form y x
+  /-- A spherical object of a `2`-Calabi–Yau category has `χ(S, S) = 2`, so its class has square
+  `-2` (Riemann–Roch on a K3 surface: Huybrechts, *Fourier–Mukai transforms in algebraic
+  geometry*, Chapter 10). -/
   form_self : ∀ i, form (cl (conf.obj i)) (cl (conf.obj i)) = -2
-  /-- The twist `T_i` acts on classes by the reflection in `cl(S_i)`. -/
+  /-- The twist `T_i` acts on classes by the reflection in `cl(S_i)`, read off the twist triangle
+  (Seidel–Thomas, arXiv:math/0001043, §2). -/
   cl_twist : ∀ i X, cl ((conf.T i).e.functor.obj X) = reflect form (cl (conf.obj i)) (cl X)
   /-- **The sign of the class**: a cone of positive classes. -/
   cone : AddSubsemigroup Λ
@@ -717,7 +721,9 @@ structure WeylGalleryHypotheses {B : Type*} (M : CoxeterMatrix B) (Λ : Type*)
   hull : ObjectProperty C
   hull_obj : ∀ i, hull (conf.obj i)
   hull_twist : ∀ i X, hull X → hull ((conf.T i).e.functor.obj X)
-  /-- **`C` Serre in `A`**: the objects of `A` in the hull have a filtration by the `S_i`. -/
+  /-- **`C` Serre in `A`**: the objects of `A` in the hull have a filtration by the `S_i`. For a
+  Kleinian singularity this is in Bridgeland, *Stability conditions and Kleinian
+  singularities*, Int. Math. Res. Not. IMRN 2009, Section 2. -/
   heart_inf_hull_le : t.heart ⊓ hull ≤ filtration (ObjectProperty.ofObj conf.obj).isoClosure
 
 namespace WeylGalleryHypotheses
