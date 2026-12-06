@@ -2,8 +2,8 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Triangulated.GrothendieckGroup.Basic
-import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
+import DerivedAlgGeo.CategoryTheory.Triangulated.GrothendieckGroup.Basic
+import DerivedAlgGeo.CategoryTheory.Triangulated.SerreFunctor.Objects
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Tower
 import Mathlib.LinearAlgebra.BilinearForm.Basic
 

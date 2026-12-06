@@ -2,9 +2,9 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Evaluation
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
@@ -80,7 +80,7 @@ theorem ltProp_of_semistable (s : Slicing C) {S : C} {φ t : ℝ} (hS : s.P φ S
   s.ltProp_of_hn C (HNFiltration.single C S φ hS) t
     (fun _ => by simpa [HNFiltration.single] using h) (by change 0 < 1; omega)
 
-theorem phiPlus_le_of_leProp (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
+theorem phiPlus_le_of_leProp' (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
     (h : s.leProp C t E) : s.phiPlus C E hE ≤ t := by
   rcases h with h | ⟨F, hF, hle⟩
   · exact absurd h hE
@@ -88,7 +88,7 @@ theorem phiPlus_le_of_leProp (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
   rw [s.phiPlus_eq C E hE G hG hne]
   exact (G.phiPlus_le_of_firstFactor_nonzero C s F hG hF hne).trans hle
 
-theorem phiPlus_lt_of_ltProp (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
+theorem phiPlus_lt_of_ltProp' (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
     (h : s.ltProp C t E) : s.phiPlus C E hE < t := by
   rcases h with h | ⟨F, hF, hlt⟩
   · exact absurd h hE
@@ -112,13 +112,13 @@ theorem lt_phiMinus_of_gtProp (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ
   rw [s.phiMinus_eq C E hE G hG hne]
   exact hgt.trans_le (F.phiMinus_le_of_lastFactor_nonzero C s G hF hG hne)
 
-theorem leProp_of_phiPlus_le (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
+theorem leProp_of_phiPlus_le' (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
     (h : s.phiPlus C E hE ≤ t) : s.leProp C t E := by
   obtain ⟨G, hG, hne⟩ := s.exists_hn_nonzero_first C hE
   rw [s.phiPlus_eq C E hE G hG hne] at h
   exact Or.inr ⟨G, hG, h⟩
 
-theorem ltProp_of_phiPlus_lt (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
+theorem ltProp_of_phiPlus_lt' (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ}
     (h : s.phiPlus C E hE < t) : s.ltProp C t E := by
   obtain ⟨G, hG, hne⟩ := s.exists_hn_nonzero_first C hE
   rw [s.phiPlus_eq C E hE G hG hne] at h
@@ -139,12 +139,12 @@ theorem gtProp_of_lt_phiMinus (s : Slicing C) {E : C} (hE : ¬IsZero E) {t : ℝ
 /-- A nonzero object has all its phases at most `t` exactly when `φ⁺ ≤ t`. -/
 theorem leProp_iff_phiPlus_le (s : Slicing C) {E : C} (hE : ¬IsZero E) (t : ℝ) :
     s.leProp C t E ↔ s.phiPlus C E hE ≤ t :=
-  ⟨s.phiPlus_le_of_leProp hE, s.leProp_of_phiPlus_le hE⟩
+  ⟨s.phiPlus_le_of_leProp' hE, s.leProp_of_phiPlus_le' hE⟩
 
 /-- A nonzero object has all its phases below `t` exactly when `φ⁺ < t`. -/
 theorem ltProp_iff_phiPlus_lt (s : Slicing C) {E : C} (hE : ¬IsZero E) (t : ℝ) :
     s.ltProp C t E ↔ s.phiPlus C E hE < t :=
-  ⟨s.phiPlus_lt_of_ltProp hE, s.ltProp_of_phiPlus_lt hE⟩
+  ⟨s.phiPlus_lt_of_ltProp' hE, s.ltProp_of_phiPlus_lt' hE⟩
 
 /-- A nonzero object has all its phases at least `t` exactly when `t ≤ φ⁻`. -/
 theorem geProp_iff_le_phiMinus (s : Slicing C) {E : C} (hE : ¬IsZero E) (t : ℝ) :
@@ -175,7 +175,7 @@ theorem semistable_of_phiPlus_le_of_le_phiMinus (s : Slicing C) {E : C} (hE : ¬
   rwa [h0] at this
 
 /-- The phase cuts at the phase of a nonzero semistable object. -/
-theorem phiPlus_eq_phiMinus_of_semistable (s : Slicing C) {E : C} (hE : ¬IsZero E) {φ : ℝ}
+theorem phiPlus_eq_phiMinus_of_semistable' (s : Slicing C) {E : C} (hE : ¬IsZero E) {φ : ℝ}
     (hP : s.P φ E) : s.phiPlus C E hE = φ ∧ s.phiMinus C E hE = φ :=
   ⟨s.phiPlus_eq_of_semistable C E hE φ hP, s.phiMinus_eq_of_semistable C E hE φ hP⟩
 
@@ -214,7 +214,7 @@ theorem mem_closedInterval_iff (s : Slicing C) {l r : ℝ} {E : C} :
       rw [s.phiMinus_eq C E hE F hn hne] at h
       exact hne (F.lastFactor_isZero_of_hom_eq_zero C s hn fun f =>
         hl (s.ltProp_of_semistable (F.semistable _) h) f)
-    · refine s.leProp_of_phiPlus_le hE (not_lt.mp fun h => ?_)
+    · refine s.leProp_of_phiPlus_le' hE (not_lt.mp fun h => ?_)
       obtain ⟨F, hn, hne⟩ := s.exists_hn_nonzero_first C hE
       rw [s.phiPlus_eq C E hE F hn hne] at h
       exact hne (F.firstFactor_isZero_of_hom_eq_zero C s hn fun f =>
@@ -225,7 +225,7 @@ theorem leProp_of_hom_eq_zero (s : Slicing C) {t : ℝ} {E : C}
     (h : ∀ ⦃X : C⦄, s.gtProp C t X → ∀ f : X ⟶ E, f = 0) : s.leProp C t E := by
   by_cases hE : IsZero E
   · exact Or.inl hE
-  refine s.leProp_of_phiPlus_le hE (not_lt.mp fun hlt => ?_)
+  refine s.leProp_of_phiPlus_le' hE (not_lt.mp fun hlt => ?_)
   obtain ⟨F, hn, hne⟩ := s.exists_hn_nonzero_first C hE
   rw [s.phiPlus_eq C E hE F hn hne] at hlt
   exact hne (F.firstFactor_isZero_of_hom_eq_zero C s hn fun f =>
@@ -278,9 +278,9 @@ theorem ltProp_of_leProp (h : τ.PhaseClose ν ε) {b : ℝ} {E : C} (hE : τ.le
     ν.ltProp C (b + ε) E := by
   by_cases hz : IsZero E
   · exact Or.inl hz
-  have h1 := τ.phiPlus_le_of_leProp hz hE
+  have h1 := τ.phiPlus_le_of_leProp' hz hE
   have h2 := (abs_lt.mp (h E hz).1).2
-  exact ν.ltProp_of_phiPlus_lt hz (by linarith)
+  exact ν.ltProp_of_phiPlus_lt' hz (by linarith)
 
 end PhaseClose
 
@@ -359,7 +359,7 @@ theorem imPhase_pos (σ : WithClassMap C v) {φ : ℝ} {E : C} (hE : ¬IsZero E)
     0 < σ.imPhase φ E := by
   obtain ⟨F, hn, hfirst, -, -, -, hb⟩ := σ.slicing.exists_hn_phase_bounds hE
   have hlo := σ.slicing.lt_phiMinus_of_gtProp hE h₁
-  have hhi := σ.slicing.phiPlus_lt_of_ltProp hE h₂
+  have hhi := σ.slicing.phiPlus_lt_of_ltProp' hE h₂
   have hterm : ∀ i, ∃ m : ℝ, 0 ≤ m ∧ (¬IsZero (F.factor i) → 0 < m) ∧
       σ.imPhase φ (F.factor i) = m * Real.sin (Real.pi * (F.φ i - φ)) ∧
         0 < Real.sin (Real.pi * (F.φ i - φ)) := fun i => by
@@ -382,7 +382,7 @@ theorem imPhase_nonpos (σ : WithClassMap C v) {φ : ℝ} {E : C}
   · exact (σ.imPhase_isZero φ hE).le
   obtain ⟨F, hn, -, -, -, -, hb⟩ := σ.slicing.exists_hn_phase_bounds hE
   have hlo := σ.slicing.lt_phiMinus_of_gtProp hE h₁
-  have hhi := σ.slicing.phiPlus_le_of_leProp hE h₂
+  have hhi := σ.slicing.phiPlus_le_of_leProp' hE h₂
   rw [σ.imPhase_eq_sum φ F]
   refine Finset.sum_nonpos fun i _ => ?_
   obtain ⟨m, hm, -, he⟩ := σ.exists_imPhase_of_semistable φ (F.semistable i)
@@ -397,7 +397,7 @@ theorem imPhase_neg (σ : WithClassMap C v) {φ : ℝ} {E : C} (hE : ¬IsZero E)
     σ.imPhase φ E < 0 := by
   obtain ⟨F, hn, hfirst, -, -, -, hb⟩ := σ.slicing.exists_hn_phase_bounds hE
   have hlo := σ.slicing.lt_phiMinus_of_gtProp hE h₁
-  have hhi := σ.slicing.phiPlus_lt_of_ltProp hE h₂
+  have hhi := σ.slicing.phiPlus_lt_of_ltProp' hE h₂
   have hterm : ∀ i, ∃ m : ℝ, 0 ≤ m ∧ (¬IsZero (F.factor i) → 0 < m) ∧
       σ.imPhase φ (F.factor i) = m * Real.sin (Real.pi * (F.φ i - φ)) ∧
         Real.sin (Real.pi * (F.φ i - φ)) < 0 := fun i => by
@@ -419,7 +419,7 @@ theorem semistable_of_imPhase_eq_zero (σ : WithClassMap C v) {φ : ℝ} {E : C}
     (h₀ : σ.imPhase φ E = 0) : σ.slicing.P φ E := by
   obtain ⟨F, hn, -, hlast, -, hm, hb⟩ := σ.slicing.exists_hn_phase_bounds hE
   have hlo := σ.slicing.lt_phiMinus_of_gtProp hE h₁
-  have hhi := σ.slicing.phiPlus_le_of_leProp hE h₂
+  have hhi := σ.slicing.phiPlus_le_of_leProp' hE h₂
   have hnonpos : ∀ i ∈ Finset.univ, σ.imPhase φ (F.factor i) ≤ 0 := fun i _ => by
     obtain ⟨m, hm, -, he⟩ := σ.exists_imPhase_of_semistable φ (F.semistable i)
     rw [he]
@@ -451,7 +451,7 @@ theorem semistable_of_imPhase_eq_zero' (σ : WithClassMap C v) {φ : ℝ} {E : C
     (h₀ : σ.imPhase φ E = 0) : σ.slicing.P φ E := by
   obtain ⟨F, hn, hfirst, -, hp, -, hb⟩ := σ.slicing.exists_hn_phase_bounds hE
   have hlo := σ.slicing.le_phiMinus_of_geProp hE h₁
-  have hhi := σ.slicing.phiPlus_lt_of_ltProp hE h₂
+  have hhi := σ.slicing.phiPlus_lt_of_ltProp' hE h₂
   have hnonneg : ∀ i ∈ Finset.univ, 0 ≤ σ.imPhase φ (F.factor i) := fun i _ => by
     obtain ⟨m, hm, -, he⟩ := σ.exists_imPhase_of_semistable φ (F.semistable i)
     rw [he]
@@ -493,7 +493,7 @@ theorem exists_split_of_bounds [IsTriangulated C] (s : Slicing C) {E : C} (hE : 
         s.leProp C t Y ∧ s.gtProp C a Y := by
   obtain ⟨F, hn, -, -, hp, hm, hbd⟩ := s.exists_hn_phase_bounds hE
   have hlo := s.lt_phiMinus_of_gtProp hE ha
-  have hhi := s.phiPlus_lt_of_ltProp hE hb
+  have hhi := s.phiPlus_lt_of_ltProp' hE hb
   obtain ⟨X, Y, GX, GY, f, g, h, hT, hGX, hGY, hGYlo, hGXorig⟩ := F.exists_split_at_cutoff C t
   refine ⟨X, Y, f, g, h, hT, ?_, ?_, ?_, ?_⟩
   · by_cases hX : 0 < GX.n
@@ -577,12 +577,12 @@ theorem semistable_iff_imPhase [IsTriangulated C] {ε : ℝ} (hε : ε ≤ 1 / 4
   have hε0 : 0 < ε := hclose.pos hYnz
   constructor
   · intro hP
-    obtain ⟨hp, hm⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable hYnz hP
+    obtain ⟨hp, hm⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable' hYnz hP
     obtain ⟨h1, h2⟩ := hclose Y hYnz
     rw [hp, abs_lt] at h1
     rw [hm, abs_lt] at h2
     refine ⟨⟨τ.geProp_of_le_phiMinus hYnz (by linarith),
-      τ.leProp_of_phiPlus_le hYnz (by linarith)⟩, ?_⟩
+      τ.leProp_of_phiPlus_le' hYnz (by linarith)⟩, ?_⟩
     intro N Q i p δ hT _ _ hN hQ
     have hNb := triangle_bounds τ σ hε hclose hN
     have hQb := triangle_bounds τ σ hε hclose hQ
@@ -597,14 +597,14 @@ theorem semistable_iff_imPhase [IsTriangulated C] {ε : ℝ} (hε : ε ≤ 1 / 4
     have hlt : σ.slicing.ltProp C (φ + ε + ε) Y := hclose.ltProp_of_leProp hle
     -- first, `φ⁺_ν(Y) ≤ φ`
     have hYle : σ.slicing.leProp C φ Y := by
-      refine σ.slicing.leProp_of_phiPlus_le hYnz (not_lt.mp fun hlt' => ?_)
+      refine σ.slicing.leProp_of_phiPlus_le' hYnz (not_lt.mp fun hlt' => ?_)
       obtain ⟨X, Y', f, g, h, hT, hX₁, hX₂, hY₁, hY₂⟩ :=
         σ.slicing.exists_split_of_bounds hYnz hgt hlt φ
       have hXnz : ¬IsZero X := fun hX => by
         have : IsIso g := (Triangle.isZero₁_iff_isIso₂ _ hT).mp hX
         have hYle' : σ.slicing.leProp C φ Y :=
           (σ.slicing.leProp C φ).prop_of_iso (asIso g).symm hY₁
-        exact absurd (σ.slicing.phiPlus_le_of_leProp hYnz hYle') (not_le.mpr hlt')
+        exact absurd (σ.slicing.phiPlus_le_of_leProp' hYnz hYle') (not_le.mpr hlt')
       have hXpos : 0 < σ.imPhase φ X := σ.imPhase_pos hXnz hX₁
         (σ.slicing.ltProp_mono C (show φ + ε + ε ≤ φ + 1 by linarith) _ hX₂)
       by_cases hY'z : IsZero Y'
@@ -679,12 +679,12 @@ theorem isStable_iff_imPhase [IsTriangulated C] {ε : ℝ} (hε : ε ≤ 1 / 4)
     obtain ⟨hN, hQ⟩ := hcon
     have hτ : ∀ {E : C}, ¬IsZero E → σ.slicing.P φ E →
         τ.geProp C (φ - 3 * ε) E ∧ τ.leProp C (φ + 3 * ε) E := fun {E} hE hEP => by
-      obtain ⟨hp, hm⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable hE hEP
+      obtain ⟨hp, hm⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable' hE hEP
       obtain ⟨h1, h2⟩ := hclose E hE
       rw [hp, abs_lt] at h1
       rw [hm, abs_lt] at h2
       exact ⟨τ.geProp_of_le_phiMinus hE (by linarith),
-        τ.leProp_of_phiPlus_le hE (by linarith)⟩
+        τ.leProp_of_phiPlus_le' hE (by linarith)⟩
     have h0 := hneg i p δ hT hN hQ (hτ hN hNP) (hτ hQ hQP)
     obtain ⟨m, -, -, he⟩ := σ.exists_imPhase_of_semistable φ hNP
     rw [he, sub_self, mul_zero, Real.sin_zero, mul_zero] at h0

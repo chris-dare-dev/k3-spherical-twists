@@ -3,8 +3,8 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Abelian.SerreClass.Additive
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.TStructure
 import K3Twists.CategoryTheory.Triangulated.TStructure.HeartAbelian
 import K3Twists.CategoryTheory.Triangulated.TStructure.Tilting
@@ -13,7 +13,7 @@ import K3Twists.CategoryTheory.Triangulated.TStructure.Tilting
 # The heart of a slicing as an abelian category
 
 For a slicing `s` of a triangulated category and `a ∈ ℝ`, the half-open interval
-`P((a, a+1])` (`Slicing.HeartCat s a`) is the heart of the t-structure `s.toTStructure a`, so it
+`P((a, a+1])` (`Slicing.HeartCat s a`) is the heart of the t-structure `s.toTStructure' a`, so it
 is an abelian category (Bridgeland, arXiv:math/0212237, §3; Beilinson–Bernstein–Deligne,
 *Faisceaux pervers*, Théorème 1.3.6). Its short exact sequences are
 the distinguished triangles of the ambient category with vertices in `P((a, a+1])`.
@@ -74,9 +74,9 @@ variable (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
   [IsTriangulated C]
 
-/-- **The heart of a slicing is abelian**: `P((a, a+1])` is the heart of `s.toTStructure a`. -/
+/-- **The heart of a slicing is abelian**: `P((a, a+1])` is the heart of `s.toTStructure' a`. -/
 instance Slicing.instAbelianHeartCat (s : Slicing C) (a : ℝ) : Abelian (s.HeartCat C a) :=
-  (s.toTStructure C a).heartAbelian (s.HeartCat C a)
+  (s.toTStructure' C a).heartAbelian' (s.HeartCat C a)
 
 variable {C}
 
@@ -90,14 +90,14 @@ theorem shortExact_of_distTriang {X₁ X₂ X₃ : s.HeartCat C a} {f : X₁ ⟶
     {δ : X₃.obj ⟶ X₁.obj⟦(1 : ℤ)⟧} (hT : Triangle.mk f.hom g.hom δ ∈ distTriang C) :
     (ShortComplex.mk f g (ObjectProperty.hom_ext _ (by
       simpa using comp_distTriang_mor_zero₁₂ _ hT))).ShortExact :=
-  (s.toTStructure C a).shortExact_of_distTriang (H := s.HeartCat C a) hT
+  (s.toTStructure' C a).shortExact_of_distTriang (H := s.HeartCat C a) hT
 
 /-- A short exact sequence of `P((a, a+1])` extends to a distinguished triangle of the ambient
 category. -/
 theorem exists_distTriang_of_shortExact {S : ShortComplex (s.HeartCat C a)}
     (hS : S.ShortExact) :
     ∃ δ : S.X₃.obj ⟶ S.X₁.obj⟦(1 : ℤ)⟧, Triangle.mk S.f.hom S.g.hom δ ∈ distTriang C :=
-  (s.toTStructure C a).exists_distTriang_of_shortExact (H := s.HeartCat C a) hS
+  (s.toTStructure' C a).exists_distTriang_of_shortExact (H := s.HeartCat C a) hS
 
 end Slicing.HeartCat
 
@@ -176,7 +176,7 @@ def Slicing.heartBelow (s : Slicing C) (a θ : ℝ) : ObjectProperty (s.HeartCat
   (s.leProp C θ).inverseImage (s.heartProp C a).ι
 
 omit [IsTriangulated C] in
-theorem Slicing.intervalProp_isClosedUnderIsomorphisms (s : Slicing C) (a b : ℝ) :
+theorem Slicing.intervalProp_isClosedUnderIsomorphisms' (s : Slicing C) (a b : ℝ) :
     (s.intervalProp C a b).IsClosedUnderIsomorphisms where
   of_iso e h := h.elim (fun hE => Or.inl (IsZero.of_iso hE e.symm))
     (fun ⟨F, hF⟩ => Or.inr ⟨F.ofIso C e, hF⟩)
@@ -186,7 +186,7 @@ instance (s : Slicing C) (a : ℝ) : (s.heartTop C a).IsClosedUnderIsomorphisms 
   infer_instance
 
 instance (s : Slicing C) (a : ℝ) : (s.heartFree C a).IsClosedUnderIsomorphisms := by
-  have := s.intervalProp_isClosedUnderIsomorphisms C a (a + 1)
+  have := s.intervalProp_isClosedUnderIsomorphisms' C a (a + 1)
   dsimp [Slicing.heartFree]
   infer_instance
 
@@ -300,7 +300,7 @@ theorem Slicing.torsionTheory_heartTop (s : Slicing C) (a : ℝ) :
 /-- For `b ≤ a + 1`, `P(> a + 1) ⊆ P(> b)`: the aisle of the t-structure at `a` shifted by one lies
 in the aisle at `b`. -/
 theorem Slicing.toTStructure_le_neg_one_le (s : Slicing C) {a b : ℝ} (h : b ≤ a + 1) :
-    (s.toTStructure C a).le (-1) ≤ (s.toTStructure C b).le 0 := by
+    (s.toTStructure' C a).le (-1) ≤ (s.toTStructure' C b).le 0 := by
   simp only [Slicing.toTStructure_le]
   exact s.gtProp_anti C (by push_cast; linarith)
 
@@ -308,7 +308,7 @@ theorem Slicing.toTStructure_le_neg_one_le (s : Slicing C) {a b : ℝ} (h : b �
 `P((b, b+1])` lies in degrees `[-1, 0]` of `P((a, a+1])` for `a ≤ b ≤ a + 1`, so the converse of
 the tilting theorem (`TStructure.mem_heart_iff_of_le`) presents it as a tilt. -/
 theorem Slicing.toTStructure_le_le (s : Slicing C) {a b : ℝ} (h : a ≤ b) :
-    (s.toTStructure C b).le 0 ≤ (s.toTStructure C a).le 0 := by
+    (s.toTStructure' C b).le 0 ≤ (s.toTStructure' C a).le 0 := by
   simp only [Slicing.toTStructure_le]
   exact s.gtProp_anti C (by push_cast; linarith)
 
@@ -500,12 +500,12 @@ heart of `t'`. Then that heart is `P((0, 1])`. The proof is the converse of the 
 satisfies `F ⊆ A'` and `F⟦1⟧ ⊆ P((0, 1])`, so `Z` and `-Z` are both stability functions on `F`,
 which forces `F = 0`. -/
 theorem heart_eq_of_le (σ : WithClassMap C v) (t' : TStructure C)
-    (h₁ : (σ.slicing.toTStructure C 0).le 0 ≤ t'.le 0)
-    (h₂ : t'.le 0 ≤ (σ.slicing.toTStructure C 0).le 1)
+    (h₁ : (σ.slicing.toTStructure' C 0).le 0 ≤ t'.le 0)
+    (h₂ : t'.le 0 ≤ (σ.slicing.toTStructure' C 0).le 1)
     (hZ : ∀ E, t'.heart E → ¬IsZero E →
       0 < (σ.charge E).im ∨ ((σ.charge E).im = 0 ∧ (σ.charge E).re < 0)) :
     t'.heart = σ.slicing.heartProp C 0 := by
-  set t := σ.slicing.toTStructure C 0 with ht
+  set t := σ.slicing.toTStructure' C 0 with ht
   have h₁' : t'.le (-1) ≤ t.le 0 := by simpa using TStructure.le_add_le_add h₂ (-1)
   have hge : t'.ge 0 ≤ t.ge 0 := by
     simpa using TStructure.ge_le_ge_of_le (TStructure.le_add_le_add h₁ (-1))
@@ -569,8 +569,8 @@ charge, let the t-structure of `σ'` at `0` lie in degrees `[0, 1]` of that of `
 of `σ` be negative on the nonzero phase-one objects of `σ'`. Then `σ` and `σ'` have the same heart
 `P((0, 1])`. -/
 theorem heartProp_eq_of_im_eq (σ σ' : WithClassMap C v) (him : ∀ x, (σ.Z x).im = (σ'.Z x).im)
-    (h₁ : (σ.slicing.toTStructure C 0).le 0 ≤ (σ'.slicing.toTStructure C 0).le 0)
-    (h₂ : (σ'.slicing.toTStructure C 0).le 0 ≤ (σ.slicing.toTStructure C 0).le 1)
+    (h₁ : (σ.slicing.toTStructure' C 0).le 0 ≤ (σ'.slicing.toTStructure' C 0).le 0)
+    (h₂ : (σ'.slicing.toTStructure' C 0).le 0 ≤ (σ.slicing.toTStructure' C 0).le 1)
     (hre : ∀ E, σ'.slicing.P (0 + 1) E → ¬IsZero E → (σ.charge E).re < 0) :
     σ'.slicing.heartProp C 0 = σ.slicing.heartProp C 0 := by
   rw [← σ'.slicing.toTStructure_heart C 0]

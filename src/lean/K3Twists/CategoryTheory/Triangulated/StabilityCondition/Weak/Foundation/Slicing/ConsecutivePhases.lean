@@ -5,8 +5,7 @@ Released under the MIT license.
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Evaluation
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
-
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.IntrinsicPhases
 /-!
 # Consecutive HN phases of an indecomposable object in a 2-Calabi–Yau category
 

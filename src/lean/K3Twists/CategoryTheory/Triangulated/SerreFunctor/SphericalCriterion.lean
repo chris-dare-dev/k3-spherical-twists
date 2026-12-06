@@ -3,8 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
-import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
-
+import DerivedAlgGeo.CategoryTheory.Triangulated.SerreFunctor.Objects
 /-!
 # A simple rigid object of a 2-Calabi–Yau category is spherical
 

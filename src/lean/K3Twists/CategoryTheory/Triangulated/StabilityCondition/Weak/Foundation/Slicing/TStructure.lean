@@ -3,7 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Evaluation
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.FiltrationOperations
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.FiltrationOperations
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
 
@@ -20,17 +20,17 @@ arXiv:math/0212237, §3).
 
 * `Slicing.heartProp s a`: the half-open predicate `P((a, a+1]) = P(> a) ⊓ P(≤ a + 1)`;
   `Slicing.HeartCat s a` is its full subcategory.
-* `Slicing.toTStructure s a`: the t-structure with aisle `P(> a)` and coaisle `P(≤ a + 1)`.
+* `Slicing.toTStructure' s a`: the t-structure with aisle `P(> a)` and coaisle `P(≤ a + 1)`.
 
 ## Main results
 
 * `Slicing.exists_distTriang_gtProp_leProp`: every object `A` sits in a distinguished triangle
   `X → A → Y → X⟦1⟧` with `X` of phases `> t` and `Y` of phases `≤ t` (the HN filtration of `A`
   cut at `t`).
-* `Slicing.toTStructure_heart`: the heart of `s.toTStructure a` is `s.heartProp a`, and
+* `Slicing.toTStructure_heart`: the heart of `s.toTStructure' a` is `s.heartProp a`, and
   `Slicing.instHeartHeartCat` makes `s.HeartCat a` the heart in the sense of
   `TStructure.Heart`.
-* `Slicing.toTStructure_bounded`: the t-structure is bounded: every object lies in some
+* `Slicing.toTStructure_bounded'`: the t-structure is bounded: every object lies in some
   `≤ n` and some `≥ m`.
 * `Slicing.heartProp_of_semistable`, `Slicing.intervalProp_le_heartProp`: semistable objects of
   phase in `(a, a+1]` and the open interval `P((a, a+1))` lie in the heart.
@@ -61,11 +61,11 @@ variable (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
 /-! ### The half-open predicate -/
 
 /-- The half-open phase interval `P((a, a+1])`: objects all of whose HN phases lie in
-`(a, a+1]`. It is the heart of `s.toTStructure a` (`Slicing.toTStructure_heart`). -/
+`(a, a+1]`. It is the heart of `s.toTStructure' a` (`Slicing.toTStructure_heart`). -/
 def Slicing.heartProp (s : Slicing C) (a : ℝ) : ObjectProperty C :=
   s.gtProp C a ⊓ s.leProp C (a + 1)
 
-/-- The full subcategory `P((a, a+1])`, the heart of `s.toTStructure a`. -/
+/-- The full subcategory `P((a, a+1])`, the heart of `s.toTStructure' a`. -/
 abbrev Slicing.HeartCat (s : Slicing C) (a : ℝ) :=
   (s.heartProp C a).FullSubcategory
 
@@ -136,7 +136,7 @@ theorem Slicing.exists_distTriang_gtProp_leProp [IsTriangulated C] (s : Slicing 
 /-- **The t-structure of a slicing** at `a ∈ ℝ`, in Mathlib's cohomological convention: an
 object is `≤ n` when its phases are `> a - n` and `≥ n` when its phases are `≤ a + 1 - n`. Its
 heart is `P((a, a+1])` (`Slicing.toTStructure_heart`). -/
-def Slicing.toTStructure [IsTriangulated C] (s : Slicing C) (a : ℝ) : TStructure C where
+def Slicing.toTStructure' [IsTriangulated C] (s : Slicing C) (a : ℝ) : TStructure C where
   le n := s.gtProp C (a - n)
   ge n := s.leProp C (a + 1 - n)
   le_isClosedUnderIsomorphisms _ := inferInstance
@@ -168,35 +168,35 @@ variable [IsTriangulated C]
 
 @[simp]
 theorem Slicing.toTStructure_le (s : Slicing C) (a : ℝ) (n : ℤ) :
-    (s.toTStructure C a).le n = s.gtProp C (a - n) :=
+    (s.toTStructure' C a).le n = s.gtProp C (a - n) :=
   rfl
 
 @[simp]
 theorem Slicing.toTStructure_ge (s : Slicing C) (a : ℝ) (n : ℤ) :
-    (s.toTStructure C a).ge n = s.leProp C (a + 1 - n) :=
+    (s.toTStructure' C a).ge n = s.leProp C (a + 1 - n) :=
   rfl
 
 theorem Slicing.toTStructure_isLE_iff (s : Slicing C) (a : ℝ) (E : C) (n : ℤ) :
-    (s.toTStructure C a).IsLE E n ↔ s.gtProp C (a - n) E :=
+    (s.toTStructure' C a).IsLE E n ↔ s.gtProp C (a - n) E :=
   ⟨fun h => h.le, fun h => ⟨h⟩⟩
 
 theorem Slicing.toTStructure_isGE_iff (s : Slicing C) (a : ℝ) (E : C) (n : ℤ) :
-    (s.toTStructure C a).IsGE E n ↔ s.leProp C (a + 1 - n) E :=
+    (s.toTStructure' C a).IsGE E n ↔ s.leProp C (a + 1 - n) E :=
   ⟨fun h => h.ge, fun h => ⟨h⟩⟩
 
 /-- The heart of the t-structure of a slicing at `a` is the half-open interval
 `P((a, a+1])`. -/
 theorem Slicing.toTStructure_heart (s : Slicing C) (a : ℝ) :
-    (s.toTStructure C a).heart = s.heartProp C a := by
+    (s.toTStructure' C a).heart = s.heartProp C a := by
   simp [TStructure.heart, Slicing.heartProp]
 
 theorem Slicing.toTStructure_mem_heart_iff (s : Slicing C) (a : ℝ) (E : C) :
-    (s.toTStructure C a).heart E ↔ s.heartProp C a E := by
+    (s.toTStructure' C a).heart E ↔ s.heartProp C a E := by
   rw [Slicing.toTStructure_heart]
 
-/-- The full subcategory `P((a, a+1])` is the heart of `s.toTStructure a`. -/
+/-- The full subcategory `P((a, a+1])` is the heart of `s.toTStructure' a`. -/
 instance Slicing.instHeartHeartCat (s : Slicing C) (a : ℝ) :
-    (s.toTStructure C a).Heart (s.HeartCat C a) where
+    (s.toTStructure' C a).Heart (s.HeartCat C a) where
   ι := (s.heartProp C a).ι
   essImage_eq_heart := by
     rw [Slicing.toTStructure_heart]
@@ -206,13 +206,13 @@ instance Slicing.instHeartHeartCat (s : Slicing C) (a : ℝ) :
 
 @[simp]
 theorem Slicing.toTStructure_ιHeart (s : Slicing C) (a : ℝ) :
-    (s.toTStructure C a).ιHeart (H := s.HeartCat C a) = (s.heartProp C a).ι :=
+    (s.toTStructure' C a).ιHeart (H := s.HeartCat C a) = (s.heartProp C a).ι :=
   rfl
 
 /-- **Boundedness.** The t-structure of a slicing is bounded: an object with HN phases in
 `[φ⁻, φ⁺]` is `≤ n` for `n > a - φ⁻` and `≥ m` for `m ≤ a + 1 - φ⁺`. -/
-theorem Slicing.toTStructure_bounded (s : Slicing C) (a : ℝ) (E : C) :
-    (s.toTStructure C a).bounded E := by
+theorem Slicing.toTStructure_bounded' (s : Slicing C) (a : ℝ) (E : C) :
+    (s.toTStructure' C a).bounded E := by
   by_cases hE : IsZero E
   · exact ⟨⟨0, ⟨Or.inl hE⟩⟩, ⟨0, ⟨Or.inl hE⟩⟩⟩
   obtain ⟨F⟩ := s.hn_exists E

@@ -185,7 +185,7 @@ Nonzero `τ`-semistable objects of phase within `ε` of `φ` have `σ`-phases wi
 theorem abs_phi_sub_lt_of_phaseClose (hclose : σ.slicing.PhaseClose τ.slicing ε) {ψ : ℝ}
     {G : C} (hG : τ.slicing.P ψ G) (hG0 : ¬IsZero G) (hψ : |ψ - φ| < ε) :
     |σ.slicing.phiPlus C G hG0 - φ| < 2 * ε ∧ |σ.slicing.phiMinus C G hG0 - φ| < 2 * ε := by
-  obtain ⟨hp, hm⟩ := τ.slicing.phiPlus_eq_phiMinus_of_semistable hG0 hG
+  obtain ⟨hp, hm⟩ := τ.slicing.phiPlus_eq_phiMinus_of_semistable' hG0 hG
   obtain ⟨h₁, h₂⟩ := hclose G hG0
   rw [hp] at h₁
   rw [hm] at h₂
@@ -228,7 +228,7 @@ theorem exists_hnFiltration_semistable_abs_sub_lt_of_isPhaseGap (hε : ε ≤ 1 
   · exact ⟨HNFiltration.zero C B hB0, fun j => j.elim0⟩
   obtain ⟨F, hn, -, -, -, -, hb⟩ := τ.slicing.exists_hn_phase_bounds hB0
   -- the `τ`-phases of `B` are within `ε` of `φ`
-  obtain ⟨hpσ, hmσ⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable hB0 hB
+  obtain ⟨hpσ, hmσ⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable' hB0 hB
   obtain ⟨h₁, h₂⟩ := hclose B hB0
   rw [hpσ] at h₁
   rw [hmσ] at h₂
@@ -367,8 +367,8 @@ theorem greedy_rule (hε : ε ≤ 1 / 4) (hclose : σ.slicing.PhaseClose τ.slic
   -- `ψ₁` is within `ε` of `φ`
   have hψ₁ : |ψ₁ - φ| < ε := by
     have h := (hclose U hU0).1
-    rwa [(τ.slicing.phiPlus_eq_phiMinus_of_semistable hU0 hUτ).1,
-      (σ.slicing.phiPlus_eq_phiMinus_of_semistable hU0 hUσ).1] at h
+    rwa [(τ.slicing.phiPlus_eq_phiMinus_of_semistable' hU0 hUτ).1,
+      (σ.slicing.phiPlus_eq_phiMinus_of_semistable' hU0 hUσ).1] at h
   obtain ⟨hψ₁l, hψ₁r⟩ := abs_lt.mp hψ₁
   -- the charge of `U`
   obtain ⟨mU, hmU, hZU⟩ := τ.compat ψ₁ U hUτ hU0
@@ -399,7 +399,7 @@ theorem greedy_rule (hε : ε ≤ 1 / 4) (hclose : σ.slicing.PhaseClose τ.slic
   obtain ⟨F, hn, -, hlast, -, hm, hb⟩ := τ.slicing.exists_hn_phase_bounds hV0
   have hphase : ∀ k, φ - ε < F.φ k ∧ F.φ k ≤ ψ₁ := fun k =>
     ⟨(τ.slicing.lt_phiMinus_of_gtProp hV0 hVgt).trans_le (hb k).1,
-      (hb k).2.trans (τ.slicing.phiPlus_le_of_leProp hV0 hVle)⟩
+      (hb k).2.trans (τ.slicing.phiPlus_le_of_leProp' hV0 hVle)⟩
   -- one term per HN factor
   set t : Fin F.n → ℝ := fun k => τ.imPhase φ (F.factor k) * τ.imPhase (φ - 1 / 2) U -
     τ.imPhase φ U * τ.imPhase (φ - 1 / 2) (F.factor k) with ht
@@ -463,7 +463,7 @@ theorem abs_phi_sub_lt_of_mem_interval (hclose : σ.slicing.PhaseClose τ.slicin
     |σ.slicing.phiPlus C X hX0 - φ| < 2 * ε ∧ |σ.slicing.phiMinus C X hX0 - φ| < 2 * ε := by
   obtain ⟨hp, hm⟩ := hclose X hX0
   have a₁ := τ.slicing.lt_phiMinus_of_gtProp hX0 h₁
-  have a₂ := τ.slicing.phiPlus_lt_of_ltProp hX0 h₂
+  have a₂ := τ.slicing.phiPlus_lt_of_ltProp' hX0 h₂
   have a₃ := τ.slicing.phiMinus_le_phiPlus C X hX0
   rw [abs_lt] at hp hm ⊢
   rw [abs_lt]
@@ -489,30 +489,30 @@ theorem greedy_rule_of_isPhaseGap {M : ℝ} (hε : ε ≤ 1 / 8)
   -- `B` has phases at most `ψ₁`, and `ψ₁` is its top phase
   have hBle : τ.slicing.leProp C ψ₁ B := τ.slicing.leProp_ext₂ hT
     (τ.slicing.leProp_of_semistable C hUτ le_rfl) (τ.slicing.leProp_of_ltProp C _ hQτ)
-  have hUplus := (τ.slicing.phiPlus_eq_phiMinus_of_semistable hU0 hUτ).1
+  have hUplus := (τ.slicing.phiPlus_eq_phiMinus_of_semistable' hU0 hUτ).1
   have hBnlt : ¬τ.slicing.ltProp C ψ₁ B := fun hBlt => by
     have hUlt : τ.slicing.ltProp C ψ₁ U := τ.slicing.ltProp_ext₂ (inv_rot_of_distTriang _ hT)
       (τ.slicing.ltProp_shift_neg_one hQτ) hBlt
-    have := τ.slicing.phiPlus_lt_of_ltProp hU0 hUlt
+    have := τ.slicing.phiPlus_lt_of_ltProp' hU0 hUlt
     rw [hUplus] at this
     exact lt_irrefl _ this
   have hB0 : ¬IsZero B := fun h => hBnlt (τ.slicing.ltProp_of_isZero C h ψ₁)
   have htop : τ.slicing.phiPlus C B hB0 = ψ₁ := by
-    refine le_antisymm (τ.slicing.phiPlus_le_of_leProp hB0 hBle) ?_
+    refine le_antisymm (τ.slicing.phiPlus_le_of_leProp' hB0 hBle) ?_
     by_contra hlt
     push Not at hlt
-    exact hBnlt (τ.slicing.ltProp_of_phiPlus_lt hB0 hlt)
+    exact hBnlt (τ.slicing.ltProp_of_phiPlus_lt' hB0 hlt)
   -- so `ψ₁` is within `ε` of `φ`
   have hψ₁ : |ψ₁ - φ| < ε := by
     have h := (hclose B hB0).1
-    rwa [htop, (σ.slicing.phiPlus_eq_phiMinus_of_semistable hB0 hB).1] at h
+    rwa [htop, (σ.slicing.phiPlus_eq_phiMinus_of_semistable' hB0 hB).1] at h
   obtain ⟨hψl, hψr⟩ := abs_lt.mp hψ₁
   -- the mass splits along the cut
   obtain ⟨t, ht, hQt⟩ : ∃ t, t < ψ₁ ∧ τ.slicing.leProp C t Q := by
     by_cases hQ0 : IsZero Q
     · exact ⟨ψ₁ - 1, by linarith, τ.slicing.leProp_of_isZero C hQ0 _⟩
-    · exact ⟨τ.slicing.phiPlus C Q hQ0, τ.slicing.phiPlus_lt_of_ltProp hQ0 hQτ,
-        τ.slicing.leProp_of_phiPlus_le hQ0 le_rfl⟩
+    · exact ⟨τ.slicing.phiPlus C Q hQ0, τ.slicing.phiPlus_lt_of_ltProp' hQ0 hQτ,
+        τ.slicing.leProp_of_phiPlus_le' hQ0 le_rfl⟩
   have hsplit := τ.mass_eq_add_of_triangle hT (τ.slicing.gtProp_of_semistable C hUτ ht) hQt
   have hmU : τ.mass U ≤ τ.mass B := by linarith [τ.mass_nonneg Q]
   have hmQ : τ.mass Q ≤ τ.mass B := by linarith [τ.mass_nonneg U]

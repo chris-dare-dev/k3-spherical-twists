@@ -367,7 +367,7 @@ theorem forall_cutVanishes_of_mass_eq_add {U E Q : C} {u : U ⟶ E} {e : E ⟶ Q
     σ.ltProp_of_leProp_of_lt hr't hU₂, σ.slicing.isCoreflection_geProp_of_top hTQ hQ₁
       (σ.ltProp_of_leProp_of_lt hrt hQ₂), ?_⟩
   -- the cut composite is a map from degrees `≤ 0` to degrees `≥ 0` for the heart at `r`
-  let tr := σ.slicing.toTStructure C r
+  let tr := σ.slicing.toTStructure' C r
   have hQ₁gt : σ.slicing.gtProp C r Q₁ := by
     by_cases hn : 0 < GQ₁.n
     · exact σ.slicing.gtProp_of_hn C GQ₁ r hGQ₁ hn

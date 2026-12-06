@@ -13,7 +13,7 @@ import Mathlib.CategoryTheory.Triangulated.Yoneda
 # The cohomology functor `H⁰` of a t-structure is homological
 
 Let `t` be a t-structure on a triangulated category `C` and `H` a heart of `t`
-(`TStructure.Heart`), abelian by `TStructure.heartAbelian`. The cohomology functor
+(`TStructure.Heart`), abelian by `TStructure.heartAbelian'`. The cohomology functor
 `H⁰ = τ_{≤0} τ_{≥0} : C ⥤ H` (`TStructure.homology₀`) is homological: it sends every
 distinguished triangle `X → Y → Z → X⟦1⟧` to an exact sequence `H⁰ X → H⁰ Y → H⁰ Z`
 (`TStructure.isHomological_homology₀`; Beilinson–Bernstein–Deligne, *Faisceaux pervers*,
@@ -118,7 +118,7 @@ section FullSubcategory
 
 variable [IsTriangulated C]
 
-attribute [local instance] heartFullSubcategoryAbelian
+attribute [local instance] heartFullSubcategoryAbelian'
 
 
 /-- Degree-zero cohomology in the normal form `τ≤0(τ≥0 X)`. -/
@@ -939,12 +939,12 @@ private def h0FunctorCompIso :
 
 /-- **`H⁰` is a homological functor** (Beilinson–Bernstein–Deligne, *Faisceaux pervers*,
 Théorème 1.3.6): for every distinguished triangle `X → Y → Z → X⟦1⟧` the sequence
-`H⁰ X → H⁰ Y → H⁰ Z` is exact in the heart `H`, with its abelian structure `t.heartAbelian H`. -/
+`H⁰ X → H⁰ Y → H⁰ Z` is exact in the heart `H`, with its abelian structure `t.heartAbelian' H`. -/
 theorem isHomological_homology₀ :
-    letI := t.heartAbelian H
+    letI := t.heartAbelian' H
     (t.homology₀ H).IsHomological := by
-  let := t.heartAbelian H
-  let := heartFullSubcategoryAbelian t
+  let := t.heartAbelian' H
+  let := heartFullSubcategoryAbelian' t
   have := h0Functor_isHomological t
   have : (h0Functor t ⋙ fromHeartFullSubcategory t H).IsHomological :=
     { exact := fun T hT ↦ (Functor.map_distinguished_exact (h0Functor t) T hT).map

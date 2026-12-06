@@ -14,7 +14,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 # The rotated-heart integral identity
 
 Let `s` be a slicing of a triangulated category and `a` a real number. The heart of the
-t-structure of `s` at `a` is `P((a, a + 1])` (`Slicing.toTStructure`), and its cohomology
+t-structure of `s` at `a` is `P((a, a + 1])` (`Slicing.toTStructure'`), and its cohomology
 functors are `H^i_a = H⁰ ∘ [i] : C ⥤ P((a, a + 1])` (`Slicing.heartCohomology`, from the
 homological functor `TStructure.homology₀`). For an additive `W : K₀(C) → ℂ` and an object `E`
 with HN factors `B_j` of phases `φ_j`:
@@ -148,14 +148,14 @@ lemma sum_iteClass_and_of_forall {E : C} (F : HNFiltration C s.P E) {p q : ℝ �
 /-- The `i`-th cohomology functor `H^i_a = H⁰ ∘ [i] : C ⥤ P((a, a + 1])` of the heart of the
 t-structure of `s` at `a`. -/
 def Slicing.heartCohomology (a : ℝ) (i : ℤ) : C ⥤ s.HeartCat C a :=
-  shiftFunctor C i ⋙ (s.toTStructure C a).homology₀ (s.HeartCat C a)
+  shiftFunctor C i ⋙ (s.toTStructure' C a).homology₀ (s.HeartCat C a)
 
 /-- **The class of `H⁰`.** For the heart `P((a, a + 1])` and any HN filtration of `X`, the class
 of `H⁰_a X` is the sum of the classes of the HN factors of phase in `(a, a + 1]`. -/
 theorem Slicing.K₀_of_homology₀ (a : ℝ) {X : C} (F : HNFiltration C s.P X) :
-    K₀.of C (((s.toTStructure C a).homology₀ (s.HeartCat C a)).obj X).obj =
+    K₀.of C (((s.toTStructure' C a).homology₀ (s.HeartCat C a)).obj X).obj =
       ∑ j, iteClass (fun φ ↦ a < φ ∧ φ ≤ a + 1) (F.φ j) (F.factor j) := by
-  set t := s.toTStructure C a
+  set t := s.toTStructure' C a
   have hiso : ∀ (p : ℝ → Prop) φ {X Y : C}, (X ≅ Y) → iteClass p φ X = iteClass p φ Y :=
     fun p φ _ _ e ↦ iteClass_iso p φ e
   have hzero : ∀ (p : ℝ → Prop) φ (X : C), IsZero X → iteClass p φ X = 0 :=

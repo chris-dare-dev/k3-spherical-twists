@@ -2,10 +2,9 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Linear.SerreFunctor.Basic
+import DerivedAlgGeo.CategoryTheory.Linear.SerreFunctor.Basic
 import K3Twists.CategoryTheory.Triangulated.HomDefect
-import K3Twists.CategoryTheory.Triangulated.PostnikovTower
-
+import DerivedAlgGeo.CategoryTheory.Triangulated.PostnikovTower
 /-!
 # Hom groups that split along a triangle or a tower
 

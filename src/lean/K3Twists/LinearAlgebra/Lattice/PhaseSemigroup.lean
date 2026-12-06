@@ -3,7 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Projection
-import K3Twists.LinearAlgebra.Lattice.Arithmetic.TorsionFree
+import DerivedAlgGeo.LinearAlgebra.Lattice.Arithmetic.TorsionFree
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!

@@ -2,8 +2,8 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
-import K3Twists.LinearAlgebra.Lattice.Arithmetic.TorsionFree
+import DerivedAlgGeo.LinearAlgebra.BilinearForm.Hyperbolic
+import DerivedAlgGeo.LinearAlgebra.Lattice.Arithmetic.TorsionFree
 import Mathlib.LinearAlgebra.BilinearMap
 
 /-!

@@ -243,7 +243,7 @@ theorem exists_hn_of_gtProp_leProp (s : Slicing C) {a c : ℝ} {E : C} (h₁ : s
   · exact ⟨HNFiltration.zero C E hE, fun i => i.elim0⟩
   obtain ⟨F, -, -, -, -, -, hF⟩ := s.exists_hn_phase_bounds hE
   exact ⟨F, fun i => ⟨(s.lt_phiMinus_of_gtProp hE h₁).trans_le (hF i).1,
-    (hF i).2.trans (s.phiPlus_le_of_leProp hE h₂)⟩⟩
+    (hF i).2.trans (s.phiPlus_le_of_leProp' hE h₂)⟩⟩
 
 private theorem exists_hn_of_gtProp (s : Slicing C) {t : ℝ} {X : C} (hX : s.gtProp C t X) :
     ∃ F : HNFiltration C s.P X, ∀ i, t < F.φ i := by

@@ -4,8 +4,7 @@ Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.ObjectProperty.Coreflection
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Evaluation
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.FiltrationOperations
-
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.FiltrationOperations
 /-!
 # Truncations of a slicing are coreflections
 

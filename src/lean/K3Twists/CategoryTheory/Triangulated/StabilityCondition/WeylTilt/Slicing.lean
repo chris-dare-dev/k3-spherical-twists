@@ -80,7 +80,7 @@ theorem isZero_of_isZero_ιHeart {X : H} (h : IsZero (t.ιHeart.obj X)) : IsZero
 t-structure is a simple object of the abelian category `H` exactly when its image is
 `IsSimpleIn` the heart. -/
 theorem isSimpleIn_heart_iff (X : H) : IsSimpleIn t.heart (t.ιHeart.obj X) ↔ Simple X := by
-  let _ := t.heartAbelian H
+  let _ := t.heartAbelian' H
   constructor
   · rintro ⟨-, hX0, hXs⟩
     refine ⟨fun {Y} f _ => ⟨fun hf h0 => ?_, fun hf0 => ?_⟩⟩
@@ -136,7 +136,7 @@ variable (s : Slicing C)
 category `P((a, a+1])`. -/
 theorem isSimpleIn_heartProp_iff (a : ℝ) (X : s.HeartCat C a) :
     IsSimpleIn (s.heartProp C a) X.obj ↔ Simple X := by
-  have := (s.toTStructure C a).isSimpleIn_heart_iff X
+  have := (s.toTStructure' C a).isSimpleIn_heart_iff X
   rw [Slicing.toTStructure_heart] at this
   exact this
 
@@ -313,7 +313,7 @@ def ofWithClassMap (σ : WithClassMap C v) (twists : TwistConjugation C)
     (heart_inf_hull_le : σ.slicing.heartProp C 0 ⊓ hull ≤
       filtration (ObjectProperty.ofObj conf.obj).isoClosure) :
     WeylGalleryHypotheses C M Λ where
-  t := σ.slicing.toTStructure C 0
+  t := σ.slicing.toTStructure' C 0
   twists := twists
   conf := conf
   cl := classOf C v
