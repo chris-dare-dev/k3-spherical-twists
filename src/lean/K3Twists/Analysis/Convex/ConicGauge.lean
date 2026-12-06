@@ -140,6 +140,15 @@ theorem seminorm_le_cost (p : Seminorm ℝ V) {v : V} {l : List (ℝ × V)} (h :
     p v ≤ cost p l := by
   rw [← h.2]; exact seminorm_sum_le_cost p l fun q hq => (h.1 q hq).1
 
+omit [AddCommGroup V] [Module ℝ V] in
+theorem cost_const_mul (c : ℝ) (l : List (ℝ × V)) :
+    cost (fun w => c * f w) l = c * cost f l := by
+  unfold cost
+  rw [← List.sum_map_mul_left]
+  congr 1
+  refine List.map_congr_left fun p _ => ?_
+  ring
+
 theorem cost_mono {f g : V → ℝ} (hfg : ∀ w ∈ S, f w ≤ g w) {v : V} {l : List (ℝ × V)}
     (h : IsDecomp S v l) : cost f l ≤ cost g l := by
   unfold cost
@@ -234,6 +243,18 @@ theorem gauge_apply (v : V) : D.gauge v = D.gaugeFun v := rfl
 theorem gauge_le_cost {v : V} {l : List (ℝ × V)} (hl : IsDecomp D.S v l) :
     D.gauge v ≤ cost D.f l :=
   D.gaugeFun_le_cost hl
+
+/-- Some decomposition of `v` costs less than `N(v) + ε`. -/
+theorem exists_cost_lt (v : V) {ε : ℝ} (hε : 0 < ε) :
+    ∃ l, IsDecomp D.S v l ∧ cost D.f l < D.gauge v + ε := by
+  obtain ⟨_, ⟨l, hl, rfl⟩, h⟩ :=
+    exists_lt_of_csInf_lt (D.costs_nonempty v) (lt_add_of_pos_right (D.gaugeFun v) hε)
+  exact ⟨l, hl, h⟩
+
+/-- A lower bound for the cost of every decomposition of `v` bounds `N(v)`. -/
+theorem le_gauge_of_le_cost {v : V} {c : ℝ} (h : ∀ l, IsDecomp D.S v l → c ≤ cost D.f l) :
+    c ≤ D.gauge v :=
+  D.le_gaugeFun h
 
 /-- `N ≤ f` on `S`. -/
 theorem gauge_le_weight {w : V} (hw : w ∈ D.S) : D.gauge w ≤ D.f w := by
