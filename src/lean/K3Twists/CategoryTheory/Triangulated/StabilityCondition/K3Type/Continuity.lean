@@ -64,7 +64,7 @@ theorem exists_pos_le_of_finite {α : Type*} {s : Set α} (hs : s.Finite) (f : �
     _ = f x := inv_inv _
 
 /-- The cost of a fixed decomposition depends continuously on the weight. -/
-theorem _root_.ConicGauge.tendsto_cost {V : Type*} [AddCommGroup V] [Module ℝ V] {ι : Type*}
+theorem _root_.ConicGauge.tendsto_cost {V : Type*} {ι : Type*}
     {L : Filter ι} {F : ι → V → ℝ} {f : V → ℝ}
     (h : ∀ w, Tendsto (fun i => F i w) L (𝓝 (f w))) (l : List (ℝ × V)) :
     Tendsto (fun i => cost (F i) l) L (𝓝 (cost f l)) := by
