@@ -97,6 +97,8 @@ import K3Twists.Analysis.Convex.ProjectiveCocycle
 import K3Twists.Analysis.Convex.ProjectiveJoin
 import K3Twists.Analysis.Convex.RootGauge
 import K3Twists.Analysis.Convex.RootGauge.AffineA2
+import K3Twists.Analysis.Convex.RootGauge.Finite
+import K3Twists.Analysis.Convex.RootGauge.Greatest
 import K3Twists.Analysis.Convex.StarRescale
 import K3Twists.Analysis.Convex.SubSolution
 import K3Twists.Analysis.Convex.TwistCountCone
@@ -300,6 +302,7 @@ import K3Twists.Combinatorics.DT.RowSeries
 import K3Twists.Combinatorics.DT.TwoVertex
 import K3Twists.Combinatorics.Enumerative.PlanePartition
 import K3Twists.Combinatorics.Quiver.ChebyshevSeries
+import K3Twists.Combinatorics.Quiver.FiniteTypeRoots
 import K3Twists.Combinatorics.Quiver.Kronecker.CartanMatrix
 import K3Twists.Combinatorics.Quiver.Kronecker.CentralCharge
 import K3Twists.Combinatorics.Quiver.Kronecker.RealRoots
