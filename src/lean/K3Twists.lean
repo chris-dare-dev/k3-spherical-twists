@@ -31,6 +31,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.EllipticWithSection.WallMatrix
 import K3Twists.AlgebraicGeometry.Surface.K3.EllipticWithSection.WeylGallery
 import K3Twists.AlgebraicGeometry.Surface.K3.GrowingShift
 import K3Twists.AlgebraicGeometry.Surface.K3.HeightArithmetic
+import K3Twists.AlgebraicGeometry.Surface.K3.OrdinaryReturn
 import K3Twists.AlgebraicGeometry.Surface.K3.PairingTwoWall
 import K3Twists.AlgebraicGeometry.Surface.K3.PeriodFormLimits
 import K3Twists.AlgebraicGeometry.Surface.K3.PhaseOrder
@@ -146,6 +147,7 @@ import K3Twists.CategoryTheory.MassProfile.AbelianClosure.LineBundles
 import K3Twists.CategoryTheory.MassProfile.Basic
 import K3Twists.CategoryTheory.MassProfile.ClassInfimum
 import K3Twists.CategoryTheory.MassProfile.Displacement
+import K3Twists.CategoryTheory.MassProfile.EscapingMass
 import K3Twists.CategoryTheory.MassProfile.EvenTwistClosure
 import K3Twists.CategoryTheory.MassProfile.FibreFunctor
 import K3Twists.CategoryTheory.MassProfile.LargeVolume
@@ -200,6 +202,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.SphericalS
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.StableFactors
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Budget.Truncation
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Endpoint
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.EscapingTranslates
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.FiniteClasses
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.OneUnitOfWeight
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
@@ -385,6 +388,8 @@ import K3Twists.LinearAlgebra.Lattice.Arrangement.A2Sum.Visibility
 import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart
 import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart.Boundary
 import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart.LineBundles
+import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart.PeriodKernel
+import K3Twists.LinearAlgebra.Lattice.Arrangement.AbelianChart.PeriodRotation
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Lorentzian
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Projection
 import K3Twists.LinearAlgebra.Lattice.Arrangement.Projection.Closure
@@ -423,6 +428,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.PolarizationEnergy
 import K3Twists.LinearAlgebra.Lattice.Mukai.ProjectiveModel
 import K3Twists.LinearAlgebra.Lattice.Mukai.ReducedClass
 import K3Twists.LinearAlgebra.Lattice.Mukai.Reflection
+import K3Twists.LinearAlgebra.Lattice.Mukai.RootComparison
 import K3Twists.LinearAlgebra.Lattice.Mukai.RootLengths
 import K3Twists.LinearAlgebra.Lattice.Mukai.Rotation
 import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
