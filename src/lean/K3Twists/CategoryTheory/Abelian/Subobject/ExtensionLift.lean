@@ -311,7 +311,7 @@ variable {A'} {B'}
 local notation "π" => cokernel.π (A'.arrow ≫ S.toSubobjectLiftPullback B')
 
 /-- The sections of `p⁻¹(B') / A' → B'`. -/
-private abbrev Sect (S : ShortComplex C) [Mono S.f] (A' : Subobject S.X₁) (B' : Subobject S.X₃) :=
+private abbrev Sect (S : ShortComplex C) (A' : Subobject S.X₁) (B' : Subobject S.X₃) :=
   {s : (B' : C) ⟶ cokernel (A'.arrow ≫ S.toSubobjectLiftPullback B') //
     s ≫ S.subobjectLiftQuotG A' B' = 𝟙 _}
 
@@ -321,6 +321,7 @@ private instance (s : Sect S A' B') : Mono s.1 := mono_of_section s.2
 private noncomputable def liftOfSection (s : Sect S A' B') : Subobject S.X₂ :=
   Subobject.mk (pullback.fst π s.1 ≫ pullback.fst S.g B'.arrow)
 
+omit [Mono S.f] in
 private theorem pmem_liftOfSection (s : Sect S A' B') (e : Pseudoelement S.X₂) :
     PMem (liftOfSection s) e ↔
       ∃ p, pullback.fst S.g B'.arrow p = e ∧ ∃ b, s.1 b = π p := by
@@ -379,6 +380,7 @@ private theorem isSubobjectLift_liftOfSection (hS : S.ShortExact) (s : Sect S A'
         rw [← π_subobjectLiftQuotG, pcomp, hp, ← pcomp, s.2, pseudo_id_apply]
       rw [← pcomp, pullback.condition, pcomp, hsnd]
 
+omit [Mono S.f] in
 private theorem liftOfSection_injective :
     Function.Injective (liftOfSection (S := S) (A' := A') (B' := B')) := by
   rintro s t h
