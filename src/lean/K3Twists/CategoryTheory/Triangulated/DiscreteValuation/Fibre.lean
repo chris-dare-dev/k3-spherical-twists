@@ -261,7 +261,8 @@ theorem elementaryModification_t [IsTriangulated D] (hq : H.IsShortExact ι q)
       (by rw [O.comm₃, adjoint_eq])
   have hS := H.iStar.map_distinguished _ hT₀
   obtain ⟨e, -, -⟩ := exists_iso_of_arrow_iso _ _ (rot_of_distTriang _ O.mem)
-    (rot_of_distTriang _ hS) (Arrow.isoMk (Iso.refl _) (Iso.refl _) (by dsimp; rw [hm₃]; exact (Category.id_comp _).trans (Category.comp_id _).symm))
+    (rot_of_distTriang _ hS) (Arrow.isoMk (Iso.refl _) (Iso.refl _) (by
+      dsimp; rw [hm₃]; exact (Category.id_comp _).trans (Category.comp_id _).symm))
   exact ⟨(shiftFunctor D (1 : ℤ)).preimageIso (Triangle.π₃.mapIso e)⟩
 
 /-- **The elementary modification is unique** (part (c)): two triangles `E'ᵢ --sᵢ--> E --p--> i_* Q`
