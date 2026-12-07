@@ -19,6 +19,10 @@ against that repository's own stability-condition API:
 - K3Twists/CategoryTheory/Triangulated/StabilityCondition/Foundation/PreStabilityCondition.lean
 - K3Twists/CategoryTheory/Triangulated/StabilityCondition/Foundation/StabilityCondition.lean
 
+These five files now contain no upstream material: each only imports the module
+of derived-alg-geo-lean at the same path, which carries the attribution there.
+The rest of this section is kept for the history of the files.
+
 Their MIT headers cover the authored changes. Portions originating in the
 upstream work remain Copyright (c) 2026 Mathlib Contributors under the
 Apache License, Version 2.0, reproduced below. This notice is the retained

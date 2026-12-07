@@ -12,7 +12,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.S
 with the `(≥ t, < t)` truncations. This file states the same criterion for the
 `(> t, ≤ t)` truncations: the cut that an HN filtration produces directly
 (`Slicing.exists_split_gtProp_leProp`, `HNFiltration.exists_split_at_cutoff`), and whose two
-classes `P(> t)`, `P(≤ t)` are the aisle and coaisle of the t-structure `s.toTStructure t`. Write
+classes `P(> t)`, `P(≤ t)` are the aisle and coaisle of the t-structure `s.toTStructure' t`. Write
 `U_{>t} → U → U_{≤t}` and `Q_{>t} → Q → Q_{≤t}` for the truncations of the two ends,
 
   `d_t : Q_{>t} → Q →δ U⟦1⟧ → U_{≤t}⟦1⟧`
@@ -295,7 +295,7 @@ theorem cutMap_gtProp_of_leProp [IsTriangulated C] (s : Slicing C) {t θ : ℝ} 
   exact ⟨g, hg, fun g' hg' => s.cutMap_injective_gtProp hT hU₂ hι' hκ hX (hg'.trans hg.symm)⟩
 
 /-- **(C) in the heart.** If `Q` has no phase above `t + 1`, then `E'_{>t}` and `Q_{>t}` lie in
-the heart `P((t, t + 1])` of `s.toTStructure t`, an abelian category, and `κ` is the largest
+the heart `P((t, t + 1])` of `s.toTStructure' t`, an abelian category, and `κ` is the largest
 monomorphism into `Q_{>t}` there killed by `d_t`: composition with `κ` is injective on maps from
 the heart, `κ` is killed by `d_t`, and every map from the heart to `Q_{>t}` killed by `d_t`
 factors uniquely through `κ`. -/

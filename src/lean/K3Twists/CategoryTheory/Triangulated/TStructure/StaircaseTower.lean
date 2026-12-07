@@ -154,9 +154,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
 splits. -/
 theorem extOneVanishing_of_hom_eq_zero {X₃ X₁ : H}
     (hExt : ∀ φ : t.ιHeart.obj X₃ ⟶ (t.ιHeart.obj X₁)⟦(1 : ℤ)⟧, φ = 0) :
-    letI := t.heartAbelian H
+    letI := t.heartAbelian' H
     ExtOneVanishing X₃ X₁ := by
-  letI := t.heartAbelian H
+  letI := t.heartAbelian' H
   intro S hS ⟨e₁⟩ ⟨e₃⟩
   refine t.nonempty_splitting_of_shortExact H hS fun φ => ?_
   have h := hExt ((t.ιHeart.map e₃.inv) ≫ φ ≫ (t.ιHeart.map e₁.hom)⟦(1 : ℤ)⟧')

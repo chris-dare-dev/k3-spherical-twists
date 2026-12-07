@@ -2,7 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Linear.SerreFunctor.Basic
+import DerivedAlgGeo.CategoryTheory.Linear.SerreFunctor.Basic
 import K3Twists.CategoryTheory.Triangulated.DegreeSeparation
 import K3Twists.CategoryTheory.Triangulated.TwistTower
 

@@ -158,10 +158,10 @@ variable {H : Type u'} [Category.{v'} H] [Preadditive H] [t.Heart H]
 objects of the heart of `t` lying in `D_{t'}^{≤ 0}` and those lying in `D_{t'}^{≥ 1}` form a
 torsion pair in the heart of `t`. -/
 theorem torsionTheory_of_le [IsTriangulated C] :
-    letI := t.heartAbelian H
+    letI := t.heartAbelian' H
     Abelian.TorsionTheory ((t'.le 0).inverseImage (t.ιHeart (H := H)))
       ((t'.ge 1).inverseImage (t.ιHeart (H := H))) := by
-  letI := t.heartAbelian H
+  letI := t.heartAbelian' H
   refine Abelian.TorsionTheory.of_shortExact
     (fun X Y f hX hY => t.ιHeart.map_injective ?_) (fun X => ?_)
   · have : t'.IsLE (t.ιHeart.obj X) 0 := ⟨hX⟩

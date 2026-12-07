@@ -3,7 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.LinearAlgebra.BilinearForm.Gram
-import K3Twists.LinearAlgebra.Lattice.Arithmetic.TorsionFree
+import DerivedAlgGeo.LinearAlgebra.Lattice.Arithmetic.TorsionFree
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate

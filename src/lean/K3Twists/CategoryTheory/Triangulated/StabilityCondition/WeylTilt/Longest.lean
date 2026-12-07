@@ -59,7 +59,7 @@ the inclusion of hearts `F_ω A ⊆ D_t^{[0, 1]}` into the inclusion of aisles t
 (`TStructure.exists_distTriang_heart_of_heart_le`).
 The standard t-structure of `D^b(X)` is bounded, and so is the t-structure of a slicing:
 `WeylGalleryHypotheses.bounded_of_t_eq` gives it for `WeylGalleryHypotheses.ofWithClassMap`,
-whose t-structure is `Slicing.toTStructure` at `0` (`Slicing.toTStructure_bounded`). The word
+whose t-structure is `Slicing.toTStructure'` at `0` (`Slicing.toTStructure_bounded'`). The word
 `ω₀` is asked to be root-positive, which the reduced words of `w₀` are
 (`CoxeterMatrix.isRootPositive_longestWordA'` for type `A`).
 
@@ -115,12 +115,12 @@ def filtrationObj : ObjectProperty C :=
 instance : H.filtrationObj.IsClosedUnderIsomorphisms := by
   unfold filtrationObj; infer_instance
 
-/-- The t-structure of a slicing is bounded: if the t-structure of `H` is `Slicing.toTStructure`,
+/-- The t-structure of a slicing is bounded: if the t-structure of `H` is `Slicing.toTStructure'`,
 as for `ofWithClassMap` at `0`, it is bounded. -/
 theorem bounded_of_t_eq [IsTriangulated C] (s : Slicing C) (a : ℝ)
-    (h : H.t = s.toTStructure C a) (X : C) : H.t.bounded X := by
+    (h : H.t = s.toTStructure' C a) (X : C) : H.t.bounded X := by
   rw [h]
-  exact s.toTStructure_bounded C a X
+  exact s.toTStructure_bounded' C a X
 
 /-! ### The torsion pair of a root-positive word -/
 

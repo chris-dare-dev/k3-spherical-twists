@@ -142,11 +142,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
 `X₃ → X₁⟦1⟧` in `C` is zero, that is `Ext¹(X₃, X₁) = 0` in the heart, then
 `0 → X₁ → X₂ → X₃ → 0` splits. -/
 theorem nonempty_splitting_of_shortExact {S : ShortComplex H}
-    (hS : letI := t.heartAbelian H; S.ShortExact)
+    (hS : letI := t.heartAbelian' H; S.ShortExact)
     (hExt : ∀ φ : t.ιHeart.obj S.X₃ ⟶ (t.ιHeart.obj S.X₁)⟦(1 : ℤ)⟧, φ = 0) :
-    letI := t.heartAbelian H
+    letI := t.heartAbelian' H
     Nonempty S.Splitting := by
-  letI := t.heartAbelian H
+  letI := t.heartAbelian' H
   obtain ⟨δ, hT⟩ := t.exists_distTriang_of_shortExact hS
   obtain ⟨s', hs'⟩ := Triangle.coyoneda_exact₃ _ hT (𝟙 _) (by simp [hExt δ])
   have hsg : t.ιHeart.preimage s' ≫ S.g = 𝟙 S.X₃ :=

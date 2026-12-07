@@ -28,7 +28,7 @@ truncation triangle has vertices `K⟦1⟧` and `Q` with `K`, `Q` in the heart.
 * `TStructure.admissibleMorphism_ιHeart`: every morphism of the heart is admissible.
 * `TStructure.hasFiniteProducts_heart`: a heart has finite products (finite biproducts of `C`
   lie in the heart).
-* `TStructure.heartAbelian`: the abelian structure on a heart; `heartFullSubcategoryAbelian` is
+* `TStructure.heartAbelian'`: the abelian structure on a heart; `heartFullSubcategoryAbelian'` is
   the case of the full subcategory `t.heart.FullSubcategory`.
 * `TStructure.shortExact_of_distTriang`, `TStructure.exists_distTriang_of_shortExact`: short
   exact sequences of the heart are exactly the distinguished triangles of `C` on heart objects.
@@ -58,7 +58,7 @@ theorem heart_zero : t.heart (0 : C) :=
   (t.mem_heart_iff _).2 ⟨t.isLE_of_isZero (isZero_zero C) 0, t.isGE_of_isZero (isZero_zero C) 0⟩
 
 /-- The heart is closed under binary biproducts. -/
-theorem heart_biprod {X Y : C} (hX : t.heart X) (hY : t.heart Y) : t.heart (X ⊞ Y) := by
+theorem heart_biprod' {X Y : C} (hX : t.heart X) (hY : t.heart Y) : t.heart (X ⊞ Y) := by
   rw [t.mem_heart_iff] at hX hY ⊢
   exact ⟨t.isLE₂ _ (binaryBiproductTriangle_distinguished X Y) 0 hX.1 hY.1,
     t.isGE₂ _ (binaryBiproductTriangle_distinguished X Y) 0 hX.2 hY.2⟩
@@ -144,7 +144,7 @@ variable (H) in
 and the biproduct maps lift through the fully faithful inclusion. -/
 theorem hasBinaryBiproducts_heart : HasBinaryBiproducts H where
   has_binary_biproduct X Y := by
-    have h := t.heart_biprod (t.ιHeart_obj_mem X) (t.ιHeart_obj_mem Y)
+    have h := t.heart_biprod' (t.ιHeart_obj_mem X) (t.ιHeart_obj_mem Y)
     rw [← t.essImage_ιHeart H] at h
     obtain ⟨B, ⟨e⟩⟩ := h
     let b : BinaryBicone X Y :=
@@ -176,15 +176,15 @@ variable (H) in
 /-- **The heart of a t-structure is abelian** (Beilinson–Bernstein–Deligne, *Faisceaux pervers*,
 Théorème 1.3.6), through Mathlib's criterion `Triangulated.AbelianSubcategory.abelian`. -/
 @[instance_reducible]
-def heartAbelian [IsTriangulated C] : Abelian H :=
+def heartAbelian' [IsTriangulated C] : Abelian H :=
   have := t.hasFiniteProducts_heart H
   AbelianSubcategory.abelian t.ιHeart (t.ιHeart_hom_shift_eq_zero) (t.admissibleMorphism_ιHeart)
 
 /-- The abelian structure on the full subcategory `t.heart.FullSubcategory`. -/
 @[instance_reducible]
-def heartFullSubcategoryAbelian [IsTriangulated C] : Abelian t.heart.FullSubcategory :=
+def heartFullSubcategoryAbelian' [IsTriangulated C] : Abelian t.heart.FullSubcategory :=
   letI := t.hasHeartFullSubcategory
-  t.heartAbelian t.heart.FullSubcategory
+  t.heartAbelian' t.heart.FullSubcategory
 
 /-- **Distinguished triangles on the heart are short exact.** If
 `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` is a distinguished triangle of `C` with `X₁`, `X₂`, `X₃` in the heart,
@@ -194,7 +194,7 @@ theorem shortExact_of_distTriang [IsTriangulated C] {X₁ X₂ X₃ : H} {f : X�
     (hT : Triangle.mk (t.ιHeart.map f) (t.ιHeart.map g) δ ∈ distTriang C) :
     (ShortComplex.mk f g (t.ιHeart.map_injective (by
       simpa using comp_distTriang_mor_zero₁₂ _ hT))).ShortExact := by
-  letI := t.heartAbelian H
+  letI := t.heartAbelian' H
   have := t.hasFiniteProducts_heart H
   have hKer := AbelianSubcategory.isLimitKernelForkOfDistTriang
     (t.ιHeart_hom_shift_eq_zero (H := H)) f g δ hT
@@ -210,7 +210,7 @@ theorem exists_distTriang_of_shortExact [IsTriangulated C] {S : ShortComplex H}
     (hS : S.ShortExact) :
     ∃ δ : t.ιHeart.obj S.X₃ ⟶ (t.ιHeart.obj S.X₁)⟦(1 : ℤ)⟧,
       Triangle.mk (t.ιHeart.map S.f) (t.ιHeart.map S.g) δ ∈ distTriang C := by
-  letI := t.heartAbelian H
+  letI := t.heartAbelian' H
   have := t.hasFiniteProducts_heart H
   have := hS.epi_g
   obtain ⟨K, i, δ, hT⟩ := AbelianSubcategory.exists_distinguished_triangle_of_epi

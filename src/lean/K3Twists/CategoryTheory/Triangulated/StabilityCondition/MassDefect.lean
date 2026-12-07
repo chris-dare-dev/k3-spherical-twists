@@ -14,7 +14,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 # The mass defect on the family of hearts
 
 Let `σ = (P, Z)` be a prestability condition on a triangulated category. For `a ∈ ℝ` the heart
-`P((a, a + 1])` of the t-structure `Slicing.toTStructure` has a homological cohomology functor
+`P((a, a + 1])` of the t-structure `Slicing.toTStructure'` has a homological cohomology functor
 `H⁰_a` (`Slicing.heartHomology`, from `TStructure.homology₀`), with `Hᵏ_a X = H⁰_a(X⟦k⟧)`, and the
 weight `ℓ_a = Im(e^{-iπa} Z)` (`PreStabilityCondition.WithClassMap.heartWeight`) is additive and
 nonnegative on the heart. This file proves the **mass defect identity**: for a distinguished
@@ -107,11 +107,11 @@ variable [IsTriangulated C] (C)
 
 /-- The cohomology functor `H⁰_a : C ⥤ P((a, a + 1])` of the t-structure of a slicing at `a`. -/
 abbrev Slicing.heartHomology (s : Slicing C) (a : ℝ) : C ⥤ s.HeartCat C a :=
-  (s.toTStructure C a).homology₀ (s.HeartCat C a)
+  (s.toTStructure' C a).homology₀ (s.HeartCat C a)
 
 instance Slicing.heartHomology_isHomological (s : Slicing C) (a : ℝ) :
     (s.heartHomology C a).IsHomological :=
-  (s.toTStructure C a).isHomological_homology₀ (s.HeartCat C a)
+  (s.toTStructure' C a).isHomological_homology₀ (s.HeartCat C a)
 
 /-- The tautological shift sequence: `Hᵏ_a X = H⁰_a (X⟦k⟧)`. -/
 instance Slicing.heartHomologyShiftSequence (s : Slicing C) (a : ℝ) :
@@ -142,7 +142,7 @@ object of the heart of phase `a + 1` and `W` an object with phases `< a + 1`. Th
 theorem Slicing.heartHomology_hom_eq_zero (s : Slicing C) {a : ℝ} {X : s.HeartCat C a}
     (hX : s.P (a + 1) X.obj) {W : C} (hW : s.ltProp C (a + 1) W)
     (f : X ⟶ (s.heartHomology C a).obj W) : f = 0 := by
-  let t := s.toTStructure C a
+  let t := s.toTStructure' C a
   have hW' : t.IsGE W 0 := (s.toTStructure_isGE_iff C a W 0).2 (by
     simpa using s.leProp_of_ltProp C _ hW)
   have hX' : t.IsLE X.obj 0 := (s.toTStructure_isLE_iff C a X.obj 0).2 (by simpa using X.property.1)
@@ -282,7 +282,7 @@ variable [IsTriangulated C]
 `(a, a + 1]`. -/
 theorem charge_heartHomology_obj (a : ℝ) {Y : C} (F : HNFiltration C σ.slicing.P Y) :
     σ.charge ((σ.slicing.heartHomology C a).obj Y).obj = σ.weightedCharge (windowWeight a) F := by
-  let t := σ.slicing.toTStructure C a
+  let t := σ.slicing.toTStructure' C a
   let e : ((σ.slicing.heartHomology C a).obj Y).obj ≅ (t.truncLE 0).obj ((t.truncGE 0).obj Y) :=
     (t.homology₀CompιHeartIso (σ.slicing.HeartCat C a)).app Y
   rw [charge_def, classOf_iso C v e, ← charge_def]

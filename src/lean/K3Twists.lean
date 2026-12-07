@@ -156,6 +156,8 @@ import K3Twists.CategoryTheory.Triangulated.SerreFunctor.PhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
+import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Functor
+import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Realizes
 import K3Twists.CategoryTheory.Triangulated.SphericalTwistData
 import K3Twists.CategoryTheory.Triangulated.SphericalTwistData.DegreeSeparation
 import K3Twists.CategoryTheory.Triangulated.SphericalTwistData.Units

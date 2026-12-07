@@ -3,8 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.ExtComparison
-import K3Twists.CategoryTheory.Triangulated.PostnikovTower
-
+import DerivedAlgGeo.CategoryTheory.Triangulated.PostnikovTower
 /-!
 # Degree separation along a filtration
 

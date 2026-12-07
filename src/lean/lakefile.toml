@@ -13,6 +13,16 @@ weakLeanArgs = ["-Dweak.linter.style.haveILetI=false"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
+# The foundations of stability conditions (slicings, Bridgeland's deformation theorem, the
+# metric, the mass): imported, not copied. `derived-alg-geo-lean` pins Lean 4.35 and Mathlib
+# v4.35.0; Lake builds the modules imported from it here with this package's toolchain and
+# Mathlib, so the pin below must name a revision whose imported closure compiles on 4.36.
+[[require]]
+name = "DerivedAlgGeo"
+git = "https://github.com/chris-dare-dev/derived-alg-geo-lean"
+rev = "8e96e276c9e29f8235d51d7e738d699e07c2113d"
+
+# Mathlib comes last, so that its pins of the packages it shares with DerivedAlgGeo win.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

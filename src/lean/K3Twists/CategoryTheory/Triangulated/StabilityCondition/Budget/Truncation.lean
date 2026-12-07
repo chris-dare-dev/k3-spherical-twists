@@ -20,7 +20,7 @@ and, applied once more to a truncation, `e(τ_{≥a} τ_{≤b} X) ≤ e(X)`
 cohomology objects**: if `e(X) = 0`, then `e(τ_{≥n} τ_{≤n} X) = 0` for every `n`
 (`MukaiBudget.e_truncLEGE_eq_zero`), and `e(H⁰ X) = 0` for the cohomology functor into a heart
 (`MukaiBudget.e_homology₀_eq_zero`). At a slicing `s` and a real `a`, with the t-structure
-`s.toTStructure a` whose heart is `P((a, a + 1])`, the slices of a rigid object are rigid
+`s.toTStructure' a` whose heart is `P((a, a + 1])`, the slices of a rigid object are rigid
 (`MukaiBudget.e_slice_eq_zero`).
 
 This is the first half of the rigidity lemma for the slices of a spherical object read at a
@@ -91,10 +91,10 @@ theorem e_homology₀_eq_zero (H : Type*) [Category H] [Preadditive H] [t.Heart 
   (b.e_iso ((t.homology₀CompιHeartIso H).app X)).trans (b.e_truncLEGE_eq_zero t hX 0 0)
 
 /-- **The slices of a rigid object are rigid.** For a slicing `s`, a real `a` and `e(E) = 0`,
-every cohomology object `τ_{≤n} τ_{≥n} E` of `E` for the t-structure `s.toTStructure a`, whose
+every cohomology object `τ_{≤n} τ_{≥n} E` of `E` for the t-structure `s.toTStructure' a`, whose
 heart is `P((a, a + 1])`, has `e = 0`. -/
 theorem e_slice_eq_zero [IsTriangulated C] (s : Slicing C) (a : ℝ) {E : C} (hE : b.e E = 0)
-    (n : ℤ) : b.e (((s.toTStructure C a).truncLEGE n n).obj E) = 0 :=
+    (n : ℤ) : b.e (((s.toTStructure' C a).truncLEGE n n).obj E) = 0 :=
   b.e_truncLEGE_eq_zero _ hE n n
 
 end CategoryTheory.Triangulated.MukaiBudget
