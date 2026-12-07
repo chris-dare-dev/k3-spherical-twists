@@ -221,7 +221,7 @@ variable [IsTriangulated Dκ]
 variable {E E' : D} {V Q : Dκ} {ι : V ⟶ H.iPull.obj E} {q : H.iPull.obj E ⟶ Q}
   {s : E' ⟶ E} {δ : H.iStar.obj Q ⟶ E'⟦(1 : ℤ)⟧}
 
-/-- **The elementary modification is a family** (part (a)). Let
+/-- **The elementary modification is a family**. Let
 `V --ι--> E_κ --q--> Q` be a short exact sequence of `𝒫_κ`, and let `E' --s--> E --p--> i_* Q` be a
 triangle with `p` adjoint to `q`. Then `E' ∈ 𝒫_R`, `s_K` is an isomorphism, and there is a short
 exact sequence `Q --j--> E'_κ --π--> V` of `𝒫_κ` with `π ≫ ι = s_κ`. -/
@@ -249,7 +249,7 @@ omit [IsTriangulated Dκ] in
 theorem mem_of_isShortExact (hq : H.IsShortExact ι q) : H.PR E :=
   (H.PR_iff E).2 hq.2.1
 
-/-- **The morphism `t`** (part (b)). Under the hypotheses of `elementaryModification_mem`, there is
+/-- **The morphism `t`**. Under the hypotheses of `elementaryModification_mem`, there is
 a unique `t : E → E'` with `t ≫ s = ϖ`; it satisfies `s ≫ t = ϖ`, and every cone of `t` is
 isomorphic to `i_* V`. -/
 theorem elementaryModification_t [IsTriangulated D] (hq : H.IsShortExact ι q)
@@ -275,7 +275,7 @@ theorem elementaryModification_t [IsTriangulated D] (hq : H.IsShortExact ι q)
       dsimp; rw [hm₃]; exact (Category.id_comp _).trans (Category.comp_id _).symm))
   exact ⟨(shiftFunctor D (1 : ℤ)).preimageIso (Triangle.π₃.mapIso e)⟩
 
-/-- **The elementary modification is unique** (part (c)): two triangles `E'ᵢ --sᵢ--> E --p--> i_* Q`
+/-- **The elementary modification is unique**: two triangles `E'ᵢ --sᵢ--> E --p--> i_* Q`
 give isomorphic `E'₁ ≅ E'₂` over `E`, by a unique isomorphism. -/
 theorem elementaryModification_unique (hq : H.IsShortExact ι q) {E'₂ : D} {s₂ : E'₂ ⟶ E}
     {δ₂ : H.iStar.obj Q ⟶ E'₂⟦(1 : ℤ)⟧} (hT : Triangle.mk s (H.adjoint q) δ ∈ distTriang D)

@@ -12,7 +12,7 @@ triangle over the fraction field whose ends have models `F⁰`, `Q⁰` among the
 is a distinguished triangle `F → E → Q` of families whose generic fibre is isomorphic to the given
 triangle by an isomorphism which is the identity on `E_K`.
 
-The proof follows the paper: the class of the triangle, times a power of `ϖ`, is the generic
+The proof: the class of the triangle, times a power of `ϖ`, is the generic
 fibre of a class `Q⁰ → F⁰[1]` (base change for `Hom¹`), whose triangle `F⁰ → E' → Q⁰` has middle
 term `E'` with `E'_K ≅ E_K`; a chain of elementary modifications joins `E'` to `E`; each step
 modifies the triangle (`exists_modification_triangle`); and over `K` the composite isomorphism
