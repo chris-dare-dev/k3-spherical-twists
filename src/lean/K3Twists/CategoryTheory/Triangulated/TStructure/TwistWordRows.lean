@@ -112,7 +112,9 @@ structure TwistWordRowHypotheses (k m : ℕ) where
   ext_U_U' : ExtOneVanishing U U'
   /-- `Ext¹(A₂, U') = 0` (Riemann–Roch on the surface). -/
   ext_A₂_U' : ExtOneVanishing A₂ U'
-  /-- `Ext¹(A₂, A₂) = 0`: `A₂` is spherical. -/
+  /-- `Ext¹(A₂, A₂) = 0`: `A₂` is spherical (the structure sheaf of a smooth rational curve on a
+  K3 surface, twisted by a line bundle, is spherical: Huybrechts, *Fourier–Mukai transforms in
+  algebraic geometry*, Chapter 8). -/
   ext_A₂_A₂ : ExtOneVanishing A₂ A₂
 
 namespace TwistWordRowHypotheses

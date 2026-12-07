@@ -163,7 +163,8 @@ structure MassComparisonHypotheses (Obj Γ Stab κ : Type*) [Group Γ] [MulActio
   twist : Obj → Γ
   /-- `T_{gE} = g T_E g⁻¹` (Seidel–Thomas, arXiv:math/0001043, Lemma 2.11). -/
   twist_conj : ∀ (g : Γ) E, Spherical E → twist (g • E) = g * twist E * g⁻¹
-  /-- `T_E V = V` when `Ext^*(E, V) = 0`: the twist triangle `Ext^*(E, V) ⊗ E → V → T_E V`. -/
+  /-- `T_E V = V` when `Ext^*(E, V) = 0`: the twist triangle `Ext^*(E, V) ⊗ E → V → T_E V`
+  (Seidel–Thomas, arXiv:math/0001043, §2). -/
   twist_smul_of_hom_eq_zero : ∀ E V, Spherical E → hom E V = 0 → twist E • V = V
   /-- (U_m): `m_σ(T_E V) ≤ m_σ(V) + h(E, V) m_σ(E)`, from the twist triangle and Ikeda
   subadditivity (arXiv:1612.00995, Proposition 3.3). -/
@@ -280,6 +281,17 @@ theorem mass_le_mul_hom (σ : Stab) (U : Obj) :
     I.mass σ U ≤ I.mass σ I.G / I.C₁ * I.hom I.G U := by
   rw [div_mul_eq_mul_div, le_div_iff₀ I.C₁_pos, mul_comm]
   exact I.dhkk_comparison σ U
+
+/-- **Finitely many objects of bounded height.** If at one point `σ` only finitely many objects
+of a set `𝒮` (representatives of the spherical objects up to shift) have mass at most `c`, for
+every `c`, then only finitely many objects of `𝒮` have height `h(G, U)` at most `R`, for every
+`R`: by the upper comparison their mass at `σ` is at most `(m_σ(G)/C₁) R`. -/
+theorem finite_setOf_hom_le (σ : Stab) {𝒮 : Set Obj}
+    (hfin : ∀ c : ℝ, {U | U ∈ 𝒮 ∧ I.mass σ U ≤ c}.Finite) (R : ℝ) :
+    {U | U ∈ 𝒮 ∧ I.hom I.G U ≤ R}.Finite := by
+  refine (hfin (I.mass σ I.G / I.C₁ * R)).subset fun U ⟨hU, hR⟩ => ⟨hU, ?_⟩
+  have h0 : 0 ≤ I.mass σ I.G / I.C₁ := div_nonneg (I.mass_nonneg σ I.G) I.C₁_pos.le
+  exact (I.mass_le_mul_hom σ U).trans (mul_le_mul_of_nonneg_left hR h0)
 
 /-- **The uniform estimate** for any distance bound: for every `σ` and reference `τ`,
 `e^{-δ(σ,τ)} h(G, V)/L_τ ≤ m_σ(V) ≤ e^{δ(σ,τ)} (m_τ(G)/C₁) h(G, V)`. -/
