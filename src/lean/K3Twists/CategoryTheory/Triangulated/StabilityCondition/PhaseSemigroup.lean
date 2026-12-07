@@ -96,17 +96,20 @@ structure PhaseSemigroupHypotheses (q : LinearMap.BilinForm ℤ Λ) (v : K₀ C 
   classes of stable objects of phase `φ` (Bridgeland, Lemma 5.2). -/
   finiteLength : ∀ E : C, σ.slicing.P φ E → ¬IsZero E →
     classOf C v E ∈ AddSubsemigroup.closure (stableClasses σ φ)
-  /-- Schur's lemma: a stable object has `End = k`. -/
+  /-- Schur's lemma: a stable object has `End = k`. It is a simple object of the abelian category
+  `P(φ)` (Bridgeland, arXiv:math/0212237, Lemma 5.2), so its endomorphisms form a
+  finite-dimensional division algebra over the algebraically closed field `k`. -/
   finrank_end : ∀ S : C, σ.slicing.IsStable φ S → Module.finrank k (S ⟶ S) = 1
   /-- `χ(A, S) = -q(v(A), v(S)) > 0` gives a nonzero map `A → S` or `S → A` (Serre duality). -/
   hom_of_euler : ∀ A S : C, σ.slicing.P φ A → σ.slicing.P φ S →
     0 < -q (classOf C v A) (classOf C v S) → (∃ f : A ⟶ S, f ≠ 0) ∨ ∃ f : S ⟶ A, f ≠ 0
-  /-- A nonzero map to a stable object is an epimorphism of `P(φ)`: its kernel is in `P(φ)`. -/
+  /-- A nonzero map to a stable object is an epimorphism of `P(φ)`: its kernel is in `P(φ)`,
+  which is abelian (Bridgeland, arXiv:math/0212237, Lemma 5.2). -/
   kernel : ∀ (A S : C) (f : A ⟶ S), σ.slicing.P φ A → σ.slicing.IsStable φ S → f ≠ 0 →
     ∃ (K : C) (i : K ⟶ A) (δ : S ⟶ K⟦(1 : ℤ)⟧),
       Triangle.mk i f δ ∈ distTriang C ∧ σ.slicing.P φ K
   /-- A nonzero map from a stable object is a monomorphism of `P(φ)`: its cokernel is in
-  `P(φ)`. -/
+  `P(φ)`, which is abelian (Bridgeland, arXiv:math/0212237, Lemma 5.2). -/
   cokernel : ∀ (S A : C) (f : S ⟶ A), σ.slicing.IsStable φ S → σ.slicing.P φ A → f ≠ 0 →
     ∃ (Q : C) (g : A ⟶ Q) (δ : Q ⟶ S⟦(1 : ℤ)⟧),
       Triangle.mk f g δ ∈ distTriang C ∧ σ.slicing.P φ Q
