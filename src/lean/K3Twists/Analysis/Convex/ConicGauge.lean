@@ -14,8 +14,9 @@ combination of elements of `S`. Put
 
 `N(v) = inf { ∑ᵢ aᵢ f(wᵢ) : v = ∑ᵢ aᵢ wᵢ, aᵢ ≥ 0, wᵢ ∈ S }`,
 
-the infimum over finite decompositions. Then `N` is a seminorm (`conicGauge`), it satisfies
-`N ≤ f` on `S`, and it is the largest seminorm with this property (`le_conicGauge`).
+the infimum over finite decompositions. Then `N` is a seminorm (`ConicGauge.Data.gauge`),
+it satisfies `N ≤ f` on `S`, and it is the largest seminorm with this property
+(`ConicGauge.Data.le_gauge`).
 
 A decomposition is a list of pairs `(aᵢ, wᵢ)`; concatenating, rescaling and negating lists give
 the triangle inequality and homogeneity.
