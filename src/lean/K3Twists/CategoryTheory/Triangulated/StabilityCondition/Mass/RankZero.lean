@@ -27,6 +27,10 @@ Let `σ` be a prestability condition with a class map on a triangulated category
   `PreStabilityCondition.WithClassMap.rank_le_mass_of_rank_comp_snd_eq_zero`: if the restriction
   of `f : U' ⊞ U'' ⟶ V` to `U'` has rank zero, then `r(f) ≤ m(U'')`; if the component of
   `f : U ⟶ V' ⊞ V''` in `V''` has rank zero, then `r(f) ≤ m(V')`;
+* `PreStabilityCondition.WithClassMap.rank_biproduct_desc_le`,
+  `PreStabilityCondition.WithClassMap.rank_biproduct_lift_le`: a map out of (into) a finite
+  biproduct whose components on a set of summands have rank zero has rank at most the mass of
+  the other summands;
 * `PreStabilityCondition.WithClassMap.mem_rankZero_of_forall_pairing_eq_zero`,
   `PreStabilityCondition.WithClassMap.finrank_quotient_rankZero_add_le`: **opposite arrows**. For
   a Serre functor `S` which is full and raises phases by at least two (as the shift `⟦2⟧` does in
@@ -192,6 +196,93 @@ theorem rank_le_mass_of_rank_comp_snd_eq_zero {U V' V'' : C} (f : U ⟶ V' ⊞ V
   have := σ.rank_add_rank_le f (biprod.snd : V' ⊞ V'' ⟶ V'')
   rw [σ.rank_snd, hf, σ.mass_biprod] at this
   linarith
+
+/-! ### Maps out of and into finite biproducts -/
+
+omit [IsTriangulated C] in
+/-- An isomorphism has rank the mass of its source. -/
+theorem rank_of_isIso {U V : C} (f : U ⟶ V) [IsIso f] : σ.rank f = σ.mass U := by
+  obtain ⟨g, h, hT⟩ := exists_coneObj_distTriang f
+  have hZ : IsZero (coneObj f) := (Triangle.isZero₃_iff_isIso₁ _ hT).2 (by simpa)
+  rw [rank, σ.mass_of_isZero hZ, ← σ.mass_iso (asIso f)]
+  ring
+
+/-- Precomposing with an isomorphism does not raise the rank. -/
+theorem rank_comp_le_of_isIso {X Y Z : C} (φ : X ⟶ Y) [IsIso φ] (g : Y ⟶ Z) :
+    σ.rank (φ ≫ g) ≤ σ.rank g := by
+  have := σ.rank_add_rank_le (inv φ) (φ ≫ g)
+  rw [σ.rank_of_isIso (inv φ), IsIso.inv_hom_id_assoc, σ.mass_iso (asIso φ)] at this
+  linarith
+
+/-- Postcomposing with an isomorphism does not raise the rank. -/
+theorem rank_comp_le_of_isIso' {X Y Z : C} (g : X ⟶ Y) (φ : Y ⟶ Z) [IsIso φ] :
+    σ.rank (g ≫ φ) ≤ σ.rank g := by
+  have := σ.rank_add_rank_le (g ≫ φ) (inv φ)
+  rw [σ.rank_of_isIso (inv φ), Category.assoc, IsIso.hom_inv_id, Category.comp_id] at this
+  linarith
+
+omit [IsTriangulated C] in
+/-- A finite biproduct is the biproduct of the summands where `p` holds and those where it
+fails. -/
+private def biproductSplitIso {ι : Type*} [Fintype ι] (P : ι → C) (p : ι → Prop)
+    [DecidablePred p] :
+    ⨁ P ≅ (⨁ Subtype.restrict p P) ⊞ ⨁ Subtype.restrict (fun i ↦ ¬ p i) P where
+  hom := biprod.lift (biproduct.toSubtype P p) (biproduct.toSubtype P _)
+  inv := biprod.desc (biproduct.fromSubtype P p) (biproduct.fromSubtype P _)
+  hom_inv_id := by
+    ext i j
+    simp only [biprod.lift_desc, Preadditive.comp_add, Preadditive.add_comp, Category.assoc,
+      biproduct.ι_toSubtype_assoc, biproduct.fromSubtype_π, Category.id_comp]
+    rcases eq_or_ne i j with rfl | hij
+    · by_cases hi : p i <;> simp [hi] <;> rfl
+    · by_cases hi : p i <;> by_cases hj : p j <;> simp [hi, hj, Ne.symm hij]
+  inv_hom_id := by
+    ext ⟨i, hi⟩ ⟨j, hj⟩ <;>
+      simp [hi]
+
+/-- **A map out of a finite biproduct whose components in `p` have rank zero** has rank at most
+the mass of the other summands: if `r(e_i) = 0` whenever `p i`, then
+`r(⨁ P ⟶ V) ≤ ∑_{¬ p i} m(P i)`. -/
+theorem rank_biproduct_desc_le {ι : Type*} [Fintype ι] {P : ι → C} {V : C} (e : ∀ i, P i ⟶ V)
+    (p : ι → Prop) [DecidablePred p] (he : ∀ i, p i → σ.rank (e i) = 0) :
+    σ.rank (biproduct.desc e) ≤ ∑ i with ¬ p i, σ.mass (P i) := by
+  set φ := biproductSplitIso P p
+  have h1 : σ.rank (biproduct.desc e) ≤ σ.rank (φ.inv ≫ biproduct.desc e) := by
+    simpa using σ.rank_comp_le_of_isIso φ.hom (φ.inv ≫ biproduct.desc e)
+  have h0 : σ.rank (biprod.inl ≫ φ.inv ≫ biproduct.desc e) = 0 := by
+    have : biprod.inl ≫ φ.inv ≫ biproduct.desc e =
+        biproduct.desc fun i : Subtype p ↦ e i := by
+      ext i
+      simp [φ, biproductSplitIso, biproduct.ι_fromSubtype_assoc]
+    rw [this, biproduct.desc_eq]
+    exact Finset.sum_induction _ (fun f ↦ σ.rank f = 0) (fun _ _ ↦ σ.rank_add_eq_zero)
+      (σ.rank_zero_hom _ _) fun i _ ↦ σ.rank_comp_eq_zero_right _ (he i i.2)
+  refine h1.trans ((σ.rank_le_mass_of_rank_inl_comp_eq_zero _ h0).trans_eq ?_)
+  rw [σ.mass_biproduct]
+  exact (Finset.sum_subtype _ (by simp) fun i ↦ σ.mass (P i)).symm
+
+/-- **A map into a finite biproduct whose components in `p` have rank zero** has rank at most
+the mass of the other summands: if `r(e_i) = 0` whenever `p i`, then
+`r(U ⟶ ⨁ P) ≤ ∑_{¬ p i} m(P i)`. -/
+theorem rank_biproduct_lift_le {ι : Type*} [Fintype ι] {P : ι → C} {U : C} (e : ∀ i, U ⟶ P i)
+    (p : ι → Prop) [DecidablePred p] (he : ∀ i, p i → σ.rank (e i) = 0) :
+    σ.rank (biproduct.lift e) ≤ ∑ i with ¬ p i, σ.mass (P i) := by
+  set φ := biproductSplitIso P fun i ↦ ¬ p i
+  have h1 : σ.rank (biproduct.lift e) ≤ σ.rank (biproduct.lift e ≫ φ.hom) := by
+    simpa using σ.rank_comp_le_of_isIso' (biproduct.lift e ≫ φ.hom) φ.inv
+  have h0 : σ.rank ((biproduct.lift e ≫ φ.hom) ≫ biprod.snd) = 0 := by
+    have : (biproduct.lift e ≫ φ.hom) ≫ biprod.snd =
+        biproduct.lift fun i : {i // ¬ ¬ p i} ↦ e i := by
+      ext i
+      simp only [φ, biproductSplitIso, Category.assoc, biprod.lift_snd, biproduct.toSubtype_π]
+      rw [biproduct.lift_π]
+      exact (biproduct.lift_π (f := Subtype.restrict (fun i ↦ ¬ ¬ p i) P) (fun j ↦ e j) i).symm
+    rw [this, biproduct.lift_eq]
+    exact Finset.sum_induction _ (fun f ↦ σ.rank f = 0) (fun _ _ ↦ σ.rank_add_eq_zero)
+      (σ.rank_zero_hom _ _) fun i _ ↦ σ.rank_comp_eq_zero_left (he i (not_not.1 i.2)) _
+  refine h1.trans ((σ.rank_le_mass_of_rank_comp_snd_eq_zero _ h0).trans_eq ?_)
+  rw [σ.mass_biproduct]
+  exact (Finset.sum_subtype _ (by simp) fun i ↦ σ.mass (P i)).symm
 
 /-! ### Opposite arrows -/
 

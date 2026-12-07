@@ -1347,6 +1347,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/TwistCountCone.lean` | the cone lemma for two twists `U`, `V` with `n ≥ 3`: words of syllables, the cut inequality, growth `2^{syl}`, faithfulness of the count representation | `Matrix` |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
 | `Analysis/Normed/Algebra/PowerBound.lean` | the polynomial envelope of powers from an annihilating polynomial; complex matrices | root, `Matrix` |
+| `LinearAlgebra/Basis/VectorSpace.lean` | a basis of which at most `dim (W ⧸ N)` vectors lie outside a subspace `N` | `Module.Basis`, `Submodule` |
 | `LinearAlgebra/Dimension/ExactSequenceDefect.lean` | Poincaré polynomials of long exact sequences and the defect identity | `LaurentPolynomial`, `LinearMap` |
 | `LinearAlgebra/LinearIndependent/IsolatedCoordinate.lean` | families with an isolated unit coordinate are linearly independent | root |
 | `LinearAlgebra/LinearIndependent/IsolatedTowers.lean` | `IsolatedTowers`: tower vectors with an isolated factor admit no finite HN automaton | root (`IsolatedTowers`) |
@@ -1780,9 +1781,9 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistLimitLowerBound.lean` | the cell masses grow at least linearly at every stability condition of a 2-Calabi–Yau category, so the twist limit holds there with `c > 0` |
 | `Triangulated/StabilityCondition/Mass/TwistMassBound.lean` | `\|m(T_A^k E) - \|k\| m(A) h(F)\| ≤ m(E)` for every integer `k ≠ 0` when the cells have mass `k m(A)`, for probes and for `E ≅ F ⊞ I` |
 | `Triangulated/StabilityCondition/Mass/Rank.lean` | the rank `r(f) = (m(U) + m(V) - m(C_f))/2` of a morphism: `0 ≤ r(f) ≤ min(m(U), m(V))`, the integral over the hearts, rank zero is flag reassembly |
-| `Triangulated/StabilityCondition/Mass/RankZero.lean` | rank zero as vanishing across a gap of one; the subspace of maps of rank zero; Sylvester's inequality `r(u) + r(v) ≤ m(Y) + r(uv)`; maps with a summand of rank zero; opposite arrows under Serre duality |
+| `Triangulated/StabilityCondition/Mass/RankZero.lean` | rank zero as vanishing across a gap of one; the subspace of maps of rank zero; Sylvester's inequality `r(u) + r(v) ≤ m(Y) + r(uv)`; maps with a summand of rank zero; maps out of and into finite biproducts with components of rank zero; opposite arrows under Serre duality |
 | `Triangulated/StabilityCondition/Mass/TwistString.lean` | `m(Λ_n) = n m(A)` for the string of a spherical object with scalar endomorphisms and its triangles, by Serre duality and flag reassembly; the twist estimate from the string |
-| `Triangulated/StabilityCondition/Mass/TwistExact.lean` | the ranks of the twist triangles; from the rank count, the mass of `T_A^k F` is `b + a Σ \|k - ξ_i\|` and grows by `h a` per twist beyond `±m(F)/a` |
+| `Triangulated/StabilityCondition/Mass/TwistExact.lean` | the ranks of the twist triangles; the rank count for evaluation maps on bases adapted to the maps of rank zero; the mass of `T_A^k F` is `b + a Σ \|k - ξ_i\|` and grows by `h a` per twist beyond `±m(F)/a` |
 | `Triangulated/StabilityCondition/Mass/CirclePoint.lean` | sums of a class functional over HN factors, their class infima; circle points are locally constant |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
