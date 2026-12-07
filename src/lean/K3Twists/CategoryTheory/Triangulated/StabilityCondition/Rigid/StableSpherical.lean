@@ -4,6 +4,7 @@ Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Schur
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallEuler
 
 /-!
 # A stable spherical object is determined by its phase and its class
@@ -24,7 +25,8 @@ used: the other object need not be spherical, and no structure of hypotheses ent
 
 ## Main results
 
-* `SerreFunctor.IsSphericalObject.euler_self`: `χ(S, S) = 2` for a `2`-spherical object.
+* `SerreFunctor.IsSphericalObject.euler_self`, from the wall-Euler file: `χ(S, S) = 2`
+  for a `2`-spherical object.
 * `PreStabilityCondition.WithClassMap.nonempty_iso_of_isSphericalObject`: the statement above,
   with `χ(S, S') = χ(S, S)` as hypothesis.
 * `PreStabilityCondition.WithClassMap.nonempty_iso_of_classOf_eq`: the same when the Euler form
@@ -42,31 +44,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Module
 universe w w' v u
 
 namespace CategoryTheory
-
-namespace SerreFunctor.IsSphericalObject
-
-variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
-  [HasShift C ℤ] {D : SerreFunctorData k C} {E : C}
-
-/-- **The Euler pairing of a `2`-spherical object with itself is `2`**: its self-Homs are
-one-dimensional in degrees `0` and `2` and vanish elsewhere. -/
-theorem euler_self (h : IsSphericalObject D 2 E) : Triangulated.euler k E E = 2 := by
-  rw [Triangulated.euler, finsum_eq_sum_of_support_subset (s := {0, 2}) _ ?_]
-  · have h0 : finrank k (E ⟶ E⟦(0 : ℤ)⟧) = 1 := by
-      rw [(Linear.homCongr k (Iso.refl E) ((shiftFunctorZero C ℤ).app E)).finrank_eq]
-      exact h.finrank_end
-    have h2 : finrank k (E ⟶ E⟦(2 : ℤ)⟧) = 1 := by
-      simpa using h.finrank_top
-    rw [Finset.sum_pair (by norm_num), h0, h2]
-    simp [Int.negOnePow_even _ (even_two : Even (2 : ℤ))]
-  · intro i hi
-    by_contra hmem
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
-      Set.mem_singleton_iff, not_or] at hmem
-    apply hi
-    simp only [h.finrank_hom_eq_zero i hmem.1 (by exact_mod_cast hmem.2), Nat.cast_zero, mul_zero]
-
-end SerreFunctor.IsSphericalObject
 
 namespace Triangulated.PreStabilityCondition.WithClassMap
 
