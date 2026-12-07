@@ -1289,6 +1289,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/ConformalShift.lean` | the stable-class inequality `\|ς\| ≤ 4(1 + \|u\|/w)\|Z\|` above a height, the map `g̃` of a shift of the B-field along `ω`, its determinant and its distortion bound | `Complex` |
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Algebra/BigOperators/UnitCorners.lean` | convex sequences with unit corners: the multiset of corners of a non-increasing count, the formula `c + Σ \|m - j\|`, convexity, the constant | `UnitCorners`, `Multiset` |
+| `Algebra/BigOperators/RealCorners.lean` | sums of real corners: slopes `a(t_k - h)` with an even integer between consecutive `t_k` give `b + a Σ \|k - ξ_i\|` with real `ξ_i` | `RealCorners` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/TwistCountCone.lean` | the cone lemma for two twists `U`, `V` with `n ≥ 3`: words of syllables, the cut inequality, growth `2^{syl}`, faithfulness of the count representation | `Matrix` |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
@@ -1303,6 +1304,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/SphericalTwistData/DegreeSeparation.lean` | the rank defect degree by degree; Serre duality turns degree separation into exact additivity; the rank defect one | `CategoryTheory.SerreFunctor.SerreFunctorData`, `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/SphericalTwistData/Units.lean` | `TwistUnits`: `r_n` does not fall, and its limit is the dimension of the maps through `thick(S)` | `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/TwistTower.lean` | `TwistTower`: the tower of a twist, no class dies without a past, the run bound, convexity and the twisting numbers | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/TwistTower/Count.lean` | the twist count for both signs: `h(E, T^N F) = \|N\| g + h(E, F) - 2r_N`, `0 ≤ r_N ≤ h(E, F)`, `r_N` monotone in `\|N\|` for each sign | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/Spherical/NoSummand.lean` | maps to and from a spherical object kill its top class when no shift of it is a summand | `CategoryTheory` |
+| `CategoryTheory/Triangulated/Spherical/RHomSummand.lean` | a summand `ΨK` of `ΨE` lifts to a summand `K` of `E` when `Ψ` is fully faithful against `K` | `CategoryTheory.Functor` |
 | `CategoryTheory/Triangulated/HomSplitting.lean` | Hom groups that split along a triangle or a Postnikov tower for degree reasons; the count through a quotient for `Hom(-, X)` | `CategoryTheory.Pretriangulated`, `CategoryTheory.Triangulated` |
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Algebra/Module/Submodule/FlagLift.lean` | two lifts of a flag across a submodule coincide when `Hom(J, K/D) = 0` | `Submodule` |
@@ -1702,6 +1706,8 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistCone.lean` | the mass of a twist with an arbitrary centre: `\|m(F) - N m(Λ)\| ≤ m(E)` for a cone that is a sum of shifts of `Λ` |
 | `Triangulated/StabilityCondition/Mass/TwistLimit.lean` | `TwistConeHypotheses`: the twist limit with an arbitrary spherical centre, the translated profiles; `OrthogonalTwistConeHypotheses`: several orthogonal centres |
 | `Triangulated/StabilityCondition/Mass/TwistLimitLowerBound.lean` | the cell masses grow at least linearly at every stability condition of a 2-Calabi–Yau category, so the twist limit holds there with `c > 0` |
+| `Triangulated/StabilityCondition/Mass/TwistMassBound.lean` | `\|m(T_A^k E) - \|k\| m(A) h(F)\| ≤ m(E)` for every integer `k ≠ 0` when the cells have mass `k m(A)`, for probes and for `E ≅ F ⊞ I` |
+| `Triangulated/StabilityCondition/Mass/Rank.lean` | the rank `r(f) = (m(U) + m(V) - m(C_f))/2` of a morphism: `0 ≤ r(f) ≤ min(m(U), m(V))`, the integral over the hearts, rank zero is flag reassembly |
 | `Triangulated/StabilityCondition/Mass/CirclePoint.lean` | sums of a class functional over HN factors, their class infima; circle points are locally constant |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
