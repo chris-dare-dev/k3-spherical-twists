@@ -180,6 +180,7 @@ import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
 import K3Twists.CategoryTheory.Triangulated.Spherical.NoSummand
 import K3Twists.CategoryTheory.Triangulated.Spherical.RHomSummand
+import K3Twists.CategoryTheory.Triangulated.Spherical.ThickDevissage
 import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Functor
 import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Realizes
 import K3Twists.CategoryTheory.Triangulated.SphericalTwistData
