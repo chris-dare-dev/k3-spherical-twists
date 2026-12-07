@@ -19,7 +19,8 @@ hearts `A' ⊆ D_t^{[-1, 0]}`:
   `D_{t'}^{≤ 0} ⊆ D_t^{≤ 0}`;
 * `TStructure.ge_le_of_heart_le`: if `t'` is bounded and `A' ⊆ D_t^{≥ -1}`, then
   `D_{t'}^{≥ 0} ⊆ D_t^{≥ -1}`, so `D_t^{≤ -1} ⊆ D_{t'}^{≤ 0}`
-  (`TStructure.le_neg_one_le_of_heart_le`).
+  (`TStructure.le_neg_one_le_of_heart_le`);
+* `TStructure.heart_eq_of_heart_le`: if `t'` is bounded and `A' ⊆ A`, then `A' = A`.
 
 Both are inductions on the bounds of an object along its `t'`-truncation triangles. So every
 object of `A` has a torsion triangle `X₁ → X → X₃ → X₁⟦1⟧` with `X₁ ∈ A ∩ A'` and
@@ -138,6 +139,55 @@ theorem exists_distTriang_heart_of_heart_le (hb : ∀ X, t'.bounded X)
     simpa using ge_le_ge_of_le (le_add_le_add h₂ (-1))
   obtain ⟨X₁, X₃, f, g, k, hT, hX₁, hX₁', hX₃, hX₃'⟩ := exists_distTriang_heart_of_le h₁ h₂ hX
   exact ⟨X₁, X₃, f, g, k, hT, hX₁, ⟨hX₁', hge₀ _ hX₁.2⟩, hX₃, hX₃'⟩
+
+/-- **Coaisles from hearts, without a shift.** If `t'` is bounded and its heart lies in
+`D_t^{≥ 0}`, then `D_{t'}^{≥ 0} ⊆ D_t^{≥ 0}`, by the induction of `ge_le_of_heart_le`. -/
+theorem ge_ge_of_heart_le (hb : ∀ X, t'.bounded X) (h : t'.heart ≤ t.ge 0) :
+    t'.ge 0 ≤ t.ge 0 := by
+  have key : ∀ n : ℕ, ∀ X, t'.ge 0 X → t'.le (n : ℤ) X → t.ge 0 X := by
+    intro n
+    induction n with
+    | zero => exact fun X hX hX' => h X ⟨by simpa using hX', hX⟩
+    | succ n ih =>
+      intro X hX hX'
+      have : t'.IsGE X 0 := ⟨hX⟩
+      have : t'.IsLE X ((n + 1 : ℕ) : ℤ) := ⟨hX'⟩
+      have hT := t'.triangleLTGE_distinguished 1 X
+      have h₁ : t'.IsLE ((t'.truncLT 1).obj X) 0 := t'.isLE_truncLT_obj ..
+      have h₁' : t.IsGE ((t'.truncLT 1).obj X) 0 :=
+        ⟨h _ ⟨h₁.le, (inferInstance : t'.IsGE ((t'.truncLT 1).obj X) 0).ge⟩⟩
+      have h₃ : t'.IsGE ((t'.truncGE 1).obj X) 1 := t'.isGE_truncGE_obj ..
+      have h₃' : t'.IsGE (((t'.truncGE 1).obj X)⟦(1 : ℤ)⟧) 0 := t'.isGE_shift _ 1 1 0
+      have h₃'' : t'.IsLE (((t'.truncGE 1).obj X)⟦(1 : ℤ)⟧) (n : ℤ) :=
+        t'.isLE_shift _ ((n + 1 : ℕ) : ℤ) 1 (n : ℤ) (by omega)
+      have h₄ : t.IsGE (((t'.truncGE 1).obj X)⟦(1 : ℤ)⟧) 0 := ⟨ih _ h₃'.ge h₃''.le⟩
+      have h₅ : t.IsGE ((t'.truncGE 1).obj X) 1 := t.isGE_of_shift _ 1 1 0
+      exact (t.isGE₂ _ hT 0 h₁' (t.isGE_of_ge ((t'.truncGE 1).obj X) 0 1)).ge
+  intro X hX
+  obtain ⟨-, ⟨m, hm⟩⟩ := hb X
+  exact key m.toNat X hX (t'.le_monotone (by omega) _ hm.le)
+
+/-- **A bounded heart inside a heart is that heart.** If `t'` is bounded and its heart lies in the
+heart of `t`, the two hearts are equal: the aisles and coaisles of `t'` lie in those of `t`
+(`le_le_of_heart_le`, `ge_ge_of_heart_le`), and an object of the heart of `t` is then orthogonal
+to `D_{t'}^{≥ 1}` and to `D_{t'}^{≤ -1}`. -/
+theorem heart_eq_of_heart_le (hb : ∀ X, t'.bounded X) (h : t'.heart ≤ t.heart) :
+    t'.heart = t.heart := by
+  refine le_antisymm h fun X hX => ?_
+  have hle : t'.le 0 ≤ t.le 0 := le_le_of_heart_le hb fun Y hY => (h Y hY).1
+  have hge : t'.ge 0 ≤ t.ge 0 := ge_ge_of_heart_le hb fun Y hY => (h Y hY).2
+  have : t.IsLE X 0 := ⟨hX.1⟩
+  have : t.IsGE X 0 := ⟨hX.2⟩
+  refine ⟨((t'.isLE_iff_orthogonal 0 1 rfl X).2 fun Y f hY => ?_).le,
+    ((t'.isGE_iff_orthogonal (-1) 0 (by omega) X).2 fun Y f hY => ?_).ge⟩
+  · have : t'.IsGE (Y⟦(1 : ℤ)⟧) 0 := t'.isGE_shift Y 1 1 0
+    have : t.IsGE (Y⟦(1 : ℤ)⟧) 0 := ⟨hge _ this.ge⟩
+    have : t.IsGE Y 1 := t.isGE_of_shift Y 1 1 0
+    exact t.zero f 0 1
+  · have : t'.IsLE (Y⟦(-1 : ℤ)⟧) 0 := t'.isLE_shift Y (-1) (-1) 0
+    have : t.IsLE (Y⟦(-1 : ℤ)⟧) 0 := ⟨hle _ this.le⟩
+    have : t.IsLE Y (-1) := t.isLE_of_shift Y (-1) (-1) 0
+    exact t.zero f (-1) 0
 
 end Aisles
 
