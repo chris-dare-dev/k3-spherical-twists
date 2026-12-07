@@ -1352,6 +1352,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Algebra/BigOperators/UnitCorners.lean` | convex sequences with unit corners: the multiset of corners of a non-increasing count, the formula `c + Σ \|m - j\|`, convexity, the constant | `UnitCorners`, `Multiset` |
 | `Algebra/BigOperators/RealCorners.lean` | sums of real corners: slopes `a(t_k - h)` with an even integer between consecutive `t_k` give `b + a Σ \|k - ξ_i\|` with real `ξ_i` | `RealCorners` |
+| `Algebra/BigOperators/RealCornersGrid.lean` | slopes in `[-h a, h a]` separated by points of the grid `(2c - h) a`, with `\|u(i + j) - \|j\| h a\| ≤ u(i)`: eventually extreme slopes and `u(k) = b + a Σ \|k - ξ_i\|` with `b ≥ 0`; quotients of two such functions converge uniformly | `RealCorners` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/TwistCountCone.lean` | the cone lemma for two twists `U`, `V` with `n ≥ 3`: words of syllables, the cut inequality, growth `2^{syl}`, faithfulness of the count representation | `Matrix` |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
@@ -1398,6 +1399,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/FreeGroup/CyclicConjugacy.lean` | free groups: centralizers of conjugates of generators, unique square roots, conjugacy by rotation of cyclic reductions | `FreeGroup` |
 | `GroupTheory/GroupAction/FillingProfile.lean` | `FillingHypotheses`: orbit growth of a filling profile; the point-mass instance, point–profile duality, a fixed point has entropy zero | root, `AlgebraicGeometry.K3.PicardRankOne` |
 | `GroupTheory/GroupAction/MassComparison/FixedWord.lean` | the largest count from a centre, the masses along a word and the fixed-word formula | root |
+| `GroupTheory/GroupAction/MassComparison/Height.lean` | heights and normalized masses: `p_σ(E) ≤ H(E)/C₁`, `p_σ(E) ≥ a(σ) H(E)` with `a` positive, continuous and unchanged by rescaling | root |
 | `GroupTheory/GroupAction/MassComparison/Hempel.lean` | asymptotic translation length, the entropy bound from a Hempel-type inequality; `GeodesicChain`: chain certificates | root |
 | `GroupTheory/GroupAction/MassGrowth.lean` | Theorem C: σ-independence, the component decomposition, the analytic core; the envelope over a monoid; subsystems | root |
 | `GroupTheory/GroupAction/CountCocycle.lean` | count cocycles: the growth sandwich, exact counts and rates on tight seeds | root |
@@ -1517,6 +1519,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/MassProfile/AbelianClosure.lean` | `AbelianMassClosureHypotheses`: the mass closure of a surface without spherical objects is a closed ball of dimension `2ρ + 2`; the consistency model | root (`AbelianMassClosureHypotheses`) |
 | `CategoryTheory/MassProfile/AbelianClosure/LineBundles.lean` | with one skyscraper and all line bundles among the objects the classes determine the form, so the mass closure is a closed ball | root (`AbelianMassClosureHypotheses`) |
 | `CategoryTheory/MassProfile/TwistInvariant.lean` | a profile vanishing on the centre of a twist is fixed by it | `Profile` |
+| `CategoryTheory/MassProfile/MinimalHomSet.lean` | `HomClosureData`: the powers of a twist take profiles to `λ_B`; the closure of the normalized reduced Hom functions is the unique minimal non-empty closed invariant subset of the mass closure, the closure of one orbit | `HomClosureData` |
+| `CategoryTheory/MassProfile/SquareTests.lean` | every ratio `p(A)/q(A)` is a limit of ratios on the squares `T_C² S`, so bounds on the squares are bounds on all spherical objects | `SquareTests` |
 | `CategoryTheory/MassProfile/StabilizedFiltration.lean` | `StabilizedFiltrationHypotheses`: the expansion of masses at large volume, the inequality `\|m_t(E) - (t²/κ) R(E)\| ≤ C_E t` for `t ≥ t_E` (`exists_abs_mass_sub_le`) and the large-volume limit from a stabilized HN filtration; `LargeVolumeHypotheses.ofStabilized` | root |
 | `CategoryTheory/Abelian/TorsionTheory/Radical.lean` | the radical as a coreflection: monic counit, existence on Noetherian objects or from coproducts, generators, `Ext¹`, a torsion pair from a potential | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Triangulated/TStructure/HeartAbelian.lean` | the heart of a t-structure is abelian; its short exact sequences are distinguished triangles | `CategoryTheory.Triangulated.TStructure` |
@@ -1808,6 +1812,9 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistLimitLowerBound.lean` | the cell masses grow at least linearly at every stability condition of a 2-Calabi–Yau category, so the twist limit holds there with `c > 0` |
 | `Triangulated/StabilityCondition/Mass/TwistMassBound.lean` | `\|m(T_A^k E) - \|k\| m(A) h(F)\| ≤ m(E)` for every integer `k ≠ 0` when the cells have mass `k m(A)`, for probes and for `E ≅ F ⊞ I` |
 | `Triangulated/StabilityCondition/Mass/Rank.lean` | the rank `r(f) = (m(U) + m(V) - m(C_f))/2` of a morphism: `0 ≤ r(f) ≤ min(m(U), m(V))`, the integral over the hearts, rank zero is flag reassembly |
+| `Triangulated/StabilityCondition/Mass/RankZero.lean` | rank zero as vanishing across a gap of one; the subspace of maps of rank zero; Sylvester's inequality `r(u) + r(v) ≤ m(Y) + r(uv)`; maps with a summand of rank zero; opposite arrows under Serre duality |
+| `Triangulated/StabilityCondition/Mass/TwistString.lean` | `m(Λ_n) = n m(A)` for the string of a spherical object with scalar endomorphisms and its triangles, by Serre duality and flag reassembly; the twist estimate from the string |
+| `Triangulated/StabilityCondition/Mass/TwistExact.lean` | the ranks of the twist triangles; from the rank count, the mass of `T_A^k F` is `b + a Σ \|k - ξ_i\|` and grows by `h a` per twist beyond `±m(F)/a` |
 | `Triangulated/StabilityCondition/Mass/CirclePoint.lean` | sums of a class functional over HN factors, their class infima; circle points are locally constant |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
