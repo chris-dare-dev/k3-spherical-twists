@@ -1486,6 +1486,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/TwoKinds.lean` | the plane of two roots has no isotropic class; a geodesic through two holes ends at no cusp, passes through infinitely many holes, which accumulate at its ends | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/HalfTurnIsometry.lean` | the half-turn `z ↦ m - k/(z - m)` is an isometry of `ℍ` with derivative `-1` at its fixed point | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Events.lean` | wall lines are affine along a segment; a segment not inside a wall line meets it once; finitely many events on a side | `AlgebraicGeometry.K3.PicardRankOne` |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/Persistence.lean` | the end of a spherical object or a point image is visible exactly where it is stable; persistence of a filtration on the cover and the chamber where it keeps its triangles and stable factors | `AlgebraicGeometry.K3.PicardRankOne` |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/LetterPath.lean` | the path of a letter: `γ`, the half-turn in the puncture, `g γ` backwards; its projection | `AlgebraicGeometry.K3.PicardRankOne` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/WallArithmetic.lean` | the integers of a wall with two spherical simples | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/ThetaWords.lean` | `⊗𝒪(mH)` in Picard rank one; the word `Θ = (- ⊗ 𝒪(H)) ∘ T_𝒪` in each degree | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/Tile.lean` | the tiles and the cusp element for `d = 1, 2`: half-turns on the projective line, their product, the reflections on classes, the length of `c^n t₀` | same |
@@ -1780,6 +1782,10 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Weak/Foundation/Slicing/ConeHN.lean` | the cut criterion for cones |
 | `Triangulated/StabilityCondition/Weak/Foundation/Slicing/ConeHNStrict.lean` | the cut criterion for cones at a strict cut `(> t, ≤ t)`; the interval below a phase bound and the heart |
 | `Triangulated/StabilityCondition/Endpoint.lean` | the endpoint lemma: the block of the top phase of a wall from the largest subobject filtered by the high generators; dévissage of morphisms along extension closures |
+| `Triangulated/StabilityCondition/Persistence.lean` | a nonzero object has one phase; a tower whose factors are filtered by semistable generators of decreasing phases is an HN filtration; persistence along a family of slicings and the chamber of a filtration |
+| `Triangulated/StabilityCondition/SuccessiveSplit.lean` | the two-step HN filtration of an extension; a brick is not a sum of two nonzero objects; the factors of a filtration do not determine its image under an autoequivalence |
+| `Triangulated/StabilityCondition/FiniteClasses.lean` | finitely many classes of bounded mass at a stability condition and over a ball; one finite set of HN-factor classes for a family of equal mass over a compact set |
+| `Triangulated/Isotypic.lean` | the sums `S ^ {⊕ n}`; an object filtered by copies of an object `S` with `Hom(S, S⟦1⟧) = 0` is some `S ^ {⊕ n}` |
 | `Triangulated/StabilityCondition/Weak/Foundation/Slicing/DivisibilityObstruction.lean` | the divisibility obstruction for a cone on a semistable object; truncations of finite biproducts |
 | `Triangulated/StabilityCondition/Foundation/OneUnitOfWeight.lean` | the rotated imaginary charge and the one-unit-of-weight lemma |
 | `Triangulated/StabilityCondition/WeylTilt.lean` | lower tilts, simple objects and torsion classes as properties of objects; `WeylGalleryHypotheses` and the Weyl-gallery induction on root-positive words |
