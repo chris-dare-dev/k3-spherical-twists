@@ -602,7 +602,8 @@ finiteness in a fibre from (T), (R), (F) (`StableNormGraphHypotheses.FibreCriter
 of the superlevel sets from it (`StableNormGraphHypotheses.SuperlevelCriterion`), finiteness of
 rigid objects of bounded mass up to shift (`StabilitySpaceHypotheses.FiniteRigidUpToShift`), and,
 for non-empty moduli, the closedness of semistable classes
-(`StabilitySpaceHypotheses.SemistableClassClosed`). `ProjectiveK3Hypotheses` has no instance from
+(`StabilitySpaceHypotheses.SemistableClassClosed`, which `semistableClassClosed` proves when the
+norm on classes has finite balls). `ProjectiveK3Hypotheses` has no instance from
 real objects (Mathlib has no derived category of a K3 surface) and no consistency model (its
 fields ask for nonzero spherical objects, which the degenerate models of the other interfaces do
 not have). [K3TwistsTest/StableNormGraphModel.lean](K3TwistsTest/StableNormGraphModel.lean)
@@ -1373,6 +1374,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/Birkhoff2.lean` | the ratio map of a `2 × 2` matrix, Birkhoff's contraction coefficient `tanh(Δ/4)` | `Matrix` |
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
+| `Analysis/Convex/ConicGauge.lean` | the largest seminorm bounded by a weight on a symmetric generating set: the infimum over decompositions, its seminorm laws and maximality | `ConicGauge` |
 | `Analysis/Convex/StarRescale.lean` | strictly star-shaped compact sets: the continuous gauge and the homeomorphism onto the closed ball | root |
 | `Analysis/Convex/RootGauge.lean` | the root gauge `inf Σ \|a_w\| f(w)` over decompositions into a weighted set of vectors: upper bounds from decompositions, lower bounds from linear forms and from `‖W v‖`, the seminorm, the largest seminorm bounded by the weight | `RootGauge` |
 | `Analysis/Convex/RootGauge/AffineA2.lean` | the root gauge of `Â₂` at `W(α₁) = 1`, `W(α₂) = i`, `W(δ) = εe^{iθ}`: `N(α₁ - α₂) = 2` at `θ = 3π/4` and `→ √2` at `θ = π/4`, so `W ↦ N_W` is discontinuous at `W(δ) = 0` | `RootGauge.AffineA2` |
@@ -1384,6 +1386,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/DiscRays.lean` | the disc profiles on the line bundles of a Néron–Severi lattice of any rank; the discs of two non-proportional rays meet only at the cusp point `[R]` | `Complex`, `LinearMap.BilinForm` |
 | `Analysis/Complex/LargeVolumeExpansion.lean` | the second-order expansion `Σ_j ‖a r_j - ς_j + itδ_j‖ = R a + L t + C + O(1/t)` | `Complex` |
 | `Analysis/Complex/ConformalShift.lean` | the stable-class inequality `\|ς\| ≤ 4(1 + \|u\|/w)\|Z\|` above a height, the map `g̃` of a shift of the B-field along `ω`, its determinant and its distortion bound | `Complex` |
+| `Analysis/Complex/FrameDisc.lean` | the disc of trace-one positive semidefinite forms as the closed unit disc; the square root `R_u`, polar decomposition, injectivity from `\|R_u\|` on a spanning set, and projection to a line on the boundary circle | `Complex` |
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Algebra/BigOperators/UnitCorners.lean` | convex sequences with unit corners: the multiset of corners of a non-increasing count, the formula `c + Σ \|m - j\|`, convexity, the constant | `UnitCorners`, `Multiset` |
 | `Algebra/BigOperators/RealCorners.lean` | sums of real corners: slopes `a(t_k - h)` with an even integer between consecutive `t_k` give `b + a Σ \|k - ξ_i\|` with real `ξ_i` | `RealCorners` |
@@ -1659,6 +1662,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
 | `Topology/Order/Selection.lean` | the selection lemma in increment form | root |
+| `Topology/Compactification/GraphClosure.lean` | the closure of the image of `(Ψ, n ∘ Ψ)`, for `n` continuous on the closure of the image of `Ψ`, is the graph of `n` over it; the projection is a homeomorphism, and `(Ψ, n ∘ Ψ)` is an embedding onto the part over the image of `Ψ` when `Ψ` is one | `Topology` |
 | `Topology/Order/LocalMonotone.lean` | monotonicity from a local one-sided bound; a local bound with a rate is global | root |
 | `Topology/Covering/HalfTurn.lean` | lifting over a map of the base; two half-turns make the square; a map which sends a point of a component into it preserves the component; a circuit acts by the same deck map at every base point | `IsCoveringMap` |
 | `Topology/Compactification/SuperlevelEmbedding.lean` | a continuous injective map to a Hausdorff space with compact superlevel sets of a positive function is an open embedding into the closure of its image, onto the locus where the function is positive | `Topology` |
@@ -1699,6 +1703,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/Mukai/PointTransvection.lean` | the transvection along the point class on exponential classes and on `κ ⊥ pt`; the transvection of an even lattice preserves it | `BilinearForm`, `Mukai` |
 | `LinearAlgebra/Lattice/Arithmetic/Gluing.lean` | the gluing criterion: `-1` on a saturated nondegenerate sublattice of a unimodular lattice preserves the lattice iff the discriminant group is killed by two | `IntegralLattice` |
 | `LinearAlgebra/Lattice/Arithmetic/KahlerSignature.lean` | the signatures add over `κ^⊥ = span N_κ ⊕ K` | `IntegralLattice` |
+| `LinearAlgebra/QuadraticForm/PositiveConeGauge.lean` | the gauge `N_W` of the cone `{v² ≥ 0}` and a set of roots for a charge `W`: `\|W\| ≤ N_W`, maximality, and `N_W(v)² = \|W(v)\|² + c² max(0, -v²)` when there are no roots and the rows of `W` are orthogonal of length `c`; `N_W = \|W\|` when the rows span a positive semidefinite space which is not a positive definite plane | `PositiveConeGauge` |
 | `LinearAlgebra/QuadraticForm/SignatureSum.lean` | `sigPos` and `sigNeg` add over an orthogonal sum | `QuadraticForm` |
 | `LinearAlgebra/ExteriorPower/PluckerFour.lean` | Plücker coordinates on `Λ² R⁴`, the wedge form, the Plücker relation; isotropic classes are decomposable over a field | `Plucker` |
 | `LinearAlgebra/ExteriorPower/PluckerFourLattice.lean` | primitive isotropic classes of `Λ² ℤ⁴` are the classes `a ∧ b` of saturated planes, and conversely; Poincaré duality; a plane is Lagrangian iff `κ · PD(a ∧ b) = 0`; the null vectors of `κ^⊥` are the forms of Lagrangian planes | `Plucker` |
@@ -1846,6 +1851,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
 | `Triangulated/StabilityCondition/Mass/ConjugateLinear.lean` | masses for `z ↦ ‖az + bz̄‖`, normalized by `‖a‖`, tend to twice the directional profile as `b/a → e^{2iψ}` |
 | `Triangulated/StabilityCondition/Mass/Conformal.lean` | masses along a conformal orbit: `τ ↦ M_{σ,p_τ}(E)` is an orbit mass, convex and Lipschitz | `CategoryTheory.Triangulated` |
+| `Triangulated/StabilityCondition/Mass/FrameDisc.lean` | the orbit of a stability condition under `G̃L⁺₂(ℝ)`, modulo rotation and scale, is the open disc; its closure in the period co-ordinates is the closed disc, and the boundary circle gives the directional profiles | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/Comparison.lean` | subadditivity along Postnikov towers; the masses of two stability conditions with nearby slicings and charges are comparable | `CategoryTheory.Triangulated` |
 | `Triangulated/StabilityCondition/Mass/InteriorProfile.lean` | proportional masses have equivalent charges; class infima of rank one are not interior |
 | `Triangulated/StabilityCondition/Mass/RootRecovery.lean` | proportional masses have equivalent charges over any real space spanned by roots with nonzero integral pairings |
@@ -1868,7 +1874,13 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
+| `Triangulated/StabilityCondition/SemistableClass.lean` | carrying a nonzero semistable object of a given class is a closed condition on the space when the norm on classes has finite balls; a class semistable on a dense set is semistable everywhere |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
+| `Triangulated/StabilityCondition/K3Type/Basic.lean` | families of K3 type (positive planes of rows, stable classes in `C⁺ ∪ Δ`, every class of `C⁺ ∪ Δ` semistable); the stable norm is the gauge `N_{Z_σ}` (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/K3Type/Continuity.lean` | forms of signature `(2, ρ)` with discrete roots; a lower bound `κ‖·‖` for the modulus of `W` on `C⁺` and the roots when the rows of `W` span a positive definite plane; continuity of `W ↦ N_W` (uniform on compact sets) at maps with positive semidefinite rows, and `N_W` is a norm exactly on the period domain (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/K3Type/Graph.lean` | on a component of K3 type the stable-norm graph is the graph of `(p, W) ↦ N_W` over the period graph, the projection is a homeomorphism, the seminorm is a norm exactly over the period domain, and embeddings lift (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/K3Type/Examples.lean` | primitive decomposition in a free abelian group of finite rank; the inputs from the literature for K3 surfaces, twisted K3 surfaces, Kuznetsov components and abelian surfaces, and the proofs that they give K3 type (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/Compactification/FiniteFibre.lean` | finitely many points of bounded generator mass in a fibre of the central charge map from transitivity, a connected graph of rigid objects and faithfulness; compactness of the superlevel sets; the compactification (namespace `FiniteFibre`) |
 | `Triangulated/StabilityCondition/StableNormGraph.lean` | `StableNormGraphHypotheses`: the quotient by `ℂ`, the normalized co-ordinates `(p, W, ν)` and the least value `c` of `ν`; the compactification theorem from injectivity and compact superlevel sets; split generators, conditions (T), (R), (F) and the finiteness criteria as named statements |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/Nearby.lean` | filtrations near a prestability condition: nonsplit extensions of stable objects of one phase, the mass along a tower with separated phases, refinement of an HN filtration under `ε`-close slicings |
