@@ -375,7 +375,9 @@ structure CuspHypotheses {Obj Stab Mark Tile End G : Type*} [AddAction ℤ Obj]
   of it into it fixes `∞̃`. -/
   smul_vertexEnd_of_geometric : ∀ (g : G) σ, V.Geometric σ → V.Geometric (g • σ) →
     g • C.vertexEnd 0 = C.vertexEnd 0
-  /-- An element fixing `∞̃` maps the geometric chamber to itself. -/
+  /-- An element fixing `∞̃` maps the geometric chamber to itself: the converse of the previous
+  field, from the same description of the chamber (Bayer–Bridgeland, arXiv:1310.8266,
+  Theorem 2.2). -/
   geometric_smul_of_smul_vertexEnd : ∀ (g : G) σ, g • C.vertexEnd 0 = C.vertexEnd 0 →
     V.Geometric σ → V.Geometric (g • σ)
   /-- **The class of `c(𝒪_x)`** is `(-1)^{m+1} (0, 0, 1)`: the twists act on classes by the
