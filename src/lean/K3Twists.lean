@@ -119,6 +119,7 @@ import K3Twists.CategoryTheory.Abelian.SerreClass.Additive
 import K3Twists.CategoryTheory.Abelian.SerreClass.ExtensionClosure
 import K3Twists.CategoryTheory.Abelian.SerreClass.Socle
 import K3Twists.CategoryTheory.Abelian.Subobject.BundlePointWall
+import K3Twists.CategoryTheory.Abelian.Subobject.ExtensionLift
 import K3Twists.CategoryTheory.Abelian.Subobject.Valuation
 import K3Twists.CategoryTheory.Abelian.TorsionTheory.CartanDescent
 import K3Twists.CategoryTheory.Abelian.TorsionTheory.Radical
