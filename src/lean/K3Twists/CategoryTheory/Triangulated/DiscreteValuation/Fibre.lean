@@ -27,9 +27,10 @@ use:
 * `𝒫_R` is defined by the closed fibre: `E ∈ 𝒫_R` if and only if `E_κ ∈ 𝒫_κ`;
 * `𝒫_κ` is an abelian subcategory in the sense of Beilinson–Bernstein–Deligne whose short exact
   sequences are the triangles (`ObjectProperty.IsAbelianSubcategory`);
-* **morphisms of families** (base change for `Hom`): `Hom(E, F)` has no `ϖ`-torsion, injects into
-  `Hom(E_K, F_K)`, and every morphism `E_K → F_K` becomes the generic fibre of a morphism
-  `E → F` after multiplication by a power of `ϖ`;
+* **morphisms of families** (base change for `Hom` and `Hom¹`): `Hom(E, F)` has no `ϖ`-torsion,
+  injects into `Hom(E_K, F_K)`, and every morphism `E_K → F_K`, or `E_K → F_K[1]`, becomes the
+  generic fibre of a morphism after multiplication by a power of `ϖ`; `ϖ` is an invertible scalar
+  over `K`, compatible with the shift;
 * a **mass** on `𝒫_κ`, additive on short exact sequences and positive on nonzero objects.
 
 ## Main results
@@ -127,6 +128,10 @@ structure DVRFibreHypotheses extends DVRFamilyHypotheses D Dκ where
   iPull_map_ϖ : ∀ E : D, iPull.map (ϖ.app E) = 0
   /-- The scalar `ϖ` over `K`. -/
   ϖK : 𝟭 DK ⟶ 𝟭 DK
+  /-- `ϖ` is invertible over `K`. -/
+  isIso_ϖK_app : ∀ X : DK, IsIso (ϖK.app X)
+  /-- The scalar `ϖ` commutes with the shift. -/
+  shift_map_ϖK : ∀ X : DK, (ϖK.app X)⟦(1 : ℤ)⟧' = ϖK.app (X⟦(1 : ℤ)⟧)
   /-- `ϖ` acts on generic fibres as the scalar `ϖ`. -/
   gen_map_ϖ : ∀ E : D, gen.map (ϖ.app E) = ϖK.app (gen.obj E)
   /-- The generic fibre of an object supported on the closed fibre is zero. -/
@@ -140,6 +145,11 @@ structure DVRFibreHypotheses extends DVRFamilyHypotheses D Dκ where
   `ϖ`, the generic fibre of a morphism. -/
   exists_gen_map_eq : ∀ ⦃E F : D⦄, PR E → PR F → ∀ ψ : gen.obj E ⟶ gen.obj F,
     ∃ (a : ℕ) (f : E ⟶ F), gen.map f = iterComp (ϖK.app (gen.obj E)) a ≫ ψ
+  /-- `Hom(E, F[1]) ⊗_R K = Hom(E_K, F_K[1])`: every extension of generic fibres is, up to a
+  power of `ϖ`, the generic fibre of an extension. -/
+  exists_gen_map_shift_eq : ∀ ⦃E F : D⦄, PR E → PR F → ∀ ψ : gen.obj E ⟶ (gen.obj F)⟦(1 : ℤ)⟧,
+    ∃ (a : ℕ) (f : E ⟶ F⟦(1 : ℤ)⟧), gen.map f ≫ (gen.commShiftIso (1 : ℤ)).hom.app F =
+      iterComp (ϖK.app (gen.obj E)) a ≫ ψ
   /-- A mass on `𝒫_κ`. -/
   massκ : Dκ → ℝ
   /-- The mass is additive on short exact sequences. -/
