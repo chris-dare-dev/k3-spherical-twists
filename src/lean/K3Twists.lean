@@ -516,6 +516,7 @@ import K3Twists.RepresentationTheory.Quiver.Kronecker.Preprojective
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Radical
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Reflection
 import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRep
+import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRepExtension
 import K3Twists.RepresentationTheory.Quiver.Kronecker.ShortExact
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TowerCore
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoCopyExclusion
