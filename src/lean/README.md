@@ -46,6 +46,11 @@ make lean        # build (any warning fails it), tests, linters, umbrella, axiom
 | `Z_{b+ia}` vanishes on the kernel line `(1, b, d(b² + a²))` | `charge_kernel` |
 | The half-turn: `Z_{f(z)}(T_δ v) = -k Z_z(v)/(z - m)²` for `f(z) = m - k/(z - m)`, `m = c/r`, `k = 1/(dr²)`; `f` is an involution preserving the upper half-plane; `Z_z = ⟨e^{zH}, -⟩` and `f(z)` is the slice coordinate of the image point `ρ_δ(e^{zH})` | `charge_halfTurn`, `halfTurn_halfTurn`, `im_halfTurn_pos`, `charge_eq_mukaiCharge`, `reflect_expSlice_halfTurn` |
 | The opening example at `d = 1`, `z = (1 + 4i)/3`: `m(T𝒪_x) = 19/9`, `m(T⁻¹𝒪_x) = 17/9`, one class for both, `m(Tⁿ𝒪_x) = 1 + 10n/9`, and the segment to the cusp of `T⁻¹𝒪_x` meets no puncture | `opening_mass_T`, `opening_mass_Tinv`, `opening_same_class`, `opening_mass_Tpow`, `opening_segment_clear` |
+| The negative powers in the opening example: `\|Z(𝒪_x) + Z(S)\| + (n - 1)\|Z(S)\| = 7/9 + 10n/9`, `2/9` below `1 + 10n/9`; winding about `𝒪_X` at `z = ti`: `Z(𝒪_X) = dt² - 1 > 0` for `t > 1/√d`, and `\|Z(𝒪_x)\| + 2\|k\|·(dt² - 1) = 1 + 2\|k\|(dt² - 1)`. The numbers of the double plane (charges and holes at `(1 + 4i)/3`, two words with one class, the four-twist classes, chamber sums and walls, the radial moduli `√5`, `√32` at `i`) are certified in [K3TwistsTest/DoublePlaneExamples.lean](K3TwistsTest/DoublePlaneExamples.lean) | `opening_mass_Tinv_pow`, `opening_mass_Tpow_sub_Tinv_pow`, `charge_tI_structureSheaf`, `charge_tI_structureSheaf_pos`, `winding_mass` |
+| **Roots accumulate on every null direction**: for an even lattice `N` with a class of nonzero square and a real model `f : N →+ E` spanning `E`, every vector of square zero in the real Mukai lattice is a limit `c_j δ_j` of integral roots with `c_j ↓ 0`; in any norm, `‖δ_j‖ → ∞` and the directions converge. The integral null classes are limits by the Eichler root family `r_t`, and they are dense in the null cone because the rational span of `f(N)` is dense | `Mukai.exists_tendsto_smul_root_of_isIsotropic`, `Mukai.exists_tendsto_inv_norm_smul_root`, `Mukai.apply_eichlerRoot`, `Mukai.dense_setOf_natCast_smul_mem_range` |
+| **Root lengths at a root hyperplane**: in signature `(2, ρ)`, if the charge of a positive plane kills an integral root `δ`, the moduli `\|Z(b)\|` of the integral roots `b` are not all integer multiples of one `c > 0`. The Eichler roots through an integral null class give `Z(r_t) = tβ - t²γ`, and the polynomial modulus lemma forces `β/γ` real; then `Im(conj Z(e) Z(v))` vanishes on every class, against the positive plane | `Mukai.not_exists_forall_norm_realCharge_mem_zmultiples`, `Mukai.im_div_eq_zero_of_forall_mem_zmultiples` |
+| **The moduli along a tree**: for a family `a_i` spanning a real space, joined by a connected graph whose edges carry `c_{ij} ≠ 0` with `Z(a_i)`, `Z(a_j)` independent over `ℝ`, a direction `W` in the kernel of the differentials `Re(conj Z(x) · W(x))` at every `a_i` and every `a_j + c_{ij} a_i` is `W = t i Z`: the common kernel is the line of rotations | `Mukai.exists_eq_smul_I_of_re_conj_mul_eq_zero`, `Mukai.eq_I_mul_of_re_conj_mul_eq_zero` |
+| **The polarization triple**: for `q(D) > 0` the roots `v(𝒪) = (1, 0, 1)`, `v(L) = (1, D, q(D) + 1)`, `v(L²)` are linearly independent, span `H⁰ ⊕ ℝD ⊕ H⁴`, pair as `⟨v(𝒪), v(L)⟫ = -2 - q(D) < -2`, and the Mukai form on their span has signature `(2, 1)`; the reflection of `v(L)` in `v(𝒪)` is a root; `threeRootEnergy` and `polarizationEnergy` | `Mukai.linearIndependent_polarizationTriple`, `Mukai.mem_span_polarizationTriple_iff`, `Mukai.pairing_lineBundle_zero_lt_neg_two`, `Mukai.sigPos_restrict_span_polarizationTriple`, `Mukai.isSpherical_reflect_polarizationTriple`, `Mukai.polarizationEnergy` |
 | The projective model `(b, t) = (Re z, \|z\|²)` is a bijection of `ℍ` onto `t > b²` with `cosh d(z, w) = (t_z + t_w - 2b_z b_w)/(2 Im z Im w)`; semicircles on the real axis are its lines, and `d(z, w) + d(w, u) = d(z, u)` exactly when the image of `w` is on the straight segment | `UpperHalfPlane.range_projectiveModel`, `cosh_dist_eq`, `projectiveModel_snd_eq_iff`, `dist_add_dist_eq_iff` |
 | The Mukai form has signature `(2, 1)`; in the chart `(c/r, s/(dr))` its negative cone is `t > b²` and its isotropic lines are the parabola and `(0, 0, 1)`; the cone of two positive-rank vectors is the segment between their points | `MukaiVector.pairing_self_pos_of_pairing_structureSheaf_eq_zero`, `pairing_self_neg_iff`, `isIsotropic_iff`, `toModel_mem_segment_iff` |
 | Reverse Cauchy–Schwarz; two vectors of the closed negative cone with positive rank pair negatively (Lemma 3.2 of arXiv:1310.8266); distinct roots of positive rank pair to at most `-3` | `mul_pairing_self_le_sq`, `sq_pairing_eq_iff`, `pairing_neg_of_rank_pos`, `pairing_le_neg_three` |
@@ -518,6 +523,51 @@ and the missing input is a triangulated category with its space of stability con
 [K3TwistsTest/StabilitySpaceModel.lean](K3TwistsTest/StabilitySpaceModel.lean) builds the
 interface on the one-point space at a prestability condition with injective charge and Ikeda
 subadditivity.
+
+### The stable-norm graph and projective K3 surfaces
+
+`StableNormGraphHypotheses` records, over a space of stability conditions, the quotient `M` by
+`ℂ`, the normalized co-ordinates `Ψ = (p, W, ν)` (masses of marked objects and the central charge
+divided by the mass of a generator `G`, and the stable norm divided by the same mass) and the least
+value `c` of `ν` on the unit sphere. The stable norm is not constructed in this library: the fields
+are its definition and elementary lemmas (continuity, compactness and metrizability of the closure
+of the image, the action of autoequivalences). From them and from a lemma of point-set topology
+(`Topology.isOpenEmbedding_closureCorestrict_of_isCompact_superlevel`) the library proves the
+compactification theorem: if `Ψ` is injective and the superlevel sets `{c ∘ Ψ ≥ ε}` are compact,
+then `Ψ` is an open embedding of `M` into the closure of its image, with dense image equal to the
+locus where `ν` is a norm, and the boundary is where `ν` has a kernel.
+
+`ProjectiveK3Hypotheses` is a complex projective K3 surface as one structure: `D^b(X)` (Hom-finite,
+idempotent complete, `2`-Calabi–Yau, the Euler form on the Mukai lattice), the even Mukai lattice,
+the powers of a very ample line bundle with Orlov's split generator `𝒪_X ⊕ L⁻¹ ⊕ L⁻²`
+(arXiv:0804.1163, Theorem 4), Bridgeland's covering theorem onto `P₀⁺(X)` (arXiv:math/0307164,
+Theorems 1.1 and 13.3) with its deck group transitive on the fibres (Bayer–Bridgeland,
+arXiv:1310.8266, Theorem 1.1), the line bundles `L^j`, `0 ≤ j ≤ n`, determining a deck
+transformation (Beilinson; Huybrechts, *Fourier–Mukai transforms*, Corollary 5.23; the Torelli
+theorem), the spherical objects and their twists (Seidel–Thomas), non-empty moduli at generic
+stability conditions (Bayer–Macrì, arXiv:1203.4613, Theorem 6.8; generic conditions are dense,
+arXiv:1902.08184, Lemma 12.13), and the theorem of Kikuta, Koseki and Ouchi that the masses of the
+spherical objects determine the point up to `ℂ` (arXiv:2504.12253, Theorem 1.2).
+
+| Assertion | Lean |
+|---|---|
+| Conditions (T), (R), (F) with the powers `L^j`, `0 ≤ j ≤ n` | `ProjectiveK3Hypotheses.conditionT`, `conditionR`, `conditionF` |
+| Non-empty moduli at every stability condition, in every phase of the ray, given that semistable classes form a closed condition | `ProjectiveK3Hypotheses.exists_semistable` |
+| `Ψ` is injective | `ProjectiveK3Hypotheses.injective_Ψ` |
+| Finitely many points of bounded generator mass in a fibre, up to even shifts; finitely many spherical objects of bounded mass up to shift, so countably many | `ProjectiveK3Hypotheses.fibreFinite`, `finite_marked_mass_le`, `countable_mark` |
+| The superlevel sets are compact | `ProjectiveK3Hypotheses.isCompact_superlevel` |
+| `Ψ` is a homeomorphism of `Stab†(X)/ℂ` onto the open dense locus of the compact metrizable closure where `ν` is a norm; the boundary is where `ν` has a kernel; `Ψ` is equivariant | `ProjectiveK3Hypotheses.compactification` |
+
+Three statements of the general theory enter as named hypotheses of these theorems, not as fields:
+finiteness in a fibre from (T), (R), (F) (`StableNormGraphHypotheses.FibreCriterion`), compactness
+of the superlevel sets from it (`StableNormGraphHypotheses.SuperlevelCriterion`), finiteness of
+rigid objects of bounded mass up to shift (`StabilitySpaceHypotheses.FiniteRigidUpToShift`), and,
+for non-empty moduli, the closedness of semistable classes
+(`StabilitySpaceHypotheses.SemistableClassClosed`). `ProjectiveK3Hypotheses` has no instance from
+real objects (Mathlib has no derived category of a K3 surface) and no consistency model (its
+fields ask for nonzero spherical objects, which the degenerate models of the other interfaces do
+not have). [K3TwistsTest/StableNormGraphModel.lean](K3TwistsTest/StableNormGraphModel.lean)
+builds `StableNormGraphHypotheses` on the one-point space and applies the compactification theorem.
 
 ### The mass boundary
 
@@ -1281,6 +1331,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Convex/IFS.lean` | the coding map of an iterated function system and its Cantor embedding; the two-block alphabet and its continued fractions | `IFS`, `Matrix` |
 | `Analysis/Convex/ProjectiveJoin.lean` | cluster sets under a continuous parameter map, the projective join and its injectivity, approximation by the join, the Cantor address map as the nonlinear instance | root, `IFS` |
 | `Analysis/Convex/StarRescale.lean` | strictly star-shaped compact sets: the continuous gauge and the homeomorphism onto the closed ball | root |
+| `Analysis/Convex/RootGauge.lean` | the root gauge `inf Σ \|a_w\| f(w)` over decompositions into a weighted set of vectors: upper bounds from decompositions, lower bounds from linear forms and from `‖W v‖`, the seminorm, the largest seminorm bounded by the weight | `RootGauge` |
+| `Analysis/Convex/RootGauge/AffineA2.lean` | the root gauge of `Â₂` at `W(α₁) = 1`, `W(α₂) = i`, `W(δ) = εe^{iθ}`: `N(α₁ - α₂) = 2` at `θ = 3π/4` and `→ √2` at `θ = π/4`, so `W ↦ N_W` is discontinuous at `W(δ) = 0` | `RootGauge.AffineA2` |
 | `Analysis/Complex/OrbitMass.lean` | orbit masses `Σ ‖α_j + c_jτ‖`: convex, Lipschitz with constant `Σ \|c_j\|`, within `Σ \|α_j\|` of `‖τ‖ Σ \|c_j\|` | `Complex` |
 | `Analysis/Complex/PolygonLength.lean` | polygon lengths `Σ ‖ρ + κθτ‖` of HN vectors: the error bound at large volume, shears as Möbius maps and their iterates, merging, the rim, continuity and the limit at infinity | `Complex`, `Multiset` |
 | `Analysis/Complex/ClosedDisc.lean` | the closed disc `ℍ ∪ ℝ ∪ {∞}` as the unit disc through the Cayley map, polygon lengths on it, and the closed embedding by three values | `Complex` |
@@ -1289,6 +1341,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/ConformalShift.lean` | the stable-class inequality `\|ς\| ≤ 4(1 + \|u\|/w)\|Z\|` above a height, the map `g̃` of a shift of the B-field along `ω`, its determinant and its distortion bound | `Complex` |
 | `Algebra/BigOperators/TwoRowTelescope.lean` | the two-row telescoping lemma: totals eventually affine in `n`, slope `d_r + d_{r+1}`, and slope zero | `TwoRow` |
 | `Algebra/BigOperators/UnitCorners.lean` | convex sequences with unit corners: the multiset of corners of a non-increasing count, the formula `c + Σ \|m - j\|`, convexity, the constant | `UnitCorners`, `Multiset` |
+| `Algebra/BigOperators/RealCorners.lean` | sums of real corners: slopes `a(t_k - h)` with an even integer between consecutive `t_k` give `b + a Σ \|k - ξ_i\|` with real `ξ_i` | `RealCorners` |
 | `Analysis/Convex/ProjectiveCocycle.lean` | the count representation of two twists, the block identity and the cusp ratio, the moving-start lemma, projective convergence of positive `2 × 2` cocycles with bounded errors, periodic words | `Matrix`, root |
 | `Analysis/Convex/TwistCountCone.lean` | the cone lemma for two twists `U`, `V` with `n ≥ 3`: words of syllables, the cut inequality, growth `2^{syl}`, faithfulness of the count representation | `Matrix` |
 | `Analysis/Convex/SubSolution.lean` | sub-solutions of positive matrix recursions: cocycles over a finite alphabet, primitive matrices, the Perron form, ratios of sub-solutions | root, `Matrix` |
@@ -1303,6 +1356,9 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/Triangulated/SphericalTwistData/DegreeSeparation.lean` | the rank defect degree by degree; Serre duality turns degree separation into exact additivity; the rank defect one | `CategoryTheory.SerreFunctor.SerreFunctorData`, `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/SphericalTwistData/Units.lean` | `TwistUnits`: `r_n` does not fall, and its limit is the dimension of the maps through `thick(S)` | `CategoryTheory.Pretriangulated` |
 | `CategoryTheory/Triangulated/TwistTower.lean` | `TwistTower`: the tower of a twist, no class dies without a past, the run bound, convexity and the twisting numbers | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/TwistTower/Count.lean` | the twist count for both signs: `h(E, T^N F) = \|N\| g + h(E, F) - 2r_N`, `0 ≤ r_N ≤ h(E, F)`, `r_N` monotone in `\|N\|` for each sign | `CategoryTheory.Pretriangulated` |
+| `CategoryTheory/Triangulated/Spherical/NoSummand.lean` | maps to and from a spherical object kill its top class when no shift of it is a summand | `CategoryTheory` |
+| `CategoryTheory/Triangulated/Spherical/RHomSummand.lean` | a summand `ΨK` of `ΨE` lifts to a summand `K` of `E` when `Ψ` is fully faithful against `K` | `CategoryTheory.Functor` |
 | `CategoryTheory/Triangulated/HomSplitting.lean` | Hom groups that split along a triangle or a Postnikov tower for degree reasons; the count through a quotient for `Hom(-, X)` | `CategoryTheory.Pretriangulated`, `CategoryTheory.Triangulated` |
 | `Algebra/PoincareParity.lean` | `P(1)`, `P(-1)` of a family of dimensions and their parity | `Finsupp` |
 | `Algebra/Module/Submodule/FlagLift.lean` | two lifts of a flag across a submodule coincide when `Hom(J, K/D) = 0` | `Submodule` |
@@ -1322,7 +1378,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `GroupTheory/GroupAction/TwistSystem/TwoCentreCertificate.lean` | `TwoCentreCertificate`, `BlockWord`: certificates that remember the last two centres of a word in line-bundle twists, and the propagation lemma | `TwoCentreCertificate`, root |
 | `GroupTheory/GroupAction/TwistSystem/HeaviestEdge.lean` | `HeaviestEdgeHypotheses`: `e^η = ρ_s` on a heaviest edge with letters of both signs, the golden ratio for ADE, a single centre | root |
 | `GroupTheory/GroupAction/TwistSystem/Adjoint.lean` | `AdjTwistSystem₀`: the exponent theorem over a monoid with adjoints and constants; positivity in place of sphericity; inverse letters from symmetry at the centres | root |
-| `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, the mass domination system and the exponent theorem in mass form | root |
+| `GroupTheory/GroupAction/MassComparison.lean` | `MassDistanceBound`, `MassComparisonHypotheses`: the two comparisons, finitely many objects of bounded height, the mass domination system and the exponent theorem in mass form | root |
 | `GroupTheory/GroupAction/FourPointEnvelope.lean` | `GrowthNorm`: the metric `log(K H(g⁻¹h))`, the doubling test, the envelope with `s = 0`, the stopping rule, the zero-entropy bound, the transfer step; the instance from the mass comparison inputs | `Gromov`, root |
 | `GroupTheory/GroupAction/FreeTwistGroup.lean` | a group of twists with a free basis: one object determines the element, the twist of a marked object, the word and conjugacy problems | `FreeTwistGroup` |
 | `GroupTheory/GroupAction/TileGallery.lean` | one free orbit of lifted tiles, galleries and cutting words, the stabiliser of an end, the relation for every window | `TileGallery` |
@@ -1373,6 +1429,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `LinearAlgebra/Lattice/Mukai/AffineWeyl/SeveralFibres.lean` | roots on several orthogonal fibres lie on one; the fundamental-alcove theorem for several fibres | `Mukai.FundamentalCycle` |
 | `LinearAlgebra/Lattice/Mukai/AffineWeyl/SeveralFibres/Index.lean` | the translation lattices of several orthogonal fibres and their index bounds | `Mukai.FundamentalCycle` |
 | `Combinatorics/Quiver/Kronecker/RealRoots.lean` | the real roots of the `g`-Kronecker quiver and their determinants | `Quiver.Kronecker` |
+| `Combinatorics/Quiver/Kronecker/RootReflection.lean` | the real roots for `g = 0, 1`; the roots `L_m`, their distinctness and the chain of slopes; the simple reflections `s₀`, `s₁` on the roots | `Quiver.Kronecker` |
 | `Combinatorics/Quiver/Kronecker/CentralCharge.lean` | slopes of real roots and their limits, the imaginary cone, hom functionals, Cramer's rule, the separating functionals | `Quiver.Kronecker` |
 | `LinearAlgebra/Matrix/ZMatrix.lean`, `Matrix/ZMatrix/Integer.lean`, `Matrix/ZMatrix/Isotropic.lean` | symmetric Z-matrices: the ground-state identity, the M-matrix criterion, the affine kernel, integer certificates, isotropic sums of spheres, the wall matrix of a family and the Tits identity | `Matrix`, `LinearMap.BilinForm` |
 | `LinearAlgebra/Matrix/ZMatrix/AffineSupport.lean` | an isotropic sphere sum that pairs nonnegatively with its support spans an affine diagram | `Matrix` |
@@ -1434,6 +1491,8 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/MassProfile/OrbitDisc.lean` | the Hilbert pseudometric from the range of ratios; the mass on an orbit disc and `d_S(Q, Q') = ¼ log (λ_max/λ_min)` | root, `Profile` |
 | `CategoryTheory/MassProfile/FibreFunctor.lean` | fibre-functor profiles: `μ_F ≥ \|⟨w_F, v⟩\|` with parity | root (`FibreFunctorProfile`) |
 | `CategoryTheory/MassProfile/ClassInfimum.lean` | class infima of profiles: order properties, equivariance, lower bounds and limits, upper semicontinuity, attainment, fibre-functor parity | `Profile`, `FibreFunctorProfile` |
+| `CategoryTheory/MassProfile/OrdinaryInverse.lean` | `OrdinaryMassMapData`: eight equivalent tests for a sequence whose masses converge to those of a point, and three equivalent forms of the embedding question for the mass map; the consistency model | root (`OrdinaryMassMapData`) |
+| `CategoryTheory/MassProfile/EvenTwistClosure.lean` | the closure of a finite family under even twists; mass ratios converge uniformly on it under the signed twist estimate and finiteness | `EvenTwistClosure` |
 | `CategoryTheory/MassProfile/LargeVolume.lean` | `LargeVolumeHypotheses`: the large-volume limit of the masses, the cusp point `[R]` and the point measurement as its value on translates | root (`LargeVolumeHypotheses`) |
 | `CategoryTheory/MassProfile/ProjectiveJoin.lean` | profiles as real functionals, the action as a continuous linear map, equivariance of projective joins and of joins of `Hom` profiles | `Profile` |
 | `CategoryTheory/MassProfile/LargeVolumeDisc.lean` | `LargeVolumeDiscHypotheses`: the cusp law as a cluster-set theorem, every limit at the large-volume cusp is a point of the closed disc, convergence iff `τ_eff` converges | root (`LargeVolumeDiscHypotheses`) |
@@ -1442,7 +1501,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `CategoryTheory/MassProfile/AbelianClosure.lean` | `AbelianMassClosureHypotheses`: the mass closure of a surface without spherical objects is a closed ball of dimension `2ρ + 2`; the consistency model | root (`AbelianMassClosureHypotheses`) |
 | `CategoryTheory/MassProfile/AbelianClosure/LineBundles.lean` | with one skyscraper and all line bundles among the objects the classes determine the form, so the mass closure is a closed ball | root (`AbelianMassClosureHypotheses`) |
 | `CategoryTheory/MassProfile/TwistInvariant.lean` | a profile vanishing on the centre of a twist is fixed by it | `Profile` |
-| `CategoryTheory/MassProfile/StabilizedFiltration.lean` | `StabilizedFiltrationHypotheses`: the expansion of masses at large volume and the large-volume limit from a stabilized HN filtration; `LargeVolumeHypotheses.ofStabilized` | root |
+| `CategoryTheory/MassProfile/StabilizedFiltration.lean` | `StabilizedFiltrationHypotheses`: the expansion of masses at large volume, the inequality `\|m_t(E) - (t²/κ) R(E)\| ≤ C_E t` for `t ≥ t_E` (`exists_abs_mass_sub_le`) and the large-volume limit from a stabilized HN filtration; `LargeVolumeHypotheses.ofStabilized` | root |
 | `CategoryTheory/Abelian/TorsionTheory/Radical.lean` | the radical as a coreflection: monic counit, existence on Noetherian objects or from coproducts, generators, `Ext¹`, a torsion pair from a potential | `CategoryTheory.ObjectProperty` |
 | `CategoryTheory/Triangulated/TStructure/HeartAbelian.lean` | the heart of a t-structure is abelian; its short exact sequences are distinguished triangles | `CategoryTheory.Triangulated.TStructure` |
 | `CategoryTheory/Triangulated/TStructure/Homology.lean` | the cohomology functor `H⁰` of a t-structure with values in a heart is homological | `CategoryTheory.Triangulated.TStructure` |
@@ -1518,6 +1577,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `RepresentationTheory/Quiver/Kronecker/FibreFunctorProfile.lean` | `Ext²` of the standard complex and its dimension; the fibre-functor profile of `RHom(A, -)` | `Quiver.Kronecker` |
 | `RepresentationTheory/Quiver/Kronecker/Radical.lean` | the saturation and radical of the representations supported at vertex zero; the top HN step as a radical | `Quiver.Kronecker` |
 | `RepresentationTheory/Quiver/Kronecker/RigidRep.lean` | the rigid representation of dimension `(g², g)` with arrows in both directions | `Quiver.Kronecker` |
+| `RepresentationTheory/Quiver/Kronecker/Reflection.lean` | the reflection at vertex zero of a preprojective representation: again preprojective, with dimension vector `s₀(d)` when it has no simple quotient at vertex zero | `Quiver.Kronecker` |
 | `RepresentationTheory/Quiver/Preprojective/Basic.lean` | representations of the double of a quiver with loops: preprojective relations, nilpotence, morphisms, isomorphisms, subrepresentations, dimension vectors, restrictions, quotients, subquotients, charge functions and HN filtrations | `Quiver.Preprojective` |
 | `RepresentationTheory/Quiver/Preprojective/CrawleyBoevey.lean` | the standard complex and `Ext¹`, the duality of its differentials, Crawley-Boevey's formula, Riemann–Roch, bricks, invariance of `e` | `Quiver.Preprojective` |
 | `RepresentationTheory/Quiver/Preprojective/Budget.lean` | extensions, Mukai's inequality, a subrepresentation as an extension, the budget along Hom-orthogonal flags | `Quiver.Preprojective` |
@@ -1529,15 +1589,24 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityOnCover.lean` | the lemma "Visibility on the cover" from its inputs | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityCorollaries.lean` | from `VisibilityHypotheses`: a semistable, unstable sphere has a hole on its open sight segment; one stable sphere of a visible class, up to even shift | same |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/VisibilityCore.lean` | the rank-one inputs of "Visibility on the cover" as an instance of `VisibilityCore`; the parabola chart and the Klein-model segments agree | same |
+| `AlgebraicGeometry/Surface/K3/PicardRankOne/TwoChambers.lean` | the two chambers of a line bundle: the sight line to the cusp of an integer is clear on either side of the wall above height `1/√d`, with the ray and the segment of a root of rank one | same |
+| `AlgebraicGeometry/Surface/K3/Projective.lean` | `ProjectiveK3Hypotheses`: a projective K3 surface as one structure of hypotheses (the category, the Mukai lattice, a very ample line bundle and Orlov's generator, the covering theorem and its deck group, the spherical objects and their twists, non-empty moduli, masses determine the point); conditions (T), (R), (F); non-empty moduli at every stability condition | `AlgebraicGeometry.K3` |
+| `AlgebraicGeometry/Surface/K3/Compactification.lean` | the compactification of `Stab†(X)/ℂ` by masses, periods and the stable norm: injectivity, finitely many sheets, countably many spherical objects, compact superlevel sets, the compactification theorem | `AlgebraicGeometry.K3.ProjectiveK3Hypotheses` |
+| `AlgebraicGeometry/Surface/K3/RationalCurveCharge.lean` | the real inequalities behind the stability of `𝒪_C(-1)` for a smooth rational curve and the charges at a node in nonzero rank | `AlgebraicGeometry.K3.RationalCurveCharge` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/LiuExample.lean` | Liu's Example 9.3: the lattice arithmetic, the chain of the third wall, the corrected `h¹` from the first two filtrations; the class of Example 9.7 | `AlgebraicGeometry.K3.PicardRankOne.LiuExample` |
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
 | `Topology/Order/Selection.lean` | the selection lemma in increment form | root |
+| `Topology/Compactification/SuperlevelEmbedding.lean` | a continuous injective map to a Hausdorff space with compact superlevel sets of a positive function is an open embedding into the closure of its image, onto the locus where the function is positive | `Topology` |
 | `Topology/MetricSpace/FourPoint.lean` | Gromov's four-point inequality on a function, Lemma 1 on equally spaced points, Theorem A for a left-invariant pseudometric on a group, the converse on a cyclic group | `Gromov` |
 | `Combinatorics/SimpleGraph/TreeMetric.lean` | paths in a tree through the graph distance: crossing an edge, concatenation, unique geodesic points, medians; lines, their convexity, nearest vertices | `SimpleGraph` |
 | `Combinatorics/SimpleGraph/TreeLines.lean` | deep and shallow points, `TreeLinesHypotheses` and Theorem C: the four-point inequality on a tree with lines | `SimpleGraph`, `Gromov` |
 | `Combinatorics/SimpleGraph/FreeGroupCayley.lean` | the Cayley tree of a free group, the lines traced by sequences, the axes of the letters and of `t₀ ⋯ t_{k-1}`, hypothesis (L) | `FreeGroup`, `SimpleGraph` |
 | `LinearAlgebra/Lattice/Mukai/Support.lean` | the support property, Finsler's lemma, signature `(2, n)`, constituents in a sector, the completed square and the root test, the real model of an integral Mukai lattice | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/NullDirections.lean` | the Eichler root family, density of the rational span of a lattice, roots accumulating on every null direction | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/RootLengths.lean` | the moduli of a charge on the roots are not commensurable at a root hyperplane | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/TreeRecovery.lean` | the common kernel of the differentials of the moduli along a connected graph | `Mukai` |
+| `LinearAlgebra/Lattice/Mukai/PolarizationEnergy.lean` | the polarization triple `v(𝒪), v(L), v(L²)`: independence, span, signature `(2, 1)`; the energy of three roots | `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/PeriodRecovery.lean` | polarization with the weight `c²` and recovery of a quadratic map from roots; line-bundle classes, the printed and the doubled basis of roots; the charge from its modulus; period recovery | `QuadraticMap`, `BilinearForm`, `Mukai` |
 | `LinearAlgebra/Lattice/Mukai/PhaseGap.lean` | the lattice-gap lemma: finitely many classes of square at least `-2` and bounded charge, and the phase gap of their charges | `Mukai` |
 | `AlgebraicGeometry/Surface/K3/PicardRankOne/SupportProperty.lean` | the support property of the central charge in Picard rank one | `AlgebraicGeometry.K3.PicardRankOne` |
@@ -1665,6 +1734,8 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/WallStep/SphereCount.lean` | three sphere types of one phase have independent classes; at most two sphere types in a phase of a plain wall |
 | `Triangulated/StabilityCondition/WallStep/RigidLayers.lean` | at a plain wall every layer of a rigid object is a rigid layer of at most two stable spheres; the Picard-rank-one form |
 | `Triangulated/StabilityCondition/WallStep/SignatureTwoOne.lean` | `WallStep.SignatureTwoOneWall`: the rank-one wall inputs over any lattice of signature `(2, 1)`; at most two sphere types, pairing at least three, anisotropy and the tower theorem |
+| `Triangulated/StabilityCondition/WallEuler.lean` | the Euler form inside a slice from Serre duality; the dimension vector of an iterated extension of two objects; the Euler form of the category of a wall with two stable spherical objects |
+| `Triangulated/StabilityCondition/SphericalTriple.lean` | three stable spherical objects of one phase have independent classes; at a plain stability condition a phase has at most two |
 | `Triangulated/StabilityCondition/Visibility.lean` | `VisibilityCore`: visibility on the cover without points or a chart, over a lattice of signature `(2, 1)`; stable spheres are the marked spheres seen along clear segments |
 | `Triangulated/StabilityCondition/WallAlgorithm.lean` | HN filtrations with nonzero factors; the outgoing clause for a wall group without the point, and a wall crossing from the slice fields; on the rank-free form, a wall crossing from existence statements, the carrier clause from a named wall, the factors after a wall, and the transport step of a grouping and a named wall |
 | `Triangulated/SerreFunctor/TwoCalabiYau.lean` | `TwoCYHypotheses`: Hom-finiteness, Serre functor `≅ ⟦2⟧`, Mukai's lemma, evenness of `e`, Riemann–Roch for simple objects (Mukai's sign) |
@@ -1694,6 +1765,7 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/MassDefect.lean` | `H⁰` of the hearts `P((a, a+1])`, weighted charges, the sine-weighted mass, the mass defect identity, Ikeda subadditivity |
 | `Triangulated/StabilityCondition/MassAdditivity.lean` | partial charges and their jumps, the mass from the jumps, flag reassembly iff additive mass |
 | `Triangulated/StabilityCondition/Mass/CutLoss.lean` | additivity at equal phases and on biproducts; the cut-loss lemma and its dual; the cell count |
+| `Triangulated/StabilityCondition/Mass/HereditaryA2.lean` | the mass of an extension with ordered phases, masses determined on generators of sums of shifts, charges at phases two apart; the stable norm of two independent stable classes |
 | `Triangulated/StabilityCondition/Mass/TwoSlicings.lean` | lax charges; the truncation inequality for two slicings with nearby phases and the rotated sum over the HN factors of the second |
 | `Triangulated/StabilityCondition/Mass/Directional.lean` | masses for a seminorm, directional profiles, their class infima (`d_{m_σ} = \|Z_σ\|`), the barycentre, one-sign sectors, equivariance |
 | `Triangulated/StabilityCondition/Mass/ConjugateLinear.lean` | masses for `z ↦ ‖az + bz̄‖`, normalized by `‖a‖`, tend to twice the directional profile as `b/a → e^{2iψ}` |
@@ -1709,11 +1781,14 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistCone.lean` | the mass of a twist with an arbitrary centre: `\|m(F) - N m(Λ)\| ≤ m(E)` for a cone that is a sum of shifts of `Λ` |
 | `Triangulated/StabilityCondition/Mass/TwistLimit.lean` | `TwistConeHypotheses`: the twist limit with an arbitrary spherical centre, the translated profiles; `OrthogonalTwistConeHypotheses`: several orthogonal centres |
 | `Triangulated/StabilityCondition/Mass/TwistLimitLowerBound.lean` | the cell masses grow at least linearly at every stability condition of a 2-Calabi–Yau category, so the twist limit holds there with `c > 0` |
+| `Triangulated/StabilityCondition/Mass/TwistMassBound.lean` | `\|m(T_A^k E) - \|k\| m(A) h(F)\| ≤ m(E)` for every integer `k ≠ 0` when the cells have mass `k m(A)`, for probes and for `E ≅ F ⊞ I` |
+| `Triangulated/StabilityCondition/Mass/Rank.lean` | the rank `r(f) = (m(U) + m(V) - m(C_f))/2` of a morphism: `0 ≤ r(f) ≤ min(m(U), m(V))`, the integral over the hearts, rank zero is flag reassembly |
 | `Triangulated/StabilityCondition/Mass/CirclePoint.lean` | sums of a class functional over HN factors, their class infima; circle points are locally constant |
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
+| `Triangulated/StabilityCondition/StableNormGraph.lean` | `StableNormGraphHypotheses`: the quotient by `ℂ`, the normalized co-ordinates `(p, W, ν)` and the least value `c` of `ν`; the compactification theorem from injectivity and compact superlevel sets; split generators, conditions (T), (R), (F) and the finiteness criteria as named statements |
 | `Triangulated/StabilityCondition/IntersectingWalls.lean` | intersecting ordinary walls: phase gaps, the `τ`-HN factors near `σ` stay in `P_σ(φ)`, the greedy rule, the rotated charge function on the subobjects in the heart and the greedy rule as its maximal destabilizer, the `τ`-HN filtration of an object by homotopy pullback, on a ball around `σ` |
 | `Triangulated/StabilityCondition/NodeTransport.lean` | transport along a path node by node: semistability and stability at every node from the short-step test, one subdivision for every object |
 
