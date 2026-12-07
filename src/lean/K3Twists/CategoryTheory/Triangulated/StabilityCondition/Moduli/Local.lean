@@ -261,20 +261,20 @@ theorem semistable_iff_forall_imPhase_le [IsTriangulated C] (hη : σ.IsRadius �
     -- the first `τ`-HN step `X → E → Y` at the top phase `ψ₁`
     set ψ₁ := τ.slicing.phiPlus C E hE0 with hψ₁def
     obtain ⟨X, Y, f, g, h, hT, hX, hY⟩ := τ.slicing.exists_split_geProp_ltProp ψ₁ E
-    have hEle : τ.slicing.leProp C ψ₁ E := τ.slicing.leProp_of_phiPlus_le hE0 le_rfl
+    have hEle : τ.slicing.leProp C ψ₁ E := τ.slicing.leProp_of_phiPlus_le' hE0 le_rfl
     have hXτ : τ.slicing.P ψ₁ X := τ.slicing.semistable_of_isCoreflection_geProp
       (τ.slicing.isCoreflection_geProp_of_top hT hX hY) hEle
     have hX0 : ¬IsZero X := fun hX0 => by
       have hElt : τ.slicing.ltProp C ψ₁ E :=
         τ.slicing.ltProp_ext₂ hT (τ.slicing.ltProp_of_isZero C hX0 ψ₁) hY
-      exact lt_irrefl _ (τ.slicing.phiPlus_lt_of_ltProp hE0 hElt)
+      exact lt_irrefl _ (τ.slicing.phiPlus_lt_of_ltProp' hE0 hElt)
     have hY0 : ¬IsZero Y := fun hY0 =>
       hns ψ₁ (τ.slicing.semistable_of_geProp_of_leProp
         (τ.slicing.geProp_ext₂ hT hX (Or.inl hY0)) hEle)
     -- `ψ₁` is within `η` of `φ`
     have hψ₁ : |ψ₁ - φ| < η := by
       have h := (hclose E hE0).1
-      rw [(σ.slicing.phiPlus_eq_phiMinus_of_semistable hE0 hE).1] at h
+      rw [(σ.slicing.phiPlus_eq_phiMinus_of_semistable' hE0 hE).1] at h
       exact h
     -- both ends lie in `P_σ(φ)`
     obtain ⟨hXσ, hYσ⟩ :=

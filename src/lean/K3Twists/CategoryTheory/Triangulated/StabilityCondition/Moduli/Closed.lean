@@ -113,12 +113,12 @@ theorem charge_ne_zero_of_phaseClose {ε : ℝ} (hε : ε ≤ 1 / 2)
     (hclose : σ.slicing.PhaseClose τ.slicing ε) {ψ : ℝ} {E : C} (hE : τ.slicing.P ψ E)
     (hE0 : ¬IsZero E) : σ.charge E ≠ 0 := by
   obtain ⟨hp, hm⟩ := hclose E hE0
-  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable hE0 hE).1] at hp
-  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable hE0 hE).2] at hm
+  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable' hE0 hE).1] at hp
+  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable' hE0 hE).2] at hm
   rw [abs_lt] at hp hm
   have hpos := σ.imPhase_pos (φ := ψ - 1 / 2) hE0
     (σ.slicing.gtProp_of_lt_phiMinus hE0 (by linarith))
-    (σ.slicing.ltProp_of_phiPlus_lt hE0 (by linarith))
+    (σ.slicing.ltProp_of_phiPlus_lt' hE0 (by linarith))
   intro h0
   simp [imPhase, h0] at hpos
 
@@ -134,8 +134,8 @@ theorem exists_semistable_of_phaseClose {ε m : ℝ} (hε8 : ε ≤ 1 / 8)
   by_cases hE0 : IsZero E
   · exact ⟨0, σ.slicing.zero_mem_of_isZero C 0 _ hE0⟩
   obtain ⟨hp, hm⟩ := hclose E hE0
-  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable hE0 hE).1] at hp
-  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable hE0 hE).2] at hm
+  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable' hE0 hE).1] at hp
+  rw [(τ.slicing.phiPlus_eq_phiMinus_of_semistable' hE0 hE).2] at hm
   set φ := σ.slicing.phiPlus C E hE0
   have hwidth : |σ.slicing.phiMinus C E hE0 - φ| < 2 * ε := by
     rw [abs_lt] at hp hm ⊢; constructor <;> linarith [hp.1, hp.2, hm.1, hm.2]
