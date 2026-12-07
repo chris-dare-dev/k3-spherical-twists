@@ -209,7 +209,7 @@ theorem exists_hnFiltration_abs_sub_lt_of_phaseClose
   by_cases hB0 : IsZero B
   · exact ⟨HNFiltration.zero C B hB0, fun j ↦ j.elim0⟩
   obtain ⟨G, hn, -, -, -, -, hb⟩ := τ.slicing.exists_hn_phase_bounds hB0
-  obtain ⟨hpσ, hmσ⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable hB0 hB
+  obtain ⟨hpσ, hmσ⟩ := σ.slicing.phiPlus_eq_phiMinus_of_semistable' hB0 hB
   obtain ⟨h₁, h₂⟩ := hclose B hB0
   rw [hpσ] at h₁
   rw [hmσ] at h₂

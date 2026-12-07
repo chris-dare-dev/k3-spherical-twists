@@ -117,7 +117,7 @@ private lemma gtProp_of_geProp_of_lt (s : Slicing C) {r t : ℝ} (hrt : r < t) {
   · exact Or.inl hX
   · exact Or.inr ⟨F, hF, hrt.trans_le hge⟩
 
-private lemma ltProp_of_leProp_of_lt (s : Slicing C) {r t : ℝ} (hrt : r < t) {X : C}
+private lemma ltProp_of_leProp_of_lt_cut (s : Slicing C) {r t : ℝ} (hrt : r < t) {X : C}
     (hX : s.leProp C r X) : s.ltProp C t X := by
   rcases hX with hX | ⟨F, hF, hle⟩
   · exact Or.inl hX
@@ -153,7 +153,7 @@ theorem forall_cutVanishesGt_iff [IsTriangulated C] (s : Slicing C) {U Q : C}
     obtain ⟨V₁, V₂, ιV, πV, εV, Q₁', ιQ', hV, hV₁, -, hQ', h0⟩ := h r
     exact ⟨U₁, U₂, ιU, πU, εU, Q₁, ιQ, hU, hU₁, hU₂, hQ,
       cut_comp_eq_zero_of_factor δ hV πU
-        (s.zero_of_geProp_ltProp_at C r hV₁ (ltProp_of_leProp_of_lt s htr hU₂) _) ιQ' ιQ
+        (s.zero_of_geProp_ltProp_at C r hV₁ (ltProp_of_leProp_of_lt_cut s htr hU₂) _) ιQ' ιQ
         (hQ'.lift hQ₁ ιQ) (hQ'.lift_comp hQ₁ ιQ) h0⟩
 
 end Slicing
