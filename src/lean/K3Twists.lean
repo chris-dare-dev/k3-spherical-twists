@@ -213,6 +213,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwoSlicings
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassAdditivity
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Closed
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.FiniteCases
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.King
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Local
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.NearbyHeart
@@ -333,6 +334,7 @@ import K3Twists.LinearAlgebra.BilinearForm.Eichler
 import K3Twists.LinearAlgebra.BilinearForm.Gram
 import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
 import K3Twists.LinearAlgebra.BilinearForm.NullCone
+import K3Twists.LinearAlgebra.BilinearForm.ObtuseIndependent
 import K3Twists.LinearAlgebra.BilinearForm.Reflection
 import K3Twists.LinearAlgebra.BilinearForm.ReflectionGrowth
 import K3Twists.LinearAlgebra.Dimension.ExactSequenceDefect
