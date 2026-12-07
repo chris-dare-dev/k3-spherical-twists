@@ -194,6 +194,45 @@ lemma opening_mass_Tpow (n : ℕ) :
     ‖charge 1 ζ MukaiVector.point‖ + n * ‖charge 1 ζ classS‖ = 1 + 10 * n / 9 := by
   rw [charge_point, norm_neg, norm_one, opening_norm_S]; ring
 
+/-- `m_z(T⁻ⁿ𝒪_x) = 7/9 + 10n/9` for `n ≥ 1`: the HN factors of `T⁻ⁿ𝒪_x` at the base point are
+the `n - 1` shifts of `𝒪_X[1]` and the stable object `T⁻¹𝒪_x` of mass `17/9`. -/
+lemma opening_mass_Tinv_pow (n : ℕ) :
+    ‖charge 1 ζ MukaiVector.point + charge 1 ζ classS‖ + ((n : ℝ) - 1) * ‖charge 1 ζ classS‖ =
+      7 / 9 + 10 * n / 9 := by
+  rw [opening_mass_Tinv, opening_norm_S]; ring
+
+/-- The masses of `Tⁿ𝒪_x` and `T⁻ⁿ𝒪_x` differ by `2/9` for every `n ≥ 1`. -/
+lemma opening_mass_Tpow_sub_Tinv_pow (n : ℕ) :
+    (‖charge 1 ζ MukaiVector.point‖ + n * ‖charge 1 ζ classS‖) -
+      (‖charge 1 ζ MukaiVector.point + charge 1 ζ classS‖ +
+        ((n : ℝ) - 1) * ‖charge 1 ζ classS‖) = 2 / 9 := by
+  rw [opening_mass_Tpow, opening_mass_Tinv_pow]; ring
+
+/-! ### Winding about the structure sheaf: `z = tI` -/
+
+/-- At `z = ti` the structure sheaf `𝒪_X`, of class `(1, 0, 1)`, has central charge `dt² - 1`. -/
+lemma charge_tI_structureSheaf (d t : ℝ) :
+    charge d (t * I) ⟨1, 0, 1⟩ = ((d * t ^ 2 - 1 : ℝ) : ℂ) := by
+  simp only [charge]; push_cast; linear_combination (-(d : ℂ) * t ^ 2) * I_sq
+
+/-- For `t > 1/√d` the charge `dt² - 1` of `𝒪_X` at `z = ti` is positive, so `𝒪_X` has phase
+zero there, while a point has charge `-1` and phase one. -/
+lemma charge_tI_structureSheaf_pos {d t : ℝ} (hd : 0 < d) (ht : 1 / Real.sqrt d < t) :
+    0 < d * t ^ 2 - 1 := by
+  have hs : 0 < Real.sqrt d := Real.sqrt_pos.2 hd
+  have h1 : 1 < Real.sqrt d * t := by rwa [div_lt_iff₀ hs, mul_comm] at ht
+  have h2 : 1 < (Real.sqrt d * t) ^ 2 := by nlinarith
+  rw [mul_pow, Real.sq_sqrt hd.le] at h2
+  linarith
+
+/-- The mass `1 + 2|k|a` of the winding example, with `a = dt² - 1` the charge of `𝒪_X`: the sum
+of `|Z(𝒪_x)| = 1` and `2|k|` factors of mass `a`. -/
+lemma winding_mass (d t : ℝ) (k : ℤ) (hdt : 0 < d * t ^ 2 - 1) :
+    ‖charge d (t * I) MukaiVector.point‖ + (2 * |k| : ℝ) * ‖charge d (t * I) ⟨1, 0, 1⟩‖ =
+      1 + 2 * |k| * (d * t ^ 2 - 1) := by
+  rw [charge_point, norm_neg, norm_one, charge_tI_structureSheaf, Complex.norm_real,
+    Real.norm_of_nonneg hdt.le]
+
 /-- **Visibility in the opening example.** Take `d = 1` and the base point `b + 4i/3` with
 `0 < b ≤ 1/3`, which is `(b, b² + 16/9)` in the coordinates `(b, t)`. The cusp of `T⁻¹𝒪_x` is
 `0`. Every puncture `(c/r, s/r)` of a root of positive rank whose abscissa lies in `(0, b]` is

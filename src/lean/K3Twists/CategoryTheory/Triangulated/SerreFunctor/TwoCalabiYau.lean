@@ -99,7 +99,8 @@ structure TwoCYHypotheses (k : Type w) [Field k] (C : Type u) [Category.{v} C] [
     [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
     [Linear k C] {Λ : Type w'} [AddCommGroup Λ] (q : LinearMap.BilinForm ℤ Λ) (v : K₀ C →+ Λ) :
     Prop where
-  /-- Every Hom-space is finite-dimensional. -/
+  /-- Every Hom-space is finite-dimensional. For `D^b(X)` of a smooth projective variety this is
+  Serre's finiteness theorem (Hartshorne, *Algebraic geometry*, Theorem III.5.2). -/
   homFinite : SerreFunctor.HomFinite k C
   /-- A Serre functor naturally isomorphic to the shift by two: Serre duality
   `Hom(A, B)^* ≅ Hom(B, A⟦2⟧)`, natural in both variables: the definition of a `2`-Calabi–Yau
