@@ -221,7 +221,9 @@ structure VisibilityHypotheses (Obj Stab Mark Γ : Type*) [AddAction ℤ Obj] [T
   /-- The sphere marked by `ℓ`: the deck translate of the spherical bundle `S_δ` of class
   `δ = root ℓ` ([BB], Proposition 2.3, Theorem 1.4). -/
   sphere : Mark → Obj
+  /-- The marked sphere is spherical ([BB], Proposition 2.3, Theorem 1.4). -/
   spherical_sphere : ∀ ℓ, Spherical (sphere ℓ)
+  /-- The marked sphere has class `root ℓ` ([BB], Proposition 2.3). -/
   cl_sphere : ∀ ℓ, cl (sphere ℓ) = root ℓ
   /-- The sphere of `ℓ` is stable near its marked puncture ([BB], Lemma 5.3 and its
   footnote, translated by the deck group). -/
