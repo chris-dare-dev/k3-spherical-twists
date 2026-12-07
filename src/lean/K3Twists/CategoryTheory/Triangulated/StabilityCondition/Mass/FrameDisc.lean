@@ -195,14 +195,15 @@ theorem mass_smul_gltilde (x : GLTilde) (E : C) :
   rw [← PreStabilityCondition.WithClassMap.massBy_normSeminorm, massBy_smul_gltilde]
 
 /-- **Every point of the orbit is a frame point up to rotation and scale.** For `x ∈ G̃L⁺₂(ℝ)`
-there are `‖u‖ < 1` and `κ ≠ 0` with `Z_{x•σ} = κ R_u Z_σ` and `m_{x•σ} = ‖κ‖ M_u`. -/
+there are `‖u‖ < 1` and `κ ≠ 0` with `x = κ R_u` on `ℂ`, so `Z_{x•σ} = κ R_u Z_σ` and
+`m_{x•σ} = ‖κ‖ M_u`. -/
 theorem exists_frame_of_gltilde (x : GLTilde) :
-    ∃ u : ℂ, ‖u‖ < 1 ∧ ∃ κ : ℂ, κ ≠ 0 ∧
+    ∃ u : ℂ, ‖u‖ < 1 ∧ ∃ κ : ℂ, κ ≠ 0 ∧ (∀ w, actC x.mat w = κ * Complex.frameRoot u w) ∧
       (∀ γ, (x • σ).Z γ = κ * Complex.frameRoot u (σ.Z γ)) ∧
       ∀ E, (x • σ).toWithClassMap.mass E = ‖κ‖ * σ.toWithClassMap.frameMass u E := by
   obtain ⟨u, hu, κ, hκ, hL⟩ :=
     Complex.exists_linearMap_eq_mul_frameRoot (actC x.mat) (actC_det_pos x.mat)
-  refine ⟨u, hu, κ, hκ, fun γ => hL _, fun E => ?_⟩
+  refine ⟨u, hu, κ, hκ, hL, fun γ => hL _, fun E => ?_⟩
   obtain ⟨F⟩ := σ.slicing.hn_exists E
   rw [mass_smul_gltilde, σ.toWithClassMap.massBy_eq_sum _ F,
     PreStabilityCondition.WithClassMap.frameMass, σ.toWithClassMap.massBy_eq_sum _ F,
@@ -213,11 +214,12 @@ theorem exists_frame_of_gltilde (x : GLTilde) :
 /-- **Every frame point inside the disc lies on the orbit.** For `‖u‖ < 1` there is
 `x ∈ G̃L⁺₂(ℝ)` with `Z_{x•σ} = R_u Z_σ`, so `m_{x•σ} = M_u`. -/
 theorem exists_gltilde_of_frame {u : ℂ} (hu : ‖u‖ < 1) :
-    ∃ x : GLTilde, (∀ γ, (x • σ).Z γ = Complex.frameRoot u (σ.Z γ)) ∧
+    ∃ x : GLTilde, (∀ w, actC x.mat w = Complex.frameRoot u w) ∧
+      (∀ γ, (x • σ).Z γ = Complex.frameRoot u (σ.Z γ)) ∧
       ∀ E, (x • σ).toWithClassMap.mass E = σ.toWithClassMap.frameMass u E := by
   obtain ⟨T, hT⟩ := exists_actC_eq (Complex.frameRoot u) (Complex.frameRoot_det_pos hu)
   obtain ⟨x, rfl⟩ := toMatHom_surjective T
-  refine ⟨x, fun γ => hT _, fun E => ?_⟩
+  refine ⟨x, hT, fun γ => hT _, fun E => ?_⟩
   rw [mass_smul_gltilde]
   congr 1
   ext z
@@ -241,7 +243,7 @@ theorem frameMass_le (E : C) : ∃ c : ℝ, ∀ u ∈ closedBall (0 : ℂ) 1,
   rw [← closure_ball (0 : ℂ) one_ne_zero]
   refine closure_minimal (fun u hu => ?_) hcl
   rw [mem_ball_zero_iff] at hu
-  obtain ⟨x, -, hx⟩ := exists_gltilde_of_frame σ hu
+  obtain ⟨x, -, -, hx⟩ := exists_gltilde_of_frame σ hu
   have := hc x
   rwa [hx, hx] at this
 
@@ -334,6 +336,29 @@ theorem isClosedEmbedding_frameMap [T2Space Y] (hq : Continuous q)
     ((injOn_frameMap hspan hmass q hsep).injective)
 
 omit [TopologicalSpace Y] in
+/-- A point of the orbit with `Z_{x•σ} = κ R_u Z_σ` and `m_{x•σ} = ‖κ‖ M_u` has the normalized
+point of `u`, when `q` forgets rotations. -/
+theorem orbitMap_eq_frameMap (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ => l * W γ) = q W)
+    {x : GLTilde} {u κ : ℂ} (hκ : κ ≠ 0)
+    (hZ : ∀ γ, (x • σ).Z γ = κ * Complex.frameRoot u (σ.Z γ))
+    (hM : ∀ E, (x • σ).toWithClassMap.mass E = ‖κ‖ * σ.toWithClassMap.frameMass u E) :
+    orbitMap (G := G) (σ := σ) q x = frameMap (G := G) (σ := σ) q u := by
+  have hκ' : (‖κ‖ : ℝ) ≠ 0 := norm_ne_zero_iff.2 hκ
+  simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
+    PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
+  have hl : ‖κ / (‖κ‖ : ℂ)‖ = 1 := by
+    rw [norm_div, Complex.norm_real, norm_norm, div_self hκ']
+  refine _root_.Prod.ext (funext fun E => mul_div_mul_left _ _ hκ') ?_
+  dsimp only
+  symm
+  rw [← hrot _ hl]
+  congr 1
+  funext γ
+  have hκ'' : ((‖κ‖ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hκ'
+  push_cast
+  field_simp
+
+omit [TopologicalSpace Y] in
 /-- **The open disc is the orbit**: the normalized points of `x • σ`, `x ∈ G̃L⁺₂(ℝ)`, are the
 frame points of the open disc, when `q` forgets rotations. -/
 theorem range_orbitMap_eq (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ => l * W γ) = q W) :
@@ -341,23 +366,10 @@ theorem range_orbitMap_eq (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ 
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    obtain ⟨u, hu, κ, hκ, hZ, hM⟩ := exists_frame_of_gltilde σ x
-    have hκ' : (‖κ‖ : ℝ) ≠ 0 := norm_ne_zero_iff.2 hκ
-    refine ⟨u, mem_ball_zero_iff.2 hu, ?_⟩
-    simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
-      PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
-    have hl : ‖κ / (‖κ‖ : ℂ)‖ = 1 := by
-      rw [norm_div, Complex.norm_real, norm_norm, div_self hκ']
-    refine _root_.Prod.ext (funext fun E => (mul_div_mul_left _ _ hκ').symm) ?_
-    dsimp only
-    rw [← hrot _ hl]
-    congr 1
-    funext γ
-    have hκ'' : ((‖κ‖ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hκ'
-    push_cast
-    field_simp
+    obtain ⟨u, hu, κ, hκ, -, hZ, hM⟩ := exists_frame_of_gltilde σ x
+    exact ⟨u, mem_ball_zero_iff.2 hu, (orbitMap_eq_frameMap q hrot hκ hZ hM).symm⟩
   · rintro ⟨u, hu, rfl⟩
-    obtain ⟨x, hZ, hM⟩ := exists_gltilde_of_frame σ (mem_ball_zero_iff.1 hu)
+    obtain ⟨x, -, hZ, hM⟩ := exists_gltilde_of_frame σ (mem_ball_zero_iff.1 hu)
     refine ⟨x, ?_⟩
     simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
       PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
