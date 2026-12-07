@@ -190,7 +190,7 @@ variable (S : ShortComplex C) [Mono S.f] (A' : Subobject S.X₁) (B' : Subobject
 def IsSubobjectLift (U : Subobject S.X₂) : Prop :=
   U ⊓ Subobject.mk S.f = (Subobject.map S.f).obj A' ∧ («exists» S.g).obj U = B'
 
-/-- The map `A → p⁻¹(B')`, with `p⁻¹(B')` the pullback of `S.g` along `B'.arrow`. -/
+/-- The map `A → p⁻¹(B')`, with `p⁻¹(B')` the pullback of `S.g` along the inclusion of `B'`. -/
 noncomputable def toSubobjectLiftPullback : S.X₁ ⟶ pullback S.g B'.arrow :=
   pullback.lift S.f 0 (by rw [S.zero, Limits.zero_comp])
 
