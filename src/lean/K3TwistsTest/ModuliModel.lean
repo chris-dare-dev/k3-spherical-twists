@@ -4,6 +4,7 @@ Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.DiscreteValuation.ElementaryModification
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNorm.Calibrated
+import K3Twists.AlgebraicGeometry.Moduli.Semistable.FiniteHeart
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
 
 /-!
@@ -15,6 +16,9 @@ import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
 * `CalibratedRealization`: the realization by the classes, `ofCharge`, exists for every stability
   condition; its stable norm is `|Z|`.
 * `SemistableModuliInterface`: the trivial interface, in which the existence theorem holds.
+* `KingModuliInterface`: on every category with finite biproducts and a dimension vector, the
+  points of the quotient are the isomorphism classes of polystable objects themselves
+  (`kingModel`).
 
 Built by `lake test`.
 -/
@@ -53,5 +57,22 @@ example (σ : PreStabilityCondition.WithClassMap C cl) (w : Λ) :
 
 example : (SemistableModuliInterface.trivial ℕ ℤ).ExistenceStatement :=
   SemistableModuliInterface.existenceStatement_trivial ℕ ℤ
+
+/-- The model of `KingModuliInterface`: every predicate is true, and the points of the quotient
+and the closed points of the stack are the isomorphism classes of the polystable objects. -/
+def kingModel {M : Type} [Category.{0} M] [Preadditive M] [HasFiniteBiproducts M] (ι : Type)
+    [Fintype ι] (dim : M → ι → ℕ) : KingModuliInterface.{0} M ι dim where
+  Stack := (ι → ℕ) × (ι → ℤ)
+  Space := (ι → ℕ) × (ι → ℤ)
+  stack d θ := (d, θ)
+  space d θ := (d, θ)
+  IsGoodModuliSpace _ _ := True
+  IsProjective _ := True
+  Point p := IsoClasses (kingPolystable dim (fun i => (p.2 i : ℝ)) p.1)
+  ClosedPoint p := IsoClasses (kingPolystable dim (fun i => (p.2 i : ℝ)) p.1)
+  isGoodModuliSpace _ _ _ := trivial
+  isProjective _ _ := trivial
+  pointEquiv _ _ _ := Equiv.refl _
+  closedPointEquiv _ _ _ := Equiv.refl _
 
 end CategoryTheory.Triangulated.ModuliModel
