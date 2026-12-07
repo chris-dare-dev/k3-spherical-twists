@@ -563,7 +563,8 @@ finiteness in a fibre from (T), (R), (F) (`StableNormGraphHypotheses.FibreCriter
 of the superlevel sets from it (`StableNormGraphHypotheses.SuperlevelCriterion`), finiteness of
 rigid objects of bounded mass up to shift (`StabilitySpaceHypotheses.FiniteRigidUpToShift`), and,
 for non-empty moduli, the closedness of semistable classes
-(`StabilitySpaceHypotheses.SemistableClassClosed`). `ProjectiveK3Hypotheses` has no instance from
+(`StabilitySpaceHypotheses.SemistableClassClosed`, which `semistableClassClosed` proves when the
+norm on classes has finite balls). `ProjectiveK3Hypotheses` has no instance from
 real objects (Mathlib has no derived category of a K3 surface) and no consistency model (its
 fields ask for nonzero spherical objects, which the degenerate models of the other interfaces do
 not have). [K3TwistsTest/StableNormGraphModel.lean](K3TwistsTest/StableNormGraphModel.lean)
@@ -1593,6 +1594,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `Analysis/Complex/Sector.lean` | sectors, the projection onto a ray, the sector budget | `Complex` |
 | `Analysis/Complex/PhaseGap.lean` | a ray determines its phase modulo two; the phase gap of finitely many charges at finitely many phases | `Complex` |
 | `Topology/Order/Selection.lean` | the selection lemma in increment form | root |
+| `Topology/Compactification/GraphClosure.lean` | the closure of the image of `(Ψ, n ∘ Ψ)`, for `n` continuous on the closure of the image of `Ψ`, is the graph of `n` over it; the projection is a homeomorphism, and `(Ψ, n ∘ Ψ)` is an embedding onto the part over the image of `Ψ` when `Ψ` is one | `Topology` |
 | `Topology/Compactification/SuperlevelEmbedding.lean` | a continuous injective map to a Hausdorff space with compact superlevel sets of a positive function is an open embedding into the closure of its image, onto the locus where the function is positive | `Topology` |
 | `Topology/MetricSpace/FourPoint.lean` | Gromov's four-point inequality on a function, Lemma 1 on equally spaced points, Theorem A for a left-invariant pseudometric on a group, the converse on a cyclic group | `Gromov` |
 | `Combinatorics/SimpleGraph/TreeMetric.lean` | paths in a tree through the graph distance: crossing an edge, concatenation, unique geodesic points, medians; lines, their convexity, nearest vertices | `SimpleGraph` |
@@ -1782,9 +1784,11 @@ Added here, for the tower algorithm, in the same namespaces:
 | `Triangulated/StabilityCondition/Mass/TwistLadderExt.lean` | the part of a twist power below a cut; `TwistLadderExtHypotheses`; the Ext groups read from two twist ladders |
 | `Triangulated/StabilityCondition/Mass/InnerTwist.lean` | the exact mass increment of an inner twist power: one ladder with zero loss |
 | `Triangulated/StabilityCondition/Mass/ContactLadder.lean` | `ContactLadderHypotheses`: the full meridian of a curve sheaf on a curvilinear scheme; the increment `4q` and its reading by the frozen flags |
+| `Triangulated/StabilityCondition/SemistableClass.lean` | carrying a nonzero semistable object of a given class is a closed condition on the space when the norm on classes has finite balls; a class semistable on a dense set is semistable everywhere |
 | `Triangulated/StabilityCondition/StabilitySpace.lean` | `StabilitySpaceHypotheses`: covering, metric bound, support, action, subadditivity; equivariant mass, the path layer, σ-independent growth |
 | `Triangulated/StabilityCondition/K3Type/Basic.lean` | families of K3 type (positive planes of rows, stable classes in `C⁺ ∪ Δ`, every class of `C⁺ ∪ Δ` semistable); the stable norm is the gauge `N_{Z_σ}` (namespace `K3Type`) |
 | `Triangulated/StabilityCondition/K3Type/Continuity.lean` | forms of signature `(2, ρ)` with discrete roots; a lower bound `κ‖·‖` for the modulus of `W` on `C⁺` and the roots when the rows of `W` span a positive definite plane; continuity of `W ↦ N_W` (uniform on compact sets) at maps with positive semidefinite rows, and `N_W` is a norm exactly on the period domain (namespace `K3Type`) |
+| `Triangulated/StabilityCondition/K3Type/Graph.lean` | on a component of K3 type the stable-norm graph is the graph of `(p, W) ↦ N_W` over the period graph, the projection is a homeomorphism, the seminorm is a norm exactly over the period domain, and embeddings lift (namespace `K3Type`) |
 | `Triangulated/StabilityCondition/K3Type/Examples.lean` | primitive decomposition in a free abelian group of finite rank; the inputs from the literature for K3 surfaces, twisted K3 surfaces, Kuznetsov components and abelian surfaces, and the proofs that they give K3 type (namespace `K3Type`) |
 | `Triangulated/StabilityCondition/Compactification/FiniteFibre.lean` | finitely many points of bounded generator mass in a fibre of the central charge map from transitivity, a connected graph of rigid objects and faithfulness; compactness of the superlevel sets; the compactification (namespace `FiniteFibre`) |
 | `Triangulated/StabilityCondition/StableNormGraph.lean` | `StableNormGraphHypotheses`: the quotient by `ℂ`, the normalized co-ordinates `(p, W, ν)` and the least value `c` of `ν`; the compactification theorem from injectivity and compact superlevel sets; split generators, conditions (T), (R), (F) and the finiteness criteria as named statements |
