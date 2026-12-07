@@ -248,7 +248,8 @@ structure RealizationHypotheses (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulate
   mem_extensionClosure (X : HC) :
     (ObjectProperty.extensionClosure fun Y ↦ ∃ i, Y = ιC.obj (S i)) (ιC.obj X)
   /-- The window condition: bijective on `Hom` and `Ext¹`, injective on `Ext²`, surjective on
-  `Ext⁻¹` between vertex simples. -/
+  `Ext⁻¹` between vertex simples. It holds when the dg algebra of the simples is formal
+  (Davison, *Purity and 2-Calabi–Yau categories*, Corollary 4.9). -/
   window (i j : I) : F.IsExtWindow 0 1 (ιC.obj (S i)) (ιC.obj (S j))
   /-- The functor on hearts. -/
   G : HC ⥤ HD

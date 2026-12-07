@@ -210,11 +210,12 @@ here; see the module docstring. -/
 structure CartanDescentHypotheses (Q : ι → ℤ → C) (κ : ι → ℤ) (A : Matrix ι ι ℤ) : Prop where
   /-- `Hom(Y, Q b (κ b + 1))` is finite dimensional for every object `Y`. In the application the
   category is a heart of `D^b(X)`, whose `Hom` spaces are finite dimensional because `X` is
-  smooth and projective. -/
+  smooth and projective (Serre's finiteness theorem: Hartshorne, *Algebraic geometry*,
+  Theorem III.5.2). -/
   finiteDimensional_hom : ∀ (Y : C) (b : ι), FiniteDimensional k (Y ⟶ Q b (κ b + 1))
   /-- `Ext¹(Q i j, Q b (κ b + 1))` is finite dimensional for `j ≤ κ i`. In the application
   `Ext¹` in a heart of `D^b(X)` is `Hom(-, -[1])` in `D^b(X)`, finite dimensional because `X` is
-  smooth and projective. -/
+  smooth and projective (Hartshorne, *Algebraic geometry*, Theorem III.5.2). -/
   finiteDimensional_ext : ∀ (i : ι) (j : ℤ) (b : ι), j ≤ κ i →
     FiniteDimensional k (Ext.{w} (Q i j) (Q b (κ b + 1)) 1)
   /-- **The embeddings** `Q i j ↪ Q i (κ i)` for `j ≤ κ i`. In the application a nonzero section
@@ -233,7 +234,9 @@ structure CartanDescentHypotheses (Q : ι → ℤ → C) (κ : ι → ℤ) (A : 
   for `j ≤ κ i`. In the application, with `A = (-Cᵢ·Cⱼ)`, Riemann–Roch on `X`
   (`χ(E, E') = -⟨v(E), v(E')⟩`) and Serre duality give equality: at `b = i` the degree gap
   `κᵢ + 1 - j ≥ 1` on `Cᵢ ≅ ℙ¹` kills `ext²` and `χ = 2`, since the normal bundle of `Cᵢ` is
-  `𝒪(-2)`; at `b ≠ i` there is no nonzero morphism, `ext² = 0`, and `χ = -Cᵢ·C_b`. -/
+  `𝒪(-2)`; at `b ≠ i` there is no nonzero morphism, `ext² = 0`, and `χ = -Cᵢ·C_b`
+  (Riemann–Roch and Serre duality on a K3 surface: Huybrechts, *Fourier–Mukai transforms in
+  algebraic geometry*, Chapter 10). -/
   cartan_le_hom_sub_ext : ∀ (i : ι) (j : ℤ) (b : ι), j ≤ κ i →
     A i b ≤ (finrank k (Q i j ⟶ Q b (κ b + 1)) : ℤ) - finrank k (Ext.{w} (Q i j) (Q b (κ b + 1)) 1)
 
