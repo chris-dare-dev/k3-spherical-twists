@@ -1449,6 +1449,7 @@ Mathlib or into derived-alg-geo-lean keeps its path below the library root.
 | `AlgebraicGeometry/Surface/K3/EllipticWithSection/WallMatrix.lean` | the wall matrix of the curve wall and of a wall of pairing two | `AlgebraicGeometry.K3` |
 | `Combinatorics/Quiver/FiniteTypeRoots.lean` | in finite (ADE) type a positive root that is not simple is a sum of two positive roots, `v = (v - eᵢ) + eᵢ` | `Quiver.exists_sub_stdRoot_of_isFiniteType` |
 | `Combinatorics/Quiver/TypeA/Roots.lean` | the Tits form of `A_n` and its positive roots, the intervals | `Quiver.TypeA` |
+| `Combinatorics/Quiver/WeylChambers.lean` | in finite (ADE) type the roots are finitely many, the Weyl group acts transitively on the chambers (a form vanishing on no root becomes positive on the simple roots after a word of reflections), and the roots of positive charge are the nonnegative combinations of the translated simple roots | `Quiver.IsFiniteType.finite_roots`, `Quiver.exists_stdWord_pos_of_isFiniteType`, `Quiver.pos_iff_isPositiveVector_of_stdWord_pos` |
 | `RingTheory/GradedAlgebra/Scaling.lean` | scaling a graded algebra by a character of the grading, and degree-preserving maps | `GradedAlgebra` |
 | `RingTheory/MvPowerSeries/LowerSet.lean` | agreement of coefficients on a lower set of exponents, locally finite products | `MvPowerSeries` |
 | `Combinatorics/DT/FramedMultiplier.lean` | the framed multiplier over any commutative ring: products, multiplicativity, coefficient inversion, framings | `MvPowerSeries.FramedMultiplier` |
