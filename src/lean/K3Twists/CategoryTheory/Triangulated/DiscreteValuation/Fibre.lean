@@ -105,11 +105,11 @@ structure DVRFibreHypotheses extends DVRFamilyHypotheses D Dκ where
   iPull : D ⥤ Dκ
   /-- The generic fibre `(-)_K`. -/
   gen : D ⥤ DK
-  [iPull_commShift : iPull.CommShift ℤ]
+  [iPullCommShift : iPull.CommShift ℤ]
   [iPull_isTriangulated : iPull.IsTriangulated]
-  [iStar_commShift : iStar.CommShift ℤ]
+  [iStarCommShift : iStar.CommShift ℤ]
   [iStar_isTriangulated : iStar.IsTriangulated]
-  [gen_commShift : gen.CommShift ℤ]
+  [genCommShift : gen.CommShift ℤ]
   [gen_isTriangulated : gen.IsTriangulated]
   /-- The adjunction `Li^* ⊣ i_*`. -/
   adj : iPull ⊣ iStar
@@ -163,8 +163,8 @@ namespace DVRFibreHypotheses
 
 variable {D Dκ DK} (H : DVRFibreHypotheses D Dκ DK)
 
-attribute [instance] iPull_commShift iPull_isTriangulated iStar_commShift iStar_isTriangulated
-  gen_commShift gen_isTriangulated Pκ_isAbelianSubcategory
+attribute [instance] iPullCommShift iPull_isTriangulated iStarCommShift iStar_isTriangulated
+  genCommShift gen_isTriangulated Pκ_isAbelianSubcategory
 
 /-- A short exact sequence of `𝒫_κ`, as a distinguished triangle with vertices in `𝒫_κ`. -/
 def IsShortExact {X₁ X₂ X₃ : Dκ} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) : Prop :=
