@@ -99,7 +99,7 @@ namespace Slicing
 
 /-- A vanishing cut composite `ιQ ≫ δ ≫ πU⟦1⟧` stays zero when `ιQ` is replaced by a map that
 factors through it and `πU` by a map killing the first map of the triangle of `πU`. -/
-private lemma cut_comp_eq_zero_of_factor {U Q U₁ U₂ U₂' Q₁ Q₁' : C} (δ : Q ⟶ U⟦(1 : ℤ)⟧)
+theorem cut_comp_eq_zero_of_factor {U Q U₁ U₂ U₂' Q₁ Q₁' : C} (δ : Q ⟶ U⟦(1 : ℤ)⟧)
     {ιU : U₁ ⟶ U} {πU : U ⟶ U₂} {εU : U₂ ⟶ U₁⟦(1 : ℤ)⟧}
     (hU : Triangle.mk ιU πU εU ∈ distTriang C) (πU' : U ⟶ U₂') (hπ : ιU ≫ πU' = 0)
     (ιQ : Q₁ ⟶ Q) (ιQ' : Q₁' ⟶ Q) (α : Q₁' ⟶ Q₁) (hα : α ≫ ιQ = ιQ')
