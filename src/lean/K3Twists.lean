@@ -216,9 +216,9 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassAdditivity
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.NodeTransport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.PhaseSemigroup
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SemistableClass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SphericalTriple
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SplitTower
-import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SemistableClass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StabilitySpace
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNormGraph
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Artin
