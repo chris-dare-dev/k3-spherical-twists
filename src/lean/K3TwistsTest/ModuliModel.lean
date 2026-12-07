@@ -18,7 +18,8 @@ import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
 * `SemistableModuliInterface`: the trivial interface, in which the existence theorem holds.
 * `KingModuliInterface`: on every category with finite biproducts and a dimension vector, the
   points of the quotient are the isomorphism classes of polystable objects themselves
-  (`kingModel`).
+  (`kingModel`), and the comparison of nested semistable loci has a unique morphism between any
+  two spaces (`kingComparisonModel`).
 
 Built by `lake test`.
 -/
@@ -74,5 +75,16 @@ def kingModel {M : Type} [Category.{0} M] [Preadditive M] [HasFiniteBiproducts M
   isProjective _ _ := trivial
   pointEquiv _ _ _ := Equiv.refl _
   closedPointEquiv _ _ _ := Equiv.refl _
+
+/-- The model of `KingModuliInterface.Comparison` over `kingModel`: a unique morphism between any
+two spaces, every predicate true. -/
+def kingComparisonModel {M : Type} [Category.{0} M] [Preadditive M] [HasFiniteBiproducts M]
+    (ι : Type) [Fintype ι] (dim : M → ι → ℕ) : (kingModel ι dim).Comparison where
+  Hom _ _ := PUnit
+  IsProjectiveHom _ := True
+  IsOpenImmersion _ _ := True
+  isOpenImmersion _ _ _ _ _ _ := trivial
+  hom _ _ _ _ _ _ := PUnit.unit
+  isProjectiveHom _ _ _ _ _ _ := trivial
 
 end CategoryTheory.Triangulated.ModuliModel

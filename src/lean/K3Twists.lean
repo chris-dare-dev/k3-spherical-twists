@@ -215,6 +215,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Closed
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.King
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Local
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.NearbyHeart
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.NodeTransport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.PhaseSemigroup
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SphericalTriple
