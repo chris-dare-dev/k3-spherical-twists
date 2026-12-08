@@ -259,7 +259,7 @@ theorem sq_classOf_marked (i : Mark) :
   exact K.twoCY.sq_classOf_eq_neg_two hS'
 
 /-- Two phases with the same ray of charges differ by an even integer. -/
-private theorem exists_int_of_exp_eq {φ ψ m r : ℝ} (hm : 0 < m) (hr : 0 < r)
+theorem exists_int_of_exp_eq {φ ψ m r : ℝ} (hm : 0 < m) (hr : 0 < r)
     (h : (m : ℂ) * Complex.exp ((Real.pi * φ : ℝ) * Complex.I) =
       (r : ℂ) * Complex.exp ((Real.pi * ψ : ℝ) * Complex.I)) :
     ∃ k : ℤ, ψ = φ + 2 * k := by

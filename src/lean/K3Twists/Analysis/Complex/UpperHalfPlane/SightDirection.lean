@@ -2,6 +2,8 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import K3Twists.Analysis.Complex.UpperHalfPlane.ProjectiveModel
 
 /-!
@@ -23,8 +25,11 @@ in the direction
   class with its cusp at a real `w`), so the argument of such a charge is `θ_z(w) + π/2`;
 * `sightDirection_eq_of_dist_add_dist_eq`: the direction depends only on the geodesic: a point
   `u ≠ z` on the geodesic segment from `z` to `w` has `θ_z(u) = θ_z(w)`;
+* `dist_add_dist_sightPath`, `hasDerivAt_sightPath_sightDirection`: the chart segment towards a
+  finite target is a hyperbolic geodesic whose initial derivative is a positive multiple of
+  `sightDirection`, also when the target is on the real boundary;
 * `sightDirection_of_re_eq`: straight up, `θ_z(w) = i` for `w` above `z` on its vertical line,
-  which is also the direction towards the cusp `∞`.
+  which is also the direction towards the cusp `∞` (`exists_verticalGeodesic_tangent`).
 
 The proof of the constancy along a geodesic uses the projective model of
 `K3Twists.Analysis.Complex.UpperHalfPlane.ProjectiveModel`: on its straight segments
@@ -180,5 +185,128 @@ theorem sightDirection_of_re_eq (z : ℍ) {w : ℂ} (hre : w.re = z.re) (him : z
     ring
   rw [sightDirection, div_norm_eq_of_eq_ofReal_mul hpos hc]
   simp
+
+/-! ### A parametrization and its initial tangent -/
+
+/-- The square of the imaginary part along the straight segment in the projective model.
+The last term is the difference between the chord of a parabola and the parabola itself. -/
+private def sightHeightSq (z : ℍ) (w : ℂ) (t : ℝ) : ℝ :=
+  (1 - t) * z.im ^ 2 + t * w.im ^ 2 + t * (1 - t) * (w.re - z.re) ^ 2
+
+/-- The geodesic from `z` towards a finite target `w`, parametrized affinely in the projective
+model. At a real boundary target only parameters strictly below one lie in the half-plane. -/
+def sightPath (z : ℍ) (w : ℂ) (t : ℝ) : ℂ :=
+  (↑(z.re + t * (w.re - z.re)) : ℂ) + ↑(Real.sqrt (sightHeightSq z w t)) * Complex.I
+
+@[simp] theorem sightPath_zero (z : ℍ) (w : ℂ) : sightPath z w 0 = z := by
+  apply Complex.ext <;> simp [sightPath, sightHeightSq, Real.sqrt_sq z.im_pos.le]
+
+@[simp] theorem sightPath_one (z : ℍ) {w : ℂ} (hw : 0 ≤ w.im) : sightPath z w 1 = w := by
+  apply Complex.ext <;> simp [sightPath, sightHeightSq, Real.sqrt_sq hw]
+
+/-- The path is continuous up to the target, including a finite cusp. -/
+theorem continuous_sightPath (z : ℍ) (w : ℂ) : Continuous (sightPath z w) := by
+  unfold sightPath sightHeightSq
+  fun_prop
+
+private theorem sightHeightSq_nonneg (z : ℍ) (w : ℂ) {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
+    0 ≤ sightHeightSq z w t := by
+  obtain ⟨ht₀, ht₁⟩ := ht
+  have h₁ := sub_nonneg.2 ht₁
+  unfold sightHeightSq
+  positivity
+
+/-- Before its endpoint, the chart segment lies in the open upper half-plane. -/
+theorem sightPath_im_pos (z : ℍ) (w : ℂ) {t : ℝ} (ht : t ∈ Set.Ico 0 1) :
+    0 < (sightPath z w t).im := by
+  obtain ⟨ht₀, ht₁⟩ := ht
+  have h₁ := sub_pos.2 ht₁
+  have hz := z.im_pos
+  simp [sightPath]
+  unfold sightHeightSq
+  positivity
+
+private theorem projectiveModel_sightPath {z u : ℍ} {w : ℂ} {t : ℝ}
+    (ht : t ∈ Set.Icc 0 1) (hu : (u : ℂ) = sightPath z w t) :
+    projectiveModel u = (1 - t) • projectiveModel z + t • (w.re, w.re ^ 2 + w.im ^ 2) := by
+  have hre := congrArg Complex.re hu
+  have him := congrArg Complex.im hu
+  simp [sightPath] at hre him
+  ext
+  · simp [projectiveModel, hre]
+    ring
+  · simp [projectiveModel, hre, him, Real.sq_sqrt (sightHeightSq_nonneg z w ht)]
+    unfold sightHeightSq
+    ring
+
+/-- Any two successive points on the path are in metric order from the base point, including
+paths aimed at a boundary cusp. For an interior target one can take `t = 1` and `v = w`. -/
+theorem dist_add_dist_sightPath {z u v : ℍ} {w : ℂ} {s t : ℝ}
+    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1)
+    (hu : (u : ℂ) = sightPath z w s) (hv : (v : ℂ) = sightPath z w t) :
+    dist z u + dist u v = dist z v := by
+  have ht₀ := hs.trans hst
+  rcases ht₀.eq_or_lt with heq | htpos
+  · have hs₀ : s = 0 := by linarith
+    have hu₀ : u = z := by simpa [hs₀] using hu
+    simp [hu₀]
+  apply dist_add_dist_eq_iff.2
+  refine ⟨1 - s / t, s / t, sub_nonneg.2 ((div_le_one htpos).2 hst),
+    div_nonneg hs ht₀, by ring, ?_⟩
+  rw [projectiveModel_sightPath ⟨ht₀, ht⟩ hv, projectiveModel_sightPath ⟨hs, hst.trans ht⟩ hu]
+  ext <;> simp <;> field_simp <;> ring
+
+/-- The initial derivative of the chart segment as a complex vector. -/
+theorem hasDerivAt_sightPath (z : ℍ) (w : ℂ) :
+    HasDerivAt (sightPath z w)
+      (Complex.I * (((z : ℂ) - w) * ((z : ℂ) - conj w)) / ↑(2 * z.im)) 0 := by
+  let a := w.re - z.re
+  have hd := hasDerivAt_id (𝕜 := ℝ) 0
+  have hx : HasDerivAt (fun t : ℝ => z.re + t * a) a 0 := by
+    simpa using (hd.mul_const a).const_add z.re
+  have hh : HasDerivAt (sightHeightSq z w) (-z.im ^ 2 + w.im ^ 2 + a ^ 2) 0 := by
+    unfold sightHeightSq
+    simpa [a] using!
+      (((hd.const_sub 1).mul_const (z.im ^ 2)).add (hd.mul_const (w.im ^ 2))).add
+        ((hd.mul (hd.const_sub 1)).mul_const (a ^ 2))
+  have hy := hh.sqrt (by simp [sightHeightSq, z.im_ne_zero])
+  have h : HasDerivAt (sightPath z w) _ 0 := hx.ofReal_comp.add (hy.ofReal_comp.mul_const Complex.I)
+  convert h using 1
+  unfold a
+  simp only [sightHeightSq, sub_zero, one_mul, zero_mul, add_zero, Real.sqrt_sq z.im_pos.le]
+  push_cast
+  have him : (z.im : ℂ) ≠ 0 := by exact_mod_cast z.im_ne_zero
+  field_simp
+  apply Complex.ext <;> simp [sq] <;> ring
+
+/-- For every distinct target in the closed half-plane, the initial velocity is a positive
+multiple of its unit sight direction. -/
+theorem hasDerivAt_sightPath_sightDirection (z : ℍ) {w : ℂ} (hw : 0 ≤ w.im) (hne : w ≠ z) :
+    ∃ speed : ℝ, 0 < speed ∧ HasDerivAt (sightPath z w) (↑speed * sightDirection z w) 0 := by
+  let A := ((z : ℂ) - w) * ((z : ℂ) - conj w)
+  have hA : A ≠ 0 := by
+    apply mul_ne_zero (sub_ne_zero.2 hne.symm)
+    intro heq
+    have h := congrArg Complex.im (sub_eq_zero.1 heq)
+    simp only [coe_im, conj_im] at h
+    linarith [z.im_pos]
+  refine ⟨‖A‖ / (2 * z.im), div_pos (norm_pos_iff.2 hA) (by linarith [z.im_pos]), ?_⟩
+  have heq : -A = (‖A‖ : ℂ) * (Complex.I * sightDirection z w) := neg_sub_mul_sub_conj_eq z hw
+  convert hasDerivAt_sightPath z w using 1
+  change ↑(‖A‖ / (2 * z.im)) * sightDirection z w = Complex.I * A / ↑(2 * z.im)
+  rw [ofReal_div, div_mul_eq_mul_div]
+  congr 1
+  linear_combination Complex.I * heq + (‖A‖ : ℂ) * sightDirection z w * I_sq
+
+/-- At the infinite cusp the unit sight direction is `i`: the isometric vertical geodesic
+through `z` tends to unbounded height and has velocity `Im(z) i` there. -/
+theorem exists_verticalGeodesic_tangent (z : ℍ) :
+    ∃ γ : ℝ → ℍ, Isometry γ ∧ γ (Real.log z.im) = z ∧
+      Filter.Tendsto (fun t => (γ t).im) Filter.atTop Filter.atTop ∧
+      HasDerivAt (fun t => (γ t : ℂ)) (↑z.im * Complex.I) (Real.log z.im) := by
+  refine ⟨fun t => ⟨⟨z.re, Real.exp t⟩, Real.exp_pos t⟩, isometry_vertical_line z.re,
+    ext_re_im rfl (Real.exp_log z.im_pos), Real.tendsto_exp_atTop, ?_⟩
+  simpa only [coe_mk, mk_eq_add_mul_I, Real.exp_log z.im_pos] using
+    (((Real.hasDerivAt_exp (Real.log z.im)).ofReal_comp.mul_const Complex.I).const_add (z.re : ℂ))
 
 end UpperHalfPlane

@@ -8,6 +8,7 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # The charge estimates for a smooth rational curve and at a node
@@ -33,7 +34,10 @@ objects are analysed.
 * `abs_charge_gt_third_of_rank_ne_zero`: at the node, for the period `e^{β + i t H}` with
   `β·H = 0` and `(tH)² > 8/3`, a class `(r, D, s)` of square at least `-2` with `r ≠ 0` and real
   charge has `(D - rβ)² ≤ 0` (Hodge index), hence a charge of the sign of `r` and of absolute
-  value greater than `1/3`.
+  value greater than `1/3`;
+* `charge_le_neg_third_of_rank_zero`: at the node, in rank zero, a class `(0, aC₁ + bC₂, s)` of
+  square at least `-2` with negative charge `(a + b)/3 - s` has charge at most `-1/3`, with
+  equality exactly at the classes of `𝒪_Θ` and of `𝒪_{C_i}(-1)[1]`.
 
 ## Tags
 
@@ -141,5 +145,42 @@ theorem abs_charge_gt_third_of_rank_ne_zero {r : ℤ} (hr : r ≠ 0) {a v2 X Z :
       (by linarith : (0 : ℝ) < |(r : ℝ)|)
     linarith
   linarith
+
+/-- **The rank-zero charges at the node.** Let `C₁, C₂` be smooth rational curves meeting
+transversally at one point, so that `aC₁ + bC₂` has square `-2(a² - ab + b²)`, and let
+`β·C₁ = β·C₂ = 1/3`, as for `β = -Θ/3` with `Θ = C₁ + C₂`. A class `(0, aC₁ + bC₂, s)` has charge
+`Z₀ = (a + b)/3 - s` at the period `e^{β + i t H}` when `C₁·H = C₂·H = 0`. If its square is at least
+`-2` and its charge is negative, the charge is at most `-1/3`, with equality exactly at
+`(a, b, s) = (1, 1, 1)`, the class of `𝒪_Θ`, and at `(-1, 0, 0)` and `(0, -1, 0)`, the classes of
+`𝒪_{C₁}(-1)[1]` and `𝒪_{C₂}(-1)[1]`. That every class of rank zero orthogonal to `H` with square at
+least `-2` is of this form is Riemann–Roch on the surface and is not part of this lemma. -/
+theorem charge_le_neg_third_of_rank_zero {a b s : ℤ} (hsq : -2 ≤ -2 * (a ^ 2 - a * b + b ^ 2))
+    (hneg : ((a + b : ℤ) : ℝ) / 3 - s < 0) :
+    ((a + b : ℤ) : ℝ) / 3 - s ≤ -1 / 3 ∧
+      (((a + b : ℤ) : ℝ) / 3 - s = -1 / 3 ↔
+        (a, b, s) = (1, 1, 1) ∨ (a, b, s) = (-1, 0, 0) ∨ (a, b, s) = (0, -1, 0)) := by
+  have hlt : a + b < 3 * s := by
+    have : ((a + b : ℤ) : ℝ) < 3 * s := by linarith
+    exact_mod_cast this
+  refine ⟨?_, ?_⟩
+  · have : ((a + b + 1 : ℤ) : ℝ) ≤ 3 * s := by exact_mod_cast hlt
+    push_cast at this ⊢
+    linarith
+  · have heq : ((a + b : ℤ) : ℝ) / 3 - s = -1 / 3 ↔ a + b + 1 = 3 * s := by
+      constructor
+      · intro h
+        have : ((a + b + 1 : ℤ) : ℝ) = ((3 * s : ℤ) : ℝ) := by push_cast at h ⊢; linarith
+        exact_mod_cast this
+      · intro h
+        have : ((a + b + 1 : ℤ) : ℝ) = ((3 * s : ℤ) : ℝ) := by rw [h]
+        push_cast at this ⊢
+        linarith
+    rw [heq]
+    have hab : a ^ 2 - a * b + b ^ 2 ≤ 1 := by linarith
+    have ha : -1 ≤ a ∧ a ≤ 1 := by constructor <;> nlinarith [sq_nonneg (a - 2 * b)]
+    have hb : -1 ≤ b ∧ b ≤ 1 := by constructor <;> nlinarith [sq_nonneg (b - 2 * a)]
+    obtain ⟨ha1, ha2⟩ := ha
+    obtain ⟨hb1, hb2⟩ := hb
+    interval_cases a <;> interval_cases b <;> simp at hab ⊢ <;> omega
 
 end AlgebraicGeometry.K3.RationalCurveCharge
