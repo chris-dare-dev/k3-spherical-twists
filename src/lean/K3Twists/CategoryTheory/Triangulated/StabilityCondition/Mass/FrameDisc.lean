@@ -34,7 +34,11 @@ absolute values `|W(γ)|` (the quotient by `U(1)` is one). Then `u ↦ (p_u, q W
   (`image_closedBall_eq_closure_range_orbitMap`);
 * on the boundary circle `‖u‖ = 1`, with `2θ = arg u`, gives the directional profile
   `p_u(E) = ν_θ(E)/ν_θ(G)` and `|W_u(γ)| = |Re(e^{-iθ} Z(γ))|/ν_θ(G)`
-  (`framePoint_fst_of_norm_eq_one`, `norm_framePoint_snd_of_norm_eq_one`).
+  (`framePoint_fst_of_norm_eq_one`, `norm_framePoint_snd_of_norm_eq_one`);
+* for countable `Λ`, off a countable subset of the boundary circle (the `u` for which `R_u` kills
+  a nonzero charge, `countable_setOf_frameRoot_charge_eq_zero`) every nonzero object has positive
+  limiting mass `p_u(E) > 0` (`exists_countable_framePoint_pos`), since a nonzero object has a
+  semistable factor of nonzero charge (`massBy_pos`).
 
 The bound on masses along the orbit is a hypothesis of the theorems which need it: it is the
 comparison of masses with those of a split generator, which this library does not prove.
@@ -403,6 +407,56 @@ theorem isClosedEmbedding_frameMap_norm :
       (frameMap (G := G) (σ := σ) fun W γ => ‖W γ‖)) :=
   isClosedEmbedding_frameMap hspan hmass _ (continuous_pi fun γ => (continuous_apply γ).norm)
     fun _ _ h γ => congrFun h γ
+
+/-! ### Positive limiting masses off a countable set -/
+
+omit [IsTriangulated C] in
+/-- **A mass for a seminorm positive on the nonzero charges is positive on nonzero objects**: a
+nonzero object has a nonzero semistable factor, whose charge is nonzero. -/
+theorem massBy_pos {p : Seminorm ℝ ℂ} (hp : ∀ γ : Λ, σ.Z γ ≠ 0 → 0 < p (σ.Z γ)) {E : C}
+    (hE : ¬IsZero E) : 0 < σ.toWithClassMap.massBy p E := by
+  obtain ⟨F⟩ := σ.slicing.hn_exists E
+  obtain ⟨i, hi⟩ := F.exists_nonzero_factor C hE
+  have hZ : σ.charge (F.factor i) ≠ 0 := by
+    obtain ⟨m, hm, hZ⟩ := σ.compat (F.φ i) (F.factor i) (F.semistable i) hi
+    rw [hZ]
+    exact mul_ne_zero (Complex.ofReal_ne_zero.2 hm.ne') (Complex.exp_ne_zero _)
+  rw [σ.toWithClassMap.massBy_eq_sum p F]
+  exact (hp _ hZ).trans_le
+    (Finset.single_le_sum (f := fun j => p (σ.charge (F.factor j)))
+      (fun j _ => apply_nonneg p _) (Finset.mem_univ i))
+
+omit [IsTriangulated C] in
+/-- **The boundary points which kill a nonzero charge are countable.** For countable `Λ`, the
+`u` with `‖u‖ = 1` and `R_u Z(γ) = 0` for some `Z(γ) ≠ 0` form a countable set: with `2θ = arg u`,
+these are the unit linear forms `Re(e^{-iθ} ·)` whose kernel contains a nonzero charge. -/
+theorem countable_setOf_frameRoot_charge_eq_zero [Countable Λ] :
+    {u : ℂ | ‖u‖ = 1 ∧ ∃ γ : Λ, σ.Z γ ≠ 0 ∧ Complex.frameRoot u (σ.Z γ) = 0}.Countable :=
+  (Complex.countable_setOf_frameRoot_eq_zero (countable_range σ.Z)).mono <| by
+    rintro u ⟨hu, γ, hγ, h⟩
+    exact ⟨hu, _, ⟨γ, rfl⟩, hγ, h⟩
+
+omit [IsTriangulated C] in
+/-- **Off the countable set every nonzero object has positive mass `M_u`**: if `R_u` kills no
+nonzero charge then `M_u(E) > 0` for every nonzero `E`. -/
+theorem frameMass_pos_of_not_mem {u : ℂ}
+    (hu : u ∉ {u : ℂ | ‖u‖ = 1 ∧ ∃ γ : Λ, σ.Z γ ≠ 0 ∧ Complex.frameRoot u (σ.Z γ) = 0})
+    (hu1 : ‖u‖ = 1) {E : C} (hE : ¬IsZero E) : 0 < σ.toWithClassMap.frameMass u E :=
+  σ.massBy_pos (fun γ hγ => norm_pos_iff.2 fun h => hu ⟨hu1, γ, hγ, h⟩) hE
+
+include hspan hmass in
+/-- **The limiting masses of all nonzero objects are positive at all but countably many points of
+the boundary circle.** For countable `Λ` there is a countable set `S` such that, for `‖u‖ = 1`
+outside `S`, every nonzero object `E` has `p_u(E) = M_u(E)/M_u(G) > 0`, although `N_{W_u}`
+vanishes on a hyperplane on a component of K3 type
+(`StabilityCondition.WithClassMap.frameNormMap_snd_of_norm_eq_one`). Here `p_u(E)` is the limit
+of the normalized masses `m(E)/m(G)` along the orbit, by `image_closedBall_eq_closure`. -/
+theorem exists_countable_framePoint_pos [Countable Λ] :
+    ∃ S : Set ℂ, S.Countable ∧ ∀ u : ℂ, ‖u‖ = 1 → u ∉ S →
+      ∀ E : C, ¬IsZero E → 0 < (σ.toWithClassMap.framePoint G u).1 E :=
+  ⟨_, σ.countable_setOf_frameRoot_charge_eq_zero, fun _ hu1 hu _ hE =>
+    div_pos (σ.frameMass_pos_of_not_mem hu hu1 hE)
+      (frameMass_pos hspan hmass (mem_closedBall_zero_iff.2 hu1.le))⟩
 
 end StabilityCondition.WithClassMap
 

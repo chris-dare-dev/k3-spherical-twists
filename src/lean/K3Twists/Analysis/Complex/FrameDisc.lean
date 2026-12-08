@@ -32,7 +32,10 @@ The square root of `B_u` is explicit: with `t = √(1 - ‖u‖²)`, so that `de
 * **injectivity** (`Complex.eq_of_norm_frameRoot_div_eq`): `u` and a scale `m > 0` are determined
   by the values `‖R_u w‖/m` on an additively closed set spanning `ℂ`;
 * **the boundary circle** (`Complex.frameRoot_of_norm_eq_one`): for `‖u‖ = 1`,
-  `R_u w = e^{iθ} Re(e^{-iθ} w)` with `2θ = arg u`, the orthogonal projection onto a line.
+  `R_u w = e^{iθ} Re(e^{-iθ} w)` with `2θ = arg u`, the orthogonal projection onto a line; it kills
+  a nonzero `z` only for `u = -z²/‖z‖²` (`Complex.eq_neg_sq_div_of_frameRoot_eq_zero`), so the
+  boundary points killing a nonzero point of a countable set are countable
+  (`Complex.countable_setOf_frameRoot_eq_zero`).
 -/
 
 noncomputable section
@@ -307,5 +310,37 @@ theorem norm_frameRoot_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) (w : ℂ) :
     ‖frameRoot u w‖ = |(exp (-((arg u / 2 : ℝ) * I)) * w).re| := by
   rw [frameRoot_of_norm_eq_one hu, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_real,
     Real.norm_eq_abs]
+
+/-- **On the boundary circle `R_u` kills one direction.** If `‖u‖ = 1` and `R_u z = 0` with
+`z ≠ 0`, then `u = -z² / ‖z‖²`. -/
+theorem eq_neg_sq_div_of_frameRoot_eq_zero {u z : ℂ} (hu : ‖u‖ = 1) (hz : z ≠ 0)
+    (h : frameRoot u z = 0) : u = -z ^ 2 / ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+  have h1 := norm_frameRoot_sq hu.le z
+  rw [h, norm_zero] at h1
+  set w := conj u * z ^ 2 with hw
+  have hnw : ‖w‖ = ‖z‖ ^ 2 := by rw [hw, norm_mul, RCLike.norm_conj, hu, one_mul, norm_pow]
+  have hre : w.re = -‖z‖ ^ 2 := by linarith
+  have him : w.im = 0 := by
+    have h2 := Complex.sq_norm w
+    rw [normSq_apply, hnw, hre] at h2
+    nlinarith
+  have hw' : w = -((‖z‖ ^ 2 : ℝ) : ℂ) :=
+    Complex.ext (by rw [hre, neg_re, ofReal_re]) (by rw [him, neg_im, ofReal_im, neg_zero])
+  have huu : u * conj u = 1 := by
+    rw [mul_conj, normSq_eq_norm_sq, hu]
+    simp
+  have hz2 : ((‖z‖ ^ 2 : ℝ) : ℂ) ≠ 0 :=
+    ofReal_ne_zero.2 (pow_pos (norm_pos_iff.2 hz) 2).ne'
+  rw [eq_div_iff hz2]
+  calc u * ((‖z‖ ^ 2 : ℝ) : ℂ) = -(u * w) := by rw [hw']; ring
+    _ = -z ^ 2 := by rw [hw, ← mul_assoc, huu, one_mul]
+
+/-- **The points of the boundary circle at which `R_u` kills a nonzero point of a countable set
+form a countable set.** -/
+theorem countable_setOf_frameRoot_eq_zero {S : Set ℂ} (hS : S.Countable) :
+    {u : ℂ | ‖u‖ = 1 ∧ ∃ z ∈ S, z ≠ 0 ∧ frameRoot u z = 0}.Countable := by
+  refine (hS.image fun z : ℂ => -z ^ 2 / ((‖z‖ ^ 2 : ℝ) : ℂ)).mono ?_
+  rintro u ⟨hu, z, hzS, hz, h⟩
+  exact ⟨z, hzS, (eq_neg_sq_div_of_frameRoot_eq_zero hu hz h).symm⟩
 
 end Complex

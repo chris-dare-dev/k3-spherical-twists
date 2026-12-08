@@ -10,7 +10,8 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.FrameDisc
 
 Let `σ` be a stability condition with central charge `Z = Z_V ∘ ι`, where `ι : Λ → V` maps the
 classes to a real vector space with a form `B` of K3 type and the rows of `Z_V` span a positive
-definite plane (the theorems which need less assume positive semidefinite rows). On the frame disc of `σ` (`Mass/FrameDisc.lean`) the normalized charge is
+definite plane (the theorems which need less assume positive semidefinite rows). On the frame
+disc of `σ` (`Mass/FrameDisc.lean`) the normalized charge is
 `W_u = R_u ∘ Z_V / M_u(G)` (`K3Type.frameCharge`), and on a component of K3 type the stable norm
 at a point of the orbit is the gauge `N_{W_u}` (`K3Type.stableNorm_eq_gauge`). This file proves:
 
@@ -18,9 +19,11 @@ at a point of the orbit is the gauge `N_{W_u}` (`K3Type.stableNorm_eq_gauge`). T
   plane for `‖u‖ < 1` (`isPositiveSemidefinite_frameCharge`, `isPositivePlane_frameCharge`), so
   `u ↦ N_{W_u}` is continuous on the closed disc (`continuousOn_gaugeFun_frameCharge`);
 * on the boundary circle the rows span a line, so `N_{W_u}(v) = |Re(e^{-iθ} Z_V(v))| / M_u(G)`
-  with `2θ = arg u` (`gauge_frameCharge_of_norm_eq_one`), which vanishes on a hyperplane: `N_{W_u}`
-  is not a norm (`not_isNorm_frameCharge_of_norm_eq_one`), and the boundary circle lies in the
-  boundary of the stable-norm graph;
+  with `2θ = arg u` (`gauge_frameCharge_of_norm_eq_one`), which vanishes exactly on a hyperplane
+  when the rows of `Z_V` span a positive definite plane
+  (`exists_ker_gauge_frameCharge_of_norm_eq_one`): `N_{W_u}` is not a norm
+  (`not_isNorm_frameCharge_of_norm_eq_one`), and the boundary circle lies in the boundary of the
+  stable-norm graph;
 * adding the co-ordinate `N_{W_u}` to the frame map keeps it a closed embedding of the closed disc
   (`StabilityCondition.WithClassMap.isClosedEmbedding_frameNormMap`), whose image is the closure of
   the points `(p, q W, N_W)` of the orbit
@@ -214,6 +217,37 @@ theorem not_isNorm_frameCharge_of_norm_eq_one (hZ : IsPositiveSemidefinite B (Z 
   rintro ⟨hP, -⟩
   exact not_isPositivePlane F.nondeg (exp_ne_zero_pair _)
     (frameCharge_rows_of_norm_eq_one hu m) hP
+
+omit [FiniteDimensional ℝ V] in
+/-- **On the boundary circle `N_{W_u}` vanishes exactly on a hyperplane**: the kernel of the
+nonzero linear form `v ↦ Re(e^{-iθ} Z(v))`, `2θ = arg u`, when the rows of `Z` span a positive
+definite plane. -/
+theorem exists_ker_gauge_frameCharge_of_norm_eq_one (hZ : IsPositivePlane B (Z : V →ₗ[ℝ] ℂ))
+    {u : ℂ} (hu : ‖u‖ = 1) {m : ℝ} (hm : 0 < m) :
+    ∃ ℓ : V →ₗ[ℝ] ℝ, ℓ ≠ 0 ∧
+      ∀ v, gauge B Δ F.neg_mem F.exists_pos (frameCharge Z m u : V →ₗ[ℝ] ℂ) v = 0 ↔ ℓ v = 0 := by
+  set e := Complex.exp (-((Complex.arg u / 2 : ℝ) * Complex.I))
+  have hpsd : IsPositiveSemidefinite B (Z : V →ₗ[ℝ] ℂ) := by
+    obtain ⟨a, b, hab, hpos⟩ := hZ
+    refine ⟨a, b, hab, fun s t => ?_⟩
+    by_cases h : (s, t) = (0, 0)
+    · simp only [Prod.mk.injEq] at h
+      simp [h.1, h.2]
+    · exact (hpos s t h).le
+  refine ⟨Complex.reLm ∘ₗ LinearMap.mulLeft ℝ e ∘ₗ (Z : V →ₗ[ℝ] ℂ), fun h0 => ?_, fun v => ?_⟩
+  · have h : ∀ v, e.re * ((Z : V →ₗ[ℝ] ℂ) v).re + -e.im * ((Z : V →ₗ[ℝ] ℂ) v).im = 0 := by
+      intro v
+      have := LinearMap.congr_fun h0 v
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply,
+        Complex.reLm_coe, Complex.mul_re, LinearMap.zero_apply] at this
+      linarith
+    refine not_isPositivePlane F.nondeg (s := e.re) (t := -e.im) ?_ h hZ
+    intro hst
+    simp only [Prod.mk.injEq, neg_eq_zero] at hst
+    exact Complex.exp_ne_zero _ (Complex.ext hst.1 hst.2)
+  · rw [gauge_frameCharge_of_norm_eq_one F hpsd hu hm, div_eq_zero_iff, abs_eq_zero,
+      or_iff_left hm.ne']
+    simp [e]
 
 /-- `u ↦ W_u` is continuous where the scale is continuous. -/
 theorem continuousOn_frameCharge {m : ℂ → ℝ} {s : Set ℂ} (hm : ContinuousOn m s)
