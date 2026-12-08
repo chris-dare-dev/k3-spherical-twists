@@ -106,43 +106,46 @@ lemma finrank_shiftedHom_obj₂_le_add {T : Triangle C} (hT : T ∈ distTriang C
   change finrank k (T.obj₂ ⟶ E⟦j⟧) ≤ finrank k (T.obj₁ ⟶ E⟦j⟧) + finrank k (T.obj₃ ⟶ E⟦j⟧)
   omega
 
-variable [(CategoryTheory.shiftFunctor C (1 : ℤ)).Linear k]
-
-/-- `Hom(X, E⟦i⟧) ≃ Hom(X⟦1⟧, E⟦i + 1⟧)`, by the shift functor, which is `k`-linear by
+/-- `Hom(X, E⟦i⟧) ≃ Hom(X⟦a⟧, E⟦i + a⟧)`, by the shift functor, which is `k`-linear by
 hypothesis. -/
-def shiftedHomShiftOneEquiv (X : C) (i j : ℤ) (h : i + 1 = j) :
-    ShiftedHom X E i ≃ₗ[k] ShiftedHom (X⟦(1 : ℤ)⟧) E j :=
-  (LinearEquiv.ofBijective ((CategoryTheory.shiftFunctor C (1 : ℤ)).mapLinearMap k)
+def shiftedHomShiftEquiv (X : C) (a : ℤ) [(CategoryTheory.shiftFunctor C a).Linear k]
+    (i j : ℤ) (h : i + a = j) :
+    ShiftedHom X E i ≃ₗ[k] ShiftedHom (X⟦a⟧) E j :=
+  (LinearEquiv.ofBijective ((CategoryTheory.shiftFunctor C a).mapLinearMap k)
     ⟨Functor.map_injective _, Functor.map_surjective _⟩).trans
     (Linear.homCongr k (Iso.refl _)
-      ((CategoryTheory.shiftFunctorAdd' C i 1 j h).app E).symm)
+      ((CategoryTheory.shiftFunctorAdd' C i a j h).app E).symm)
 
 omit [HasZeroObject C] [Pretriangulated C] in
-lemma support_finrank_shiftedHom_shift_one_finite (X : C)
+lemma support_finrank_shiftedHom_shift_finite (X : C) (a : ℤ)
+    [(CategoryTheory.shiftFunctor C a).Linear k]
     (hX : (Function.support fun j : ℤ ↦ finrank k (ShiftedHom X E j)).Finite) :
-    (Function.support fun j : ℤ ↦ finrank k (ShiftedHom (X⟦(1 : ℤ)⟧) E j)).Finite := by
-  refine (hX.image (· + 1)).subset fun j hj => ⟨j - 1, ?_, by simp⟩
+    (Function.support fun j : ℤ ↦ finrank k (ShiftedHom (X⟦a⟧) E j)).Finite := by
+  refine (hX.image (· + a)).subset fun j hj => ⟨j - a, ?_, by simp⟩
   simp only [Function.mem_support] at hj ⊢
-  rwa [(shiftedHomShiftOneEquiv k E X (j - 1) j (by ring)).finrank_eq]
+  rwa [(shiftedHomShiftEquiv k E X a (j - a) j (by ring)).finrank_eq]
 
 omit [HasZeroObject C] [Pretriangulated C] in
-/-- The total dimension of `Hom^•(-, E)` does not change under the shift. -/
-lemma poincareOne_homDim_shift_one (X : C)
+/-- The total dimension of `Hom^•(-, E)` does not change under a shift. -/
+lemma poincareOne_homDim_shift (X : C) (a : ℤ) [(CategoryTheory.shiftFunctor C a).Linear k]
     (hX : (Function.support fun j : ℤ ↦ finrank k (ShiftedHom X E j)).Finite)
-    (hX' : (Function.support fun j : ℤ ↦ finrank k (ShiftedHom (X⟦(1 : ℤ)⟧) E j)).Finite) :
-    (homDim k (X⟦(1 : ℤ)⟧) E hX').poincareOne = (homDim k X E hX).poincareOne := by
-  rw [← TwistTowerAux.poincareOne_mapDomain_add_one (homDim k X E hX)]
-  congr 1
-  ext j
-  obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by ring⟩
-  rw [TwistTowerAux.mapDomain_add_one_apply, homDim_apply, homDim_apply]
-  exact (shiftedHomShiftOneEquiv k E X i (i + 1) rfl).finrank_eq.symm
+    (hX' : (Function.support fun j : ℤ ↦ finrank k (ShiftedHom (X⟦a⟧) E j)).Finite) :
+    (homDim k (X⟦a⟧) E hX').poincareOne = (homDim k X E hX).poincareOne := by
+  have hmap : homDim k (X⟦a⟧) E hX' = Finsupp.mapDomain (· + a) (homDim k X E hX) := by
+    ext j
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + a := ⟨j - a, by ring⟩
+    rw [Finsupp.mapDomain_apply_of_injective (add_left_injective a), homDim_apply, homDim_apply]
+    exact (shiftedHomShiftEquiv k E X a i (i + a) rfl).finrank_eq.symm
+  rw [hmap]
+  unfold Finsupp.poincareOne
+  rw [Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)]
 
 /-- **The contravariant bound.** In a distinguished triangle `T₁ → T₂ → T₃ → T₁⟦1⟧`, the total
 dimensions `c` of `Hom^•(-, E)` satisfy `|c(T₃) - c(T₂)| ≤ c(T₁)`. The bound
 `c(T₂) ≤ c(T₁) + c(T₃)` is exactness at the middle term; the bound `c(T₃) ≤ c(T₂) + c(T₁)` is the
 same on the rotated triangle, with `c(T₁⟦1⟧) = c(T₁)`. -/
-theorem abs_poincareOne_homDim_sub_le_contravariant {T : Triangle C}
+theorem abs_poincareOne_homDim_sub_le_contravariant
+    [(CategoryTheory.shiftFunctor C (1 : ℤ)).Linear k] {T : Triangle C}
     [∀ j : ℤ, FiniteDimensional k (ShiftedHom T.obj₁ E j)]
     [∀ j : ℤ, FiniteDimensional k (ShiftedHom T.obj₂ E j)]
     [∀ j : ℤ, FiniteDimensional k (ShiftedHom T.obj₃ E j)]
@@ -158,7 +161,7 @@ theorem abs_poincareOne_homDim_sub_le_contravariant {T : Triangle C}
     refine TwistTowerAux.poincareOne_le_of_le fun j => ?_
     simp only [Finsupp.add_apply, homDim_apply]
     exact finrank_shiftedHom_obj₂_le_add k E hT j inferInstance inferInstance inferInstance
-  have h₁' := support_finrank_shiftedHom_shift_one_finite k E T.obj₁ h₁
+  have h₁' := support_finrank_shiftedHom_shift_finite k E T.obj₁ 1 h₁
   have hB : (homDim k T.obj₃ E h₃).poincareOne ≤
       (homDim k T.obj₂ E h₂).poincareOne + (homDim k (T.obj₁⟦(1 : ℤ)⟧) E h₁').poincareOne := by
     rw [← Finsupp.poincareOne_add]
@@ -167,8 +170,8 @@ theorem abs_poincareOne_homDim_sub_le_contravariant {T : Triangle C}
     exact finrank_shiftedHom_obj₂_le_add k E (T := T.rotate) (rot_of_distTriang _ hT) j
       (inferInstanceAs (FiniteDimensional k (ShiftedHom T.obj₂ E j)))
       (inferInstanceAs (FiniteDimensional k (ShiftedHom T.obj₃ E j)))
-      (shiftedHomShiftOneEquiv k E T.obj₁ (j - 1) j (by ring)).finiteDimensional
-  rw [poincareOne_homDim_shift_one k E T.obj₁ h₁ h₁'] at hB
+      (shiftedHomShiftEquiv k E T.obj₁ 1 (j - 1) j (by ring)).finiteDimensional
+  rw [poincareOne_homDim_shift k E T.obj₁ 1 h₁ h₁'] at hB
   rw [abs_le]
   constructor <;> omega
 
