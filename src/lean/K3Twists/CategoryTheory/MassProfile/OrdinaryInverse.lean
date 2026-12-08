@@ -2,7 +2,9 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
+import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Sequences
+import K3Twists.Topology.Compactification.SuperlevelEmbedding
 import K3Twists.CategoryTheory.MassProfile.ClassInfimum
 
 /-!
@@ -53,7 +55,10 @@ order theory on profiles, with the upper semicontinuity `Profile.eventually_clas
 `OrdinaryMassMapData.isEmbedding_p_iff_classInf` give three equivalent forms of the question when
 the spherical objects are countable up to shift: the period is sequentially continuous along the
 masses; every point of the closure of the graph above `p_q` is `(p_q, W_q)`; and the three least
-masses are lower semicontinuous along sequences in the image.
+masses converge along sequences in the image. The four equivalent conditions in
+`OrdinaryMassMapData.tfae_ordinaryInverse` use the topology of the mass image itself.
+When they hold, `OrdinaryMassMapData.ordinaryMassCompactification` gives the compactification
+of a locally compact component by the ordinary masses.
 -/
 
 open Filter Topology Set Function
@@ -380,5 +385,104 @@ theorem isEmbedding_p_iff_classInf [Countable Obj] :
         (𝓝 (Profile.classInf D.𝒮 D.cl (D.p q) (D.b i))) := by
   rw [isEmbedding_p_iff]
   exact forall₂_congr fun x q => imp_congr_right fun hx => (tfae_of_tendsto hx).out 1 5
+
+variable (D)
+
+omit [T2Space P] in
+/-- The normalized period as a function on the image of the ordinary mass map. -/
+noncomputable def periodOnMassImage (m : range D.p) : P :=
+  D.W ((Equiv.ofInjective D.p D.injective_p).symm m)
+
+omit [T2Space P] in
+@[simp] theorem periodOnMassImage_apply (x : X) :
+    D.periodOnMassImage (rangeFactorization D.p x) = D.W x := by
+  simp [periodOnMassImage, rangeFactorization]
+
+omit [T2Space P] in
+private theorem continuous_iff_massSequences [Countable Obj] {Y : Type*} [TopologicalSpace Y]
+    (f : range D.p → Y) :
+    Continuous f ↔ ∀ (x : ℕ → X) (q : X), Tendsto (D.p ∘ x) atTop (𝓝 (D.p q)) →
+      Tendsto (fun n => f (rangeFactorization D.p (x n))) atTop
+        (𝓝 (f (rangeFactorization D.p q))) := by
+  rw [continuous_iff_seqContinuous]
+  constructor
+  · intro h x q hx
+    exact h (tendsto_subtype_rng.2 hx)
+  · intro h y m hy
+    obtain ⟨q, rfl⟩ := rangeFactorization_surjective m
+    choose x hx using fun n => rangeFactorization_surjective (y n)
+    have heq : y = fun n => rangeFactorization D.p (x n) := funext fun n => (hx n).symm
+    subst y
+    exact h x q (tendsto_subtype_rng.1 hy)
+
+/-- The embedding criterion in terms of the continuity of the period on the mass image. -/
+theorem isEmbedding_p_iff_continuous_periodOnMassImage [Countable Obj] :
+    IsEmbedding D.p ↔ Continuous D.periodOnMassImage := by
+  rw [isEmbedding_p_iff, D.continuous_iff_massSequences]
+  simp only [periodOnMassImage_apply]
+  exact forall₂_congr fun x q => imp_congr_right fun hx => (tfae_topology hx).out 1 3
+
+omit [T2Space P] in
+/-- The infimum over representatives of a root class is upper semicontinuous on the mass image. -/
+theorem upperSemicontinuous_classInf_massImage (i : Fin 3) :
+    UpperSemicontinuous (fun m : range D.p => Profile.classInf D.𝒮 D.cl m.1 (D.b i)) := by
+  rintro ⟨_, q, rfl⟩ a ha
+  obtain ⟨S, hS, -⟩ := D.exists_semistable q i
+  have h := Profile.eventually_classInf_lt
+    (continuous_subtype_val.tendsto (rangeFactorization D.p q))
+    (show (Profile.classFibre D.𝒮 D.cl (D.b i)).Nonempty from ⟨S, hS⟩) (tsub_pos_of_lt ha)
+  simpa only [rangeFactorization, add_tsub_cancel_of_le ha.le] using h
+
+/-- Lower semicontinuity of each of the three least masses on the mass image suffices for the
+ordinary mass map to be an embedding, and is necessary. -/
+theorem isEmbedding_p_iff_lowerSemicontinuous_classInf [Countable Obj] :
+    IsEmbedding D.p ↔ ∀ i, LowerSemicontinuous
+      (fun m : range D.p => Profile.classInf D.𝒮 D.cl m.1 (D.b i)) := by
+  rw [isEmbedding_p_iff_classInf]
+  constructor
+  · intro h i
+    exact ((D.continuous_iff_massSequences _).2 fun x q hx => h x q hx i).lowerSemicontinuous
+  · intro h x q hx i
+    have hcont := continuous_iff_lower_upperSemicontinuous.2
+      ⟨h i, D.upperSemicontinuous_classInf_massImage i⟩
+    exact (D.continuous_iff_massSequences _).1 hcont x q hx
+
+/-- **Four equivalent forms of the ordinary inverse question**. -/
+theorem tfae_ordinaryInverse [Countable Obj] [FirstCountableTopology P] :
+    [IsEmbedding D.p,
+      ∀ (q : X) (w : P), (D.p q, w) ∈ closure (range D.graph) → w = D.W q,
+      Continuous D.periodOnMassImage,
+      ∀ i, LowerSemicontinuous
+        (fun m : range D.p => Profile.classInf D.𝒮 D.cl m.1 (D.b i))].TFAE := by
+  tfae_have 1 ↔ 2 := isEmbedding_p_iff_fibre
+  tfae_have 1 ↔ 3 := D.isEmbedding_p_iff_continuous_periodOnMassImage
+  tfae_have 1 ↔ 4 := D.isEmbedding_p_iff_lowerSemicontinuous_classInf
+  tfae_finish
+
+omit [T2Space P] in
+/-- **Compactification by ordinary masses.** If the ordinary mass map embeds
+a locally compact component, its image is open and dense in its compact closure. -/
+theorem ordinaryMassCompactification [LocallyCompactSpace X] (hp : IsEmbedding D.p) :
+    IsCompact (closure (range D.p)) ∧ IsOpenEmbedding (closureCorestrict D.p) ∧
+      DenseRange (closureCorestrict D.p) := by
+  have hg := D.isCompact_closure_range_graph
+  have hcompact := hg.image continuous_fst
+  rw [image_closure_of_isCompact hg continuous_fst.continuousOn, ← range_comp] at hcompact
+  let f := closureCorestrict D.p
+  have hf : IsEmbedding f := hp.codRestrict _ _
+  have hd : DenseRange f :=
+    (denseRange_inclusion_iff (s := range D.p) subset_closure).2 (Subset.rfl) |>.comp
+      rangeFactorization_surjective.denseRange (continuous_inclusion subset_closure)
+  refine ⟨hcompact, ⟨hf, ?_⟩, hd⟩
+  apply isOpen_iff_mem_nhds.2
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
+  obtain ⟨U, hU, hUK⟩ := hf.isInducing.isOpen_iff.1 (isOpen_interior (s := K))
+  have hpre : f ⁻¹' U ⊆ K := hUK ▸ interior_subset
+  have hclosed := (hK.image hf.continuous).isClosed
+  have hsub : U ⊆ f '' K := (hd.subset_closure_image_preimage_of_isOpen hU).trans
+    (closure_minimal (image_mono hpre) hclosed)
+  have hxU : x ∈ f ⁻¹' U := hUK ▸ mem_interior_iff_mem_nhds.2 hxK
+  exact mem_of_superset (hU.mem_nhds hxU) (hsub.trans (image_subset_range _ _))
 
 end OrdinaryMassMapData
