@@ -189,14 +189,14 @@ theorem semistable_of_phaseClose (hη : σ.IsRadius φ m η)
     ((σ.imPhase_le_norm _ E).trans hEm)
 
 /-- The two ends of a distinguished triangle `U → B → Q` with `B ∈ P_σ(φ)`, `|Z_σ(B)| ≤ m`, `U`
-`τ`-semistable of phase `ψ₁` within `η` of `φ` and `Q` of `τ`-phases in `(φ - η, ψ₁)`, lie in
+`τ`-semistable of phase `ψ₁` within `η` of `φ` and `Q` of `τ`-phases less than `φ + η`, lie in
 `P_σ(φ)`: both have `σ`-phases within `2η` of `φ`, and `c(U) + c(Q) = c(B) ≤ m` with both terms
 non-negative. -/
 theorem semistable_of_triangle_of_phaseClose [IsTriangulated C] (hη : σ.IsRadius φ m η)
     (hclose : σ.slicing.PhaseClose τ.slicing η) {B U Q : C} {i : U ⟶ B} {p : B ⟶ Q}
     {δ : Q ⟶ U⟦(1 : ℤ)⟧} (hT : Triangle.mk i p δ ∈ distTriang C) (hB : σ.slicing.P φ B)
     (hBm : ‖σ.charge B‖ ≤ m) {ψ₁ : ℝ} (hUτ : τ.slicing.P ψ₁ U) (hψ₁ : |ψ₁ - φ| < η)
-    (hQτ : τ.slicing.ltProp C ψ₁ Q) : σ.slicing.P φ U ∧ σ.slicing.P φ Q := by
+    (hQτ : τ.slicing.ltProp C (φ + η) Q) : σ.slicing.P φ U ∧ σ.slicing.P φ Q := by
   obtain ⟨hη0, hη8, hgap⟩ := hη
   obtain ⟨hψl, hψr⟩ := abs_lt.mp hψ₁
   -- `σ`-phases of `Q`
@@ -208,9 +208,7 @@ theorem semistable_of_triangle_of_phaseClose [IsTriangulated C] (hη : σ.IsRadi
       τ.slicing.gtProp_shift_one (τ.slicing.gtProp_of_semistable C hUτ (by linarith))
     have hQgt : τ.slicing.gtProp C (φ - η) Q :=
       τ.slicing.gtProp_ext₂ (rot_of_distTriang _ hT) hBgt hU1
-    have hQlt : τ.slicing.ltProp C (φ + η) Q :=
-      τ.slicing.ltProp_mono C (by linarith : ψ₁ ≤ φ + η) _ hQτ
-    exact σ.abs_phi_sub_lt_of_mem_interval τ hclose hQ0 hQgt hQlt
+    exact σ.abs_phi_sub_lt_of_mem_interval τ hclose hQ0 hQgt hQτ
   have hUnear : ∀ hU0 : ¬IsZero U, |σ.slicing.phiPlus C U hU0 - φ| < 2 * η ∧
       |σ.slicing.phiMinus C U hU0 - φ| < 2 * η := fun hU0 =>
     σ.abs_phi_sub_lt_of_phaseClose τ hclose hUτ hU0 hψ₁
@@ -278,7 +276,8 @@ theorem semistable_iff_forall_imPhase_le [IsTriangulated C] (hη : σ.IsRadius �
       exact h
     -- both ends lie in `P_σ(φ)`
     obtain ⟨hXσ, hYσ⟩ :=
-      σ.semistable_of_triangle_of_phaseClose τ hη hclose hT hE hEm hXτ hψ₁ hY
+      σ.semistable_of_triangle_of_phaseClose τ hη hclose hT hE hEm hXτ hψ₁
+        (τ.slicing.ltProp_mono C (by linarith [abs_lt.mp hψ₁]) _ hY)
     -- comparing `X` with `E` both ways forces `E` to factor through `X`
     have h₁ := hsub hT hXσ hYσ
     obtain ⟨h₂, heq⟩ := σ.greedy_rule τ hη4 hclose hT hXτ hX0 hY hXσ
