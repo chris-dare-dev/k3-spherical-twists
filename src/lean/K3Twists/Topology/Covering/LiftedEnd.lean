@@ -167,7 +167,8 @@ theorem enters_equiv_iff (f : E ≃ₜ E') (g : X ≃ₜ X') (hfg : ∀ x, p' (f
 
 private theorem component_endpoints_eq {T : Type*} [TopologicalSpace T]
     (F : C(unitInterval, T)) : ConnectedComponents.mk (F 1) = ConnectedComponents.mk (F 0) :=
-  congrArg F.continuous.connectedComponentsMap (Subsingleton.elim _ _)
+  congrArg F.continuous.connectedComponentsMap
+    (Subsingleton.elim (ConnectedComponents.mk (1 : unitInterval)) (ConnectedComponents.mk 0))
 
 /-- If a homotopy compresses a neighbourhood into a smaller one while preserving the
 smaller neighbourhood, inclusion induces a bijection on the components of their preimages
@@ -199,7 +200,7 @@ theorem bijective_enlarge_of_homotopy (hp : IsCoveringMap p) (h : U ⊆ V)
         (hF t x').symm ▸ hU t (q x') x.property⟩,
         (continuous_subtype_val.comp
           (F.continuous.comp (continuous_id.prodMk continuous_const))).subtype_mk _⟩
-    have hstart : path 0 = x := Subtype.ext (congrArg Subtype.val (hF₀ x'))
+    have hstart : path 0 = x := Subtype.ext (congrArg (fun v : p ⁻¹' V => v.val) (hF₀ x'))
     exact (component_endpoints_eq path).trans (congrArg ConnectedComponents.mk hstart)
   · intro c
     obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c

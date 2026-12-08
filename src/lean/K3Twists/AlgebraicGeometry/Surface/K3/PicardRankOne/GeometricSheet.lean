@@ -71,7 +71,8 @@ theorem stabilizer_le_zpowers_of_meridian {G ι Mark : Type*} [Group G] [MulActi
   change g • P = P at hg
   have hc := hconj g
   rw [hg, hbase, eq_mul_inv_iff_mul_eq] at hc
-  obtain ⟨n, hn⟩ := (FreeGroup.commute_conj_basis_iff e 1 i).mp (by simpa [Commute, SemiconjBy] using hc)
+  obtain ⟨n, hn⟩ := (FreeGroup.commute_conj_basis_iff e 1 i).mp
+    (by simpa [Commute, SemiconjBy] using hc)
   exact ⟨n, by simpa using hn.symm⟩
 
 /-- A crossing word of distinct other cuts moves the target puncture. The input on the

@@ -58,7 +58,9 @@ theorem contractibleSpace_of_vertical_rays {H : ℝ} (hH : 0 < H)
   let h₂ : topMap.Homotopy (ContinuousMap.const S p) := {
     toFun := fun q ↦ ⟨shrink q.1 q.2, hshrink q.1 q.2⟩
     continuous_toFun := contShrink.subtype_mk _
-    map_zero_left z := by apply Subtype.ext; apply ext_re_im <;> simp [shrink, topMap, lift, add_comm]
+    map_zero_left z := by
+      apply Subtype.ext
+      apply ext_re_im <;> simp [shrink, topMap, lift, add_comm]
     map_one_left z := by apply Subtype.ext; apply ext_re_im <;> simp [shrink, p, pt] }
   exact (contractible_iff_id_nullhomotopic S).mpr ⟨p, ⟨h₁.trans h₂⟩⟩
 

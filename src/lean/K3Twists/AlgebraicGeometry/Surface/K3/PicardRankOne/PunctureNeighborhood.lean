@@ -144,6 +144,83 @@ theorem existsUnique_puncture_contains_slitSection {p : E → holeComplement d}
     (isPathConnected_slitPunctureRegion hδ hrank hr hisol).isConnected
     (slitPunctureRegion_subset hδ hrank) s hs
 
+/-- The inclusion of any two isolated punctured discs about the same root hole gives a
+bijection on all their marks. Radial compression into the smaller disc lifts on every
+sheet and stays inside the smaller disc at every time for points starting there. -/
+theorem bijective_enlarge_puncture {p : E → holeComplement d} (hp : IsCoveringMap p)
+    {s : ℝ} (hr : 0 < r) (hrs : r ≤ s)
+    (hisol : ∀ ε ≠ δ, Disjoint (ball (hole d δ.toReal) s) (rootCut d ε)) :
+    Function.Bijective (CoveringComponent.enlarge (p := p)
+      (punctureRegion_mono (h := hole d δ.toReal) hrs)) := by
+  let h := hole d δ.toReal
+  let V := punctureRegion (d := d) h s
+  let z (x : V) : ℂ := x.val.val
+  have cz : Continuous z := UpperHalfPlane.continuous_coe.comp
+    (continuous_subtype_val.comp continuous_subtype_val)
+  let m := h.im * Real.sinh r - dist (h : ℂ) (h.center r)
+  have hm : 0 < m := sub_pos.2 (dist_lt_iff_dist_coe_center_lt.1 ((dist_self h).trans_lt hr))
+  let k (x : V) := m / (m + dist (z x) h)
+  have denom (x : V) : 0 < m + dist (z x) h := add_pos_of_pos_of_nonneg hm dist_nonneg
+  have hk (x : V) : 0 < k x := div_pos hm (denom _)
+  have hk₁ (x : V) : k x ≤ 1 := (div_le_one (denom _)).2 (le_add_of_nonneg_right dist_nonneg)
+  have ck : Continuous k := continuous_const.div
+    (continuous_const.add (cz.dist continuous_const)) (fun x => (denom x).ne')
+  let a (t : unitInterval) (x : V) := 1 - t.val * (1 - k x)
+  have ha (t : unitInterval) (x : V) : 0 < a t x := by
+    dsimp [a]
+    nlinarith [mul_nonneg (sub_nonneg.2 t.property.2) (sub_nonneg.2 (hk₁ x)), hk x]
+  have ha₁ (t : unitInterval) (x : V) : a t x ≤ 1 :=
+    sub_le_self _ (mul_nonneg t.property.1 (sub_nonneg.2 (hk₁ x)))
+  let w (t : unitInterval) (x : V) := (h : ℂ) + a t x • (z x - h)
+  have cw : Continuous (fun tx : unitInterval × V => w tx.1 tx.2) := by
+    dsimp only [w, a]
+    fun_prop
+  have inBall {R : ℝ} (hR : 0 < R) (t : unitInterval) (x : V) (hx : x.val.val ∈ ball h R) :
+      dist (w t x) (h.center R) < h.im * Real.sinh R := by
+    have hh : (h : ℂ) ∈ ball ((h.center R) : ℂ) (h.im * Real.sinh R) :=
+      dist_lt_iff_dist_coe_center_lt.1 ((dist_self h).trans_lt hR)
+    have hpoint : z x ∈ ball ((h.center R) : ℂ) (h.im * Real.sinh R) :=
+      dist_lt_iff_dist_coe_center_lt.1 hx
+    have hv := (convex_ball ((h.center R) : ℂ) (h.im * Real.sinh R)) hh hpoint
+      (sub_nonneg.2 (ha₁ t x)) (ha t x).le (sub_add_cancel _ _)
+    rw [show w t x = (1 - a t x) • (h : ℂ) + a t x • z x by
+      simp only [w, sub_smul, one_smul, smul_sub]; abel]
+    exact hv
+  have hne (t : unitInterval) (x : V) : w t x ≠ h := by
+    intro he
+    have hsmul : a t x • (z x - h) = 0 := add_eq_left.mp he
+    have hzeq := sub_eq_zero.mp ((smul_eq_zero.mp hsmul).resolve_left (ha t x).ne')
+    exact x.property.2 (UpperHalfPlane.coe_injective hzeq)
+  let u (t : unitInterval) (x : V) : ℍ := ⟨w t x,
+    im_pos_of_dist_center_le (inBall (hr.trans_le hrs) t x x.property.1).le⟩
+  have hu (t : unitInterval) (x : V) : u t x ∈ ball h s \ {h} :=
+    ⟨dist_lt_iff_dist_coe_center_lt.2 (inBall (hr.trans_le hrs) t x x.property.1),
+      fun heq => hne t x (congrArg UpperHalfPlane.coe heq)⟩
+  let H : C(unitInterval × V, V) :=
+    ⟨fun tx => ⟨⟨u tx.1 tx.2, puncturedBall_subset_holeComplement hisol (hu _ _)⟩, hu _ _⟩,
+      ((isEmbedding_coe.continuous_iff.2 cw).subtype_mk _).subtype_mk _⟩
+  apply CoveringComponent.bijective_enlarge_of_homotopy hp _ H
+  · intro x
+    apply Subtype.ext
+    apply Subtype.ext
+    apply UpperHalfPlane.ext
+    simp [H, u, w, a, z]
+  · intro x
+    refine ⟨dist_lt_iff_dist_coe_center_lt.2 ?_, (hu 1 x).2⟩
+    have hshort : k x * dist (z x) h < m := by
+      rw [show k x * dist (z x) h = (m * dist (z x) h) / (m + dist (z x) h) by
+        dsimp [k]; ring]
+      apply (div_lt_iff₀ (denom x)).2
+      nlinarith [sq_pos_of_pos hm]
+    have hlen : dist (w 1 x) (h : ℂ) = k x * dist (z x) h := by
+      simp [w, a, dist_eq_norm, abs_of_pos (hk x)]
+    have htri := dist_triangle (w 1 x) (h : ℂ) (h.center r)
+    rw [hlen] at htri
+    dsimp only [m] at hshort
+    exact lt_of_le_of_lt htri (by linarith)
+  · intro t x hx
+    exact ⟨dist_lt_iff_dist_coe_center_lt.2 (inBall hr t x hx.1), (hu t x).2⟩
+
 /-- A fibre-transitive deck group acts transitively on all punctures above the same hole. -/
 theorem exists_deckPerm_eq_puncture {G : Type*} [Group G] [MulAction G E]
     [ContinuousConstSMul G E] {p : E → holeComplement d} (hp : IsCoveringMap p)

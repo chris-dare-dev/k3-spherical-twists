@@ -3,6 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibilityCorollaries
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibleSegment
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Rigid.StableSpherical
 
 /-!
@@ -101,10 +102,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Triangulated
 
 universe u v w
 
-/-- Existence of a stable object of a root class, of either sign, is equivalent to a clear
-segment to its hole. The categorical hypotheses identify representatives of the object classes
-with their slicing, Euler self-pairings and spherical predicate. -/
-theorem exists_stable_root_iff_segmentClear
+section Realization
+
+variable
     {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
     [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
     {k : Type w} [Field k] [IsAlgClosed k] [Linear k C] [∀ n : ℤ, (shiftFunctor C n).Linear k]
@@ -114,6 +114,13 @@ theorem exists_stable_root_iff_segmentClear
     (hstable : ∀ E, I.Stable σ E → τ.slicing.IsStable (I.phase σ E) (repr E))
     (hχ : ∀ E, euler k (repr E) (repr E) = -pairing I.d (I.cl E) (I.cl E))
     (hspherical : ∀ E, SerreFunctor.IsSphericalObject D 2 (repr E) → I.Spherical E)
+
+include eD τ repr hstable hχ hspherical
+
+/-- Existence of a stable object of a root class, of either sign, is equivalent to a clear
+segment to its hole. The categorical hypotheses identify representatives of the object classes
+with their slicing, Euler self-pairings and spherical predicate. -/
+theorem exists_stable_root_iff_segmentClear
     {δ : MukaiVector ℤ} (hδ : IsRoot I.d δ) :
     (∃ E, I.cl E = δ ∧ I.Stable σ E) ↔
       SegmentClear I.d (I.base σ) (if 0 < δ.r then δ else -δ) := by
@@ -129,5 +136,20 @@ theorem exists_stable_root_iff_segmentClear
     obtain ⟨ℓ, -, -, h⟩ := I.stable_objects_of_clear_root hδ hclear
     let E := (if 0 < δ.r then 0 else 1 : ℤ) +ᵥ I.sphere ℓ
     exact ⟨E, (h E).2 ⟨0, by rw [mul_zero, zero_vadd]⟩⟩
+
+/-- Over the same period, existence of a stable representative is equivalent to seeing one
+puncture in a covering of the actual punctured plane. This comparison uses the numerical
+segment in both spaces. -/
+theorem exists_stable_root_iff_visiblePuncture {E : Type*} [TopologicalSpace E]
+    {p : E → holeComplement I.d} (hp : IsCoveringMap p) (e : E)
+    (hbase : UpperHalfPlane.projectiveModel (p e).val = I.base σ)
+    {δ : MukaiVector ℤ} (hδ : IsRoot I.d δ) (hr : 0 < δ.r) {r : ℝ} (hradius : 0 < r) :
+    (∃ F, I.cl F = δ ∧ I.Stable σ F) ↔
+      ∃! c : Puncture p (hole I.d δ.toReal) r, VisiblePuncture e c := by
+  rw [existsUnique_visiblePuncture_iff_segmentClear hp I.d_pos e hδ hr hradius, hbase]
+  simpa [hr] using
+    I.exists_stable_root_iff_segmentClear eD τ repr hstable hχ hspherical hδ
+
+end Realization
 
 end AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses
