@@ -386,6 +386,7 @@ import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProduct
 import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProductKernel
 import K3Twists.GroupTheory.Quasimorphism
 import K3Twists.GroupTheory.Quasimorphism.Defect
+import K3Twists.LinearAlgebra.Basis.VectorSpace
 import K3Twists.LinearAlgebra.BilinearForm.Eichler
 import K3Twists.LinearAlgebra.BilinearForm.Gram
 import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
