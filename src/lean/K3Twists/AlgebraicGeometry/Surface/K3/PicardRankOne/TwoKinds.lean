@@ -24,12 +24,15 @@ file proves that the two kinds are distinct and describes the first:
   with its chart point on the line through the holes of `δ` and `δ'`, is zero;
 * `wallLine_toModel_ne_zero`, `slope_ne_of_ne`: so the geodesic through two holes ends at no
   cusp: neither at a finite cusp nor at `∞` (it is not vertical);
+* `eq_of_wallDet_eq_zero_of_cusp`: a geodesic through a cusp and a hole has no other hole;
 * `halfTurnChain_injective`, `infinite_setOf_wallLine_eq_zero`: the geodesic through two holes
   passes through infinitely many holes, those of the chain `v₀ = w`, `v₁ = u`,
   `v_{m+2} = g v_{m+1} - v_m`, `g = -⟨u, w⟩`, of half-turns;
 * `tendsto_toModel_halfTurnChain`: these holes accumulate at an end of the geodesic, the chart
   point of the real isotropic class `u - μ⁻¹w` on the parabola, `μ = (g + √(g² - 4))/2`;
-  exchanging `u` and `w` gives the other end.
+  exchanging `u` and `w` gives the other end. The two limits have different first coordinates
+  (`chainEnd_slope_ne_swap`) and exhaust the intersections of the wall line with the parabola
+  (`wallLine_on_parabola_iff`).
 
 The proof of the second item writes `|m|² f = X δ + Y δ'` with `m` the cross product of `δ` and
 `δ'`, integers `X`, `Y`, and applies the first; the first is the irrationality of
@@ -170,6 +173,16 @@ lemma ne_neg_of_r_pos {δ δ' : MukaiVector ℤ} (hr : 0 < δ.r) (hr' : 0 < δ'.
   have := congrArg MukaiVector.r h
   simp only [neg_r] at this
   linarith
+
+/-- The geodesic from an integral cusp through a hole contains no second hole. In homogeneous
+coordinates the cusp may have rank zero, so this includes the vertical geodesics from infinity. -/
+theorem eq_of_wallDet_eq_zero_of_cusp (hd : 0 < d) {f u w : MukaiVector ℤ}
+    (hf : IsIsotropic d f) (hf0 : f ≠ 0) (hu : IsRoot d u) (hw : IsRoot d w)
+    (hur : 0 < u.r) (hwr : 0 < w.r) (h : wallDet w f u = 0) : w = u := by
+  by_contra hne
+  apply hf0 (eq_zero_of_wallDet_eq_zero hd hu hw hne (ne_neg_of_r_pos hur hwr) hf ?_)
+  unfold wallDet at h ⊢
+  linear_combination h
 
 /-- **The geodesic through two holes ends at no finite cusp.** For distinct integral roots of
 positive rank and a nonzero integral isotropic class `f` of nonzero rank, the chart point of `f`
@@ -402,5 +415,110 @@ theorem tendsto_toModel_halfTurnChain (hd : 0 < d) {u w : MukaiVector ℤ} (hu :
   have h := hcont.tendsto.comp hlim
   simp only [Function.comp_def] at h
   exact h
+
+/-- The chains starting in opposite directions converge to different slopes. -/
+theorem chainEnd_slope_ne_swap (hd : 0 < d) {u w : MukaiVector ℤ} (hu : IsRoot d u)
+    (hw : IsRoot d w) (hur : 0 < u.r) (hwr : 0 < w.r) (hne : u ≠ w) :
+    (toModel d (chainEnd d u w)).1 ≠ (toModel d (chainEnd d w u)).1 := by
+  set g := -pairing d u w
+  have hg : (2 : ℝ) < g := by
+    have := three_le_neg_pairing hd hu hw hur hwr hne
+    exact_mod_cast (show (2 : ℤ) < g by omega)
+  set x := (Matrix.sl2Rate (g : ℝ))⁻¹
+  have hx : x < 1 := inv_lt_one_of_one_lt₀ (Matrix.one_lt_sl2Rate hg)
+  have hx0 : 0 < x := inv_pos.2 (Matrix.sl2Rate_pos hg.le)
+  have hx2 : 1 - x ^ 2 ≠ 0 := by nlinarith [mul_pos (sub_pos.mpr hx) (show 0 < 1 + x by linarith)]
+  have hs : (u.c : ℝ) * w.r - (w.c : ℝ) * u.r ≠ 0 := by
+    exact_mod_cast slope_ne_of_ne hd hu hw hur hwr hne.symm
+  intro heq
+  have h := (div_eq_div_iff (chainEnd_r_ne_zero hd hu hw hur hwr hne)
+    (chainEnd_r_ne_zero hd hw hu hwr hur hne.symm)).1 heq
+  simp only [chainEnd, pairing_comm d w u, sub_r, sub_c, smul_r, smul_c, toReal_r, toReal_c] at h
+  change ((u.c : ℝ) - x * w.c) * (w.r - x * u.r) =
+    (w.c - x * u.c) * (u.r - x * w.r) at h
+  apply mul_ne_zero hx2 hs
+  linear_combination h
+
+/-- The chart endpoint lies on the parabola at its intersection with the wall of the two holes. -/
+theorem chainEnd_mem_wall (hd : 0 < d) {u w : MukaiVector ℤ} (hu : IsRoot d u)
+    (hw : IsRoot d w) (hur : 0 < u.r) (hwr : 0 < w.r) (hne : u ≠ w) :
+    let p := toModel d (chainEnd d u w)
+    p.2 = p.1 ^ 2 ∧ wallLine d u.toReal w.toReal p = 0 := by
+  have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  have hr := chainEnd_r_ne_zero hd hu hw hur hwr hne
+  constructor
+  · apply sub_eq_zero.mp
+    rw [toModel_snd_sub_sq hd' hr, show pairing (d : ℝ) (chainEnd d u w) (chainEnd d u w) = 0
+      from isIsotropic_chainEnd hd hu hw hur hwr hne]
+    simp
+  · apply (mul_eq_zero.mp ?_).resolve_right hr
+    rw [wallLine_toModel_mul_r hd' hr]
+    simpa only [chainEnd, one_smul, neg_smul, sub_eq_add_neg] using
+      wallDet_smul_add_smul (1 : ℝ) (-(Matrix.sl2Rate (-pairing d u w : ℤ))⁻¹) u.toReal w.toReal
+
+/-- The two limits obtained by reversing the chain of half-turns are precisely the two ends of
+the geodesic, where its wall line meets the boundary parabola. -/
+theorem wallLine_on_parabola_iff (hd : 0 < d) {u w : MukaiVector ℤ} (hu : IsRoot d u)
+    (hw : IsRoot d w) (hur : 0 < u.r) (hwr : 0 < w.r) (hne : u ≠ w) (x : ℝ) :
+    wallLine d u.toReal w.toReal (x, x ^ 2) = 0 ↔
+      x = (toModel d (chainEnd d u w)).1 ∨ x = (toModel d (chainEnd d w u)).1 := by
+  set a := (toModel d (chainEnd d u w)).1
+  set b := (toModel d (chainEnd d w u)).1
+  have hab : a ≠ b := chainEnd_slope_ne_swap hd hu hw hur hwr hne
+  obtain ⟨ha, ha0⟩ := chainEnd_mem_wall hd hu hw hur hwr hne
+  obtain ⟨hb, hb0⟩ := chainEnd_mem_wall hd hw hu hwr hur hne.symm
+  have hpa : (a, a ^ 2) = toModel d (chainEnd d u w) := Prod.ext rfl ha.symm
+  have hpb : (b, b ^ 2) = toModel d (chainEnd d w u) := Prod.ext rfl hb.symm
+  have hA : wallLine d u.toReal w.toReal (a, a ^ 2) = 0 := hpa ▸ ha0
+  have hB : wallLine d u.toReal w.toReal (b, b ^ 2) = 0 := by
+    rw [hpb]
+    unfold wallLine at hb0 ⊢
+    linear_combination -hb0
+  refine ⟨fun hx => ?_, fun h => h.elim (fun e => e ▸ hA) (fun e => e ▸ hB)⟩
+  set A := (d : ℝ) * (u.toReal.c * w.toReal.r - w.toReal.c * u.toReal.r)
+  set B := u.toReal.r * w.toReal.s - w.toReal.r * u.toReal.s
+  set C := u.toReal.s * w.toReal.c - w.toReal.s * u.toReal.c
+  have hA0 : A ≠ 0 := mul_ne_zero (by exact_mod_cast hd.ne')
+    (by simp only [toReal_c, toReal_r]; exact_mod_cast slope_ne_of_ne hd hu hw hur hwr hne.symm)
+  change A * a ^ 2 + B * a + C = 0 at hA
+  change A * b ^ 2 + B * b + C = 0 at hB
+  change A * x ^ 2 + B * x + C = 0 at hx
+  have hs : A * (a + b) + B = 0 := by
+    apply (mul_eq_zero.mp ?_).resolve_left (sub_ne_zero.mpr hab)
+    linear_combination hA - hB
+  have : A * ((x - a) * (x - b)) = 0 := by
+    linear_combination hx - hA - (x - a) * hs
+  simpa [sub_eq_zero] using mul_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hA0)
+
+/-- Every end of the geodesic through two holes is the limit of a sequence of distinct holes of
+positive-rank roots on that geodesic. -/
+theorem exists_tendsto_holes_of_wallLine (hd : 0 < d) {u w : MukaiVector ℤ} (hu : IsRoot d u)
+    (hw : IsRoot d w) (hur : 0 < u.r) (hwr : 0 < w.r) (hne : u ≠ w) {x : ℝ}
+    (hx : wallLine d u.toReal w.toReal (x, x ^ 2) = 0) :
+    ∃ f : ℕ → MukaiVector ℤ, Function.Injective f ∧
+      (∀ n, IsRoot d (f n) ∧ 0 < (f n).r ∧ wallDet (f n) u w = 0) ∧
+      Tendsto (fun n => toModel d (f n).toReal) atTop (𝓝 (x, x ^ 2)) := by
+  have chain {v v' : MukaiVector ℤ} (hv : IsRoot d v) (hv' : IsRoot d v') (hr : 0 < v.r)
+      (hr' : 0 < v'.r) (hvv : v ≠ v') :
+      ∃ f : ℕ → MukaiVector ℤ, Function.Injective f ∧
+        (∀ n, IsRoot d (f n) ∧ 0 < (f n).r ∧ wallDet (f n) v v' = 0) ∧
+        Tendsto (fun n => toModel d (f n).toReal) atTop (𝓝 (toModel d (chainEnd d v v'))) := by
+    let g := -pairing d v v'
+    refine ⟨fun n => halfTurnChain g v v' (n + 1),
+      (halfTurnChain_injective hd hv hv' hr hr' hvv).comp Nat.succ_injective,
+      fun n => ⟨(halfTurnChain_isRoot hv hv' (neg_neg _).symm _).1,
+        r_pos_halfTurnChain hd hv hv' hr hr' _, wallDet_halfTurnChain _ _ _ _⟩,
+      tendsto_toModel_halfTurnChain hd hv hv' hr hr' hvv⟩
+  rcases (wallLine_on_parabola_iff hd hu hw hur hwr hne x).1 hx with rfl | rfl
+  · have hp := (chainEnd_mem_wall hd hu hw hur hwr hne).1
+    rw [← hp, Prod.mk.eta]
+    exact chain hu hw hur hwr hne
+  · have hp := (chainEnd_mem_wall hd hw hu hwr hur hne.symm).1
+    rw [← hp, Prod.mk.eta]
+    obtain ⟨f, hf, hroot, hlim⟩ := chain hw hu hwr hur hne.symm
+    refine ⟨f, hf, fun n => ⟨(hroot n).1, (hroot n).2.1, ?_⟩, hlim⟩
+    have hdet := (hroot n).2.2
+    unfold wallDet at hdet ⊢
+    linear_combination -hdet
 
 end AlgebraicGeometry.K3.PicardRankOne
