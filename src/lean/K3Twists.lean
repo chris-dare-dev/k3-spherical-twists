@@ -347,6 +347,7 @@ import K3Twists.Combinatorics.Quiver.Kronecker.RealRoots
 import K3Twists.Combinatorics.Quiver.Kronecker.RootDiscriminant
 import K3Twists.Combinatorics.Quiver.Kronecker.RootReflection
 import K3Twists.Combinatorics.Quiver.TypeA.Roots
+import K3Twists.Combinatorics.Quiver.WeylChambers
 import K3Twists.Combinatorics.SimpleGraph.FreeGroupCayley
 import K3Twists.Combinatorics.SimpleGraph.TreeLines
 import K3Twists.Combinatorics.SimpleGraph.TreeMetric
