@@ -79,6 +79,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StabilitySpace
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.HarderNarasimhan
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Tower
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Visibility
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Wall.MukaiDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallAlgorithm
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallStep
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallStep.RigidLayers
@@ -123,10 +124,12 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Dense
+import K3Twists.LinearAlgebra.Lattice.PlainCharge.Segment
 import K3Twists.LinearAlgebra.Matrix.Cartan.Determinant
 import K3Twists.LinearAlgebra.Matrix.SpecialLinearGroup.DeckRepresentation
 import K3Twists.Order.HarderNarasimhan
 import K3Twists.Order.HarderNarasimhan.Polytope
+import K3Twists.Order.HarderNarasimhan.Vertices
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Budget
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Ext
 import K3Twists.RepresentationTheory.Quiver.Kronecker.HarderNarasimhan
@@ -160,6 +163,10 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @AbelianMassClosureHypotheses.exists_homeomorph_closure_range_normalizedMass
 #guard_msgs (drop info) in #check @AbelianMassClosureHypotheses.range_chart
 #guard_msgs (drop info) in #check @AddMonoidHom.IsPlain
+#guard_msgs (drop info) in #check @AddMonoidHom.crossIm_add_smul
+#guard_msgs (drop info) in #check @AddMonoidHom.finite_setOf_crossIm_eq_zero
+#guard_msgs (drop info) in #check @AddMonoidHom.finite_setOf_exists_crossIm_eq_zero
+#guard_msgs (drop info) in #check @AddMonoidHom.finite_setOf_exists_crossIm_eq_zero_segment
 #guard_msgs (drop info) in #check @AddMonoidHom.isMeagre_not_isPlain_piCharge
 #guard_msgs (drop info) in #check @AddMonoidHom.isPlain_of_finrank_le_three
 #guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PairingTwoWallHypotheses.hn_P_of_phase_gt
@@ -331,7 +338,10 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.mono_homMk_of_distTriang
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.norm_charge_le_mass
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.not_classInf_eq_mul_norm_of_real
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.rigid_of_rigid_extension
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.rotatedChargeFunction
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.selfExtDim_eq_add_extDefect
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.selfExtDim_eq_add_iff
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.semistable_of_isPhaseGap
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.tendsto_inv_norm_mul_massBy_conjSeminorm
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.weightedCharge
@@ -351,6 +361,7 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.exists_evaluation_step
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.exists_gtProp_pullback
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.exists_iso_top
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.finrank_end_add_finrank_extTangent
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.isStable_iff_imPhase
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.lowerTilt_heartProp
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.Slicing.ltProp_of_leProp_of_hom_eq_zero
@@ -391,6 +402,7 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.WeylGalleryHypotheses.heartOf_eq_heartProp
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.WeylGalleryHypotheses.isSimpleIn_heartOf
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.exists_iso_biprod_of_phase_gap
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.extTangent
 #guard_msgs (drop info) in #check @CategoryTheory.Triangulated.sub_phase_le_one_of_indecomposable
 #guard_msgs (drop info) in #check @Complex.abs_orbitMass_sub_le
 #guard_msgs (drop info) in #check @Complex.convexOn_orbitMass
@@ -453,8 +465,12 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @Order.ChargeFunction.HNChain.convexHull_subset
 #guard_msgs (drop info) in #check @Order.ChargeFunction.HNChain.exists_exposed_succ
 #guard_msgs (drop info) in #check @Order.ChargeFunction.HNChain.weight_le
+#guard_msgs (drop info) in #check @Order.SlopeFunction.HNFiltration.eq_chain_of_rk_eq_of_deg_eq
 #guard_msgs (drop info) in #check @Order.SlopeFunction.HNFiltration.eq_of_weight_eq
 #guard_msgs (drop info) in #check @Order.SlopeFunction.HNFiltration.mem_range_chain_iff
+#guard_msgs (drop info) in #check @Order.SlopeFunction.exists_chain_of_exposed
+#guard_msgs (drop info) in #check @Order.SlopeFunction.exists_chain_of_exposed_convexHull
+#guard_msgs (drop info) in #check @Order.SlopeFunction.mem_range_of_exposed_convexHull
 #guard_msgs (drop info) in #check @Polynomial.exists_mul_map_conj_eq_sq
 #guard_msgs (drop info) in #check @Polynomial.im_eq_zero_or_eq_sq_of_mul_map_conj_eq_sq
 #guard_msgs (drop info) in #check @Profile.apply_equiv_eq_of_apply_eq_zero

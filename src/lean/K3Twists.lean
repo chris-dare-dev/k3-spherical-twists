@@ -280,6 +280,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequi
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Transport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Tower
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Visibility
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Wall.MukaiDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Wall.PointWall
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallAlgorithm
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallCrossing
@@ -459,6 +460,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.TreeRecovery
 import K3Twists.LinearAlgebra.Lattice.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Dense
+import K3Twists.LinearAlgebra.Lattice.PlainCharge.Segment
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedCoordinate
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedTowers
 import K3Twists.LinearAlgebra.Matrix.Cartan.Basic
@@ -501,6 +503,7 @@ import K3Twists.Order.HarderNarasimhan
 import K3Twists.Order.HarderNarasimhan.Destabilizer
 import K3Twists.Order.HarderNarasimhan.PairLattice
 import K3Twists.Order.HarderNarasimhan.Polytope
+import K3Twists.Order.HarderNarasimhan.Vertices
 import K3Twists.Order.IntervalClass
 import K3Twists.Order.IntervalClass.Splitting
 import K3Twists.Order.Squeeze
