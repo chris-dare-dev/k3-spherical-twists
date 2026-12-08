@@ -6,12 +6,14 @@ import K3Twists.Algebra.Category.ModuleCat.LinearDual.Basic
 import K3Twists.Algebra.Homology.DerivedCategory.AbelianHeart
 import K3Twists.Algebra.Module.Submodule.FlagLift
 import K3Twists.Algebra.PoincareParity
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Boundary.HomBounds
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Boundary.NormInterval
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Boundary.TwoTwists
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.ChamberBound
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Fibres
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Hypotheses
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Lattice
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.RankGap
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.SlopeFactors
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.FiniteHeart
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
@@ -315,6 +317,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNorm.Calibr
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNormGraph
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SuccessiveSplit
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Artin
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.FixedShift
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.HarderNarasimhan
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Quotient
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Transport
