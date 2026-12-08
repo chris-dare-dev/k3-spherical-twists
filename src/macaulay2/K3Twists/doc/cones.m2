@@ -144,6 +144,7 @@ doc ///
             in degree one. The maps commute with compatible changes of local frames.
             The returned keys are "curveSteps", "tailDivisor", "inclusion" and "projection".
         Example
+            needsPackage "Complexes";
             NS = markedDivisorLattice(QQ, {"C","F"}, matrix{{-2,1},{1,0}});
             v = (a,b) -> divisorClass(NS,{a,b});
             W = curveWallMark(v(1,2),v(1,0),{v(-1,0),4},{2,-1});
