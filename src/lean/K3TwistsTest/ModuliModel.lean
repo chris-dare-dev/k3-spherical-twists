@@ -6,6 +6,7 @@ import K3Twists.CategoryTheory.Triangulated.DiscreteValuation.ElementaryModifica
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNorm.Calibrated
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.FiniteHeart
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
+import K3Twists.AlgebraicGeometry.Moduli.Semistable.Valuative
 
 /-!
 # Consistency models for the structures of the moduli files
@@ -16,6 +17,8 @@ import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
 * `CalibratedRealization`: the realization by the classes, `ofCharge`, exists for every stability
   condition; its stable norm is `|Z|`.
 * `SemistableModuliInterface`: the trivial interface, in which the existence theorem holds.
+* `SemistableModuliInterface.TestStacks`: the trivial test stacks over it, one ring and one
+  morphism of each kind (`SemistableModuliInterface.TestStacks.trivial`).
 * `KingModuliInterface`: on every category with finite biproducts and a dimension vector, the
   points of the quotient are the isomorphism classes of polystable objects themselves
   (`kingModel`), and the comparison of nested semistable loci has a unique morphism between any
@@ -58,6 +61,9 @@ example (σ : PreStabilityCondition.WithClassMap C cl) (w : Λ) :
 
 example : (SemistableModuliInterface.trivial ℕ ℤ).ExistenceStatement :=
   SemistableModuliInterface.existenceStatement_trivial ℕ ℤ
+
+example : (SemistableModuliInterface.trivial ℕ ℤ).ExistenceStatement :=
+  SemistableModuliInterface.TestStacks.existenceStatement_trivial ℕ ℤ
 
 /-- The model of `KingModuliInterface`: every predicate is true, and the points of the quotient
 and the closed points of the stack are the isomorphism classes of the polystable objects. -/
