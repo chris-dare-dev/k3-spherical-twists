@@ -233,6 +233,7 @@ import K3Twists.CategoryTheory.Triangulated.SerreFunctor.TwoCalabiYau
 import K3Twists.CategoryTheory.Triangulated.Spherical.NoSummand
 import K3Twists.CategoryTheory.Triangulated.Spherical.RHomSummand
 import K3Twists.CategoryTheory.Triangulated.Spherical.ThickDevissage
+import K3Twists.CategoryTheory.Triangulated.Spherical.TwistPowerCone
 import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Functor
 import K3Twists.CategoryTheory.Triangulated.SphericalTwist.OneLetter
 import K3Twists.CategoryTheory.Triangulated.SphericalTwist.Realizes
@@ -576,6 +577,7 @@ import K3Twists.RepresentationTheory.Quiver.Kronecker.Radical
 import K3Twists.RepresentationTheory.Quiver.Kronecker.Reflection
 import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRep
 import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRepExtension
+import K3Twists.RepresentationTheory.Quiver.Kronecker.RigidRepPolygon
 import K3Twists.RepresentationTheory.Quiver.Kronecker.ShortExact
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TowerCore
 import K3Twists.RepresentationTheory.Quiver.Kronecker.TwoCopyExclusion
