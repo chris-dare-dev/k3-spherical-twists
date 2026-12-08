@@ -22,10 +22,11 @@ of the objects, their Harder–Narasimhan filtrations) is not asserted here.
   `(2, 1, 1)`, a point, and the bundle `M` of class `(2, -1, 1)`, with the moduli `√265/9`
   and `5√73/9`.
 * **Two words.** `T_S T_L⁻¹` and `T_S⁻¹ T_L⁻¹` (`S = 𝒪_X[1]`, `L = 𝒪_X(H)`) both send `v(𝒪_x)` to
-  `(1, -1, 1)`, and `v(L[1]) = 3 v(S) + v(M[2])`.
+  `(1, -1, 1)`, `v(L[1]) = 3 v(S) + v(M[2])`, and the two masses `(19 + 5√73)/9` and
+  `(47 + √265)/9`.
 * **The hole of `M`.** It is `(-1 + i)/2`; in the chart `(Re z, |z|²)`, in which geodesics are
   straight lines, the line from `z' = 1/2 + 4i/5` to it meets `Re z = 0` at `|z|² = 139/200 < 1`,
-  below the hole `i` of `𝒪_X`.
+  below the hole `i` of `𝒪_X`; at `z'` the charge of `𝒪_X(H)` is anticlockwise of that of `M[1]`.
 * **Four twists.** The classes `(10, 23, 53)`, `(2, 5, 13)`, `(13, 31, 74)` of three spherical
   bundles and the isotropic `(9, 21, 49)` are images under reflections; the word sends `v(𝒪_x)` to
   the isotropic class `(576, 1320, 3025)`; the classes of the listed factors in each of the four
@@ -84,6 +85,17 @@ theorem twoWords_sequence_class :
 /-- `M[2] = T_S(L[1])` on classes: the reflection of `v(L[1])` in `v(S)` is `v(M)`. -/
 theorem twoWords_M_class : BundleTile.reflectTriple 1 (-1, 0, -1) (-1, -1, -2) = (2, -1, 1) := by decide
 
+/-- The masses of the two images of `𝒪_x`: with factors `(M[2], 𝒪_x, S)` the mass is
+`(19 + 5√73)/9`, and with factors `(S[1]^{⊕3}, L[1], T_S⁻¹(𝒪_x))` it is `(47 + √265)/9`. -/
+theorem twoWords_masses :
+    ‖charge 1 ζ ⟨2, -1, 1⟩‖ + (‖charge 1 ζ MukaiVector.point‖ + ‖charge 1 ζ classS‖) =
+        (19 + 5 * Real.sqrt 73) / 9 ∧
+      3 * ‖charge 1 ζ classS‖ + ‖charge 1 ζ ⟨1, 1, 2⟩‖ +
+          ‖charge 1 ζ MukaiVector.point + charge 1 ζ classS‖ = (47 + Real.sqrt 265) / 9 := by
+  constructor
+  · rw [opening_mass_T, norm_charge_M]; ring
+  · rw [opening_norm_S, norm_charge_lineBundle_one, opening_mass_Tinv]; ring
+
 /-! ### The hole of `M` and the cut of `𝒪_X` -/
 
 /-- `(-1 + i)/2` is the hole of `M`: `Z` vanishes there on `(2, -1, 1)`. -/
@@ -104,6 +116,18 @@ theorem normSq_z' : normSq (1 / 2 + 4 / 5 * I) = 89 / 100 := by
 
 theorem normSq_hole_M : normSq ((-1 + I) / 2) = 1 / 2 := by
   rw [normSq_apply]; simp; norm_num
+
+/-- At `z' = 1/2 + 4i/5` the charges of `L = 𝒪_X(H)` and of `M[1]`, of class `(-2, 1, -1)`, both
+lie in the upper half-plane, and `Z(L)` is anticlockwise of `Z(M[1])`:
+`Re Z(M[1]) Im Z(L) - Im Z(M[1]) Re Z(L) = 366/125 > 0`. So the subobject `L` of `M[1]` from the
+twist triangle has the larger phase. -/
+theorem visible_phase_compare :
+    charge 1 (1 / 2 + 4 / 5 * I) ⟨1, 1, 2⟩ = -61 / 100 + 4 / 5 * I ∧
+      charge 1 (1 / 2 + 4 / 5 * I) ⟨-2, 1, -1⟩ = 61 / 50 + 16 / 5 * I ∧
+      (61 / 50 : ℝ) * (4 / 5) - 16 / 5 * (-61 / 100) = 366 / 125 := by
+  refine ⟨?_, ?_, by norm_num⟩ <;> simp only [charge]
+  · linear_combination (-16 / 25 : ℂ) * I_sq
+  · linear_combination (32 / 25 : ℂ) * I_sq
 
 /-! ### Four twists -/
 

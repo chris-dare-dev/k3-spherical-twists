@@ -130,6 +130,30 @@ theorem c_eq_zero_of_isIsotropic {d : ℤ} (hd : d ≠ 0) {v : MukaiVector ℤ}
   · exact absurd h (mul_ne_zero two_ne_zero hd)
   · exact mul_self_eq_zero.1 h
 
+/-- The primitive isotropic classes of rank zero are exactly the point class and its negative. -/
+theorem primitive_iff_eq_point_or_neg {d : ℤ} (hd : d ≠ 0) {v : MukaiVector ℤ}
+    (hv : IsIsotropic d v) (hr : v.r = 0) :
+    (∀ (n : ℤ) (u : MukaiVector ℤ), v = n • u → n = 1 ∨ n = -1) ↔
+      v = point ∨ v = -point := by
+  constructor
+  · intro hprim
+    have hc := c_eq_zero_of_isIsotropic hd hv hr
+    have h : v = v.s • point := MukaiVector.ext (by simp [point, hr]) (by simp [point, hc])
+      (by simp [point])
+    rcases hprim _ _ h with hs | hs
+    · left
+      simpa [hs] using h
+    · right
+      simpa [hs] using h
+  · intro h n u he
+    apply Int.isUnit_iff.mp
+    apply isUnit_of_dvd_one
+    have hs := congrArg MukaiVector.s he
+    rcases h with rfl | rfl
+    · exact ⟨u.s, by simpa [point] using hs⟩
+    · refine ⟨-u.s, ?_⟩
+      simpa [point] using congrArg Neg.neg hs
+
 end Holes
 
 /-! ### Sight lines -/
@@ -254,7 +278,78 @@ theorem realCollinear_iff_wallLine_eq_zero (hd : d ≠ 0) {p : ℝ × ℝ} (hp :
   have : 2 * d * Real.sqrt (p.2 - p.1 ^ 2) ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero hd) ha.ne'
   rw [mul_eq_zero, or_iff_right this]
 
-/-- **The wall line is a line.** If the three coefficients `cr' - c'r`, `rs' - r's`, `sc' - s'c`
+/-- The wall equation has no solution even in the full affine chart precisely for independent
+rank-zero classes. In this case its left-hand side is a nonzero constant. -/
+theorem forall_wallLine_ne_zero_iff (hd : d ≠ 0) (v w : MukaiVector ℝ) :
+    (∀ p, wallLine d v w p ≠ 0) ↔
+      v.r = 0 ∧ w.r = 0 ∧ v.s * w.c - w.s * v.c ≠ 0 := by
+  set A := v.c * w.r - w.c * v.r
+  set B := v.r * w.s - w.r * v.s
+  set C := v.s * w.c - w.s * v.c
+  constructor
+  · intro h
+    have hC : C ≠ 0 := by simpa [wallLine, C] using h (0, 0)
+    have hA : A = 0 := by
+      by_contra ha
+      apply h (0, -C / (d * A))
+      change d * A * (-C / (d * A)) + B * 0 + C = 0
+      field_simp
+      ring
+    have hB : B = 0 := by
+      by_contra hb
+      apply h (-C / B, 0)
+      change d * A * 0 + B * (-C / B) + C = 0
+      field_simp
+      ring
+    refine ⟨(mul_eq_zero.mp ?_).resolve_right hC, (mul_eq_zero.mp ?_).resolve_right hC, hC⟩
+    · dsimp [A, B, C] at *
+      linear_combination -v.s * hA - v.c * hB
+    · dsimp [A, B, C] at *
+      linear_combination -w.s * hA - w.c * hB
+  · rintro ⟨hv, hw, hC⟩ p
+    simpa [wallLine, hv, hw, C] using hC
+
+/-- The wall meets the open half-plane exactly when its vertical line exists, its equation is
+identically zero, or its nonvertical line cuts the parabola in two points. -/
+theorem exists_wallLine_eq_zero_in_chart_iff (d : ℝ) (v w : MukaiVector ℝ) :
+    (∃ p : ℝ × ℝ, p.1 ^ 2 < p.2 ∧ wallLine d v w p = 0) ↔
+      let A := d * (v.c * w.r - w.c * v.r)
+      let B := v.r * w.s - w.r * v.s
+      let C := v.s * w.c - w.s * v.c
+      if A = 0 then B ≠ 0 ∨ C = 0 else 4 * A * C < B ^ 2 := by
+  dsimp only
+  set A := d * (v.c * w.r - w.c * v.r)
+  set B := v.r * w.s - w.r * v.s
+  set C := v.s * w.c - w.s * v.c
+  change (∃ p : ℝ × ℝ, p.1 ^ 2 < p.2 ∧ A * p.2 + B * p.1 + C = 0) ↔ _
+  split_ifs with hA
+  · rw [hA]
+    rcases eq_or_ne B 0 with hB | hB
+    · simp only [hB, zero_mul, add_zero, zero_add, ne_self_iff_false, false_or]
+      exact ⟨fun ⟨_, _, h⟩ => h, fun hc => ⟨(0, 1), by norm_num, hc⟩⟩
+    · refine ⟨fun _ => Or.inl hB, fun _ => ?_⟩
+      refine ⟨(-C / B, (-C / B) ^ 2 + 1), by dsimp; linarith, ?_⟩
+      dsimp
+      field_simp
+      ring
+  · constructor
+    · rintro ⟨⟨u, t⟩, hp, h⟩
+      change u ^ 2 < t at hp
+      change A * t + B * u + C = 0 at h
+      have hpos := mul_pos (sq_pos_of_ne_zero hA) (sub_pos.mpr hp)
+      nlinarith [sq_nonneg (2 * A * u + B), show A * (A * t + B * u + C) = 0 by rw [h, mul_zero]]
+    · intro hdisc
+      set u := -B / (2 * A)
+      set t := -(B * u + C) / A
+      have hwall : A * t + B * u + C = 0 := by dsimp [t]; field_simp; ring
+      refine ⟨(u, t), ?_, hwall⟩
+      change u ^ 2 < t
+      apply (mul_lt_mul_iff_of_pos_left (sq_pos_of_ne_zero hA)).mp
+      have hu : 2 * A * u = -B := by dsimp [u]; field_simp
+      nlinarith [show A * (A * t + B * u + C) = 0 by rw [hwall, mul_zero],
+        show (2 * A * u + B) ^ 2 = 0 by rw [hu]; ring]
+
+/-- If the three coefficients `cr' - c'r`, `rs' - r's`, `sc' - s'c`
 vanish and `v ≠ 0`, then `w` is a multiple of `v`. -/
 theorem exists_eq_smul_of_wallLine_coeff_eq_zero {K : Type*} [Field K] {v w : MukaiVector K}
     (hv : v ≠ 0) (h1 : v.c * w.r - w.c * v.r = 0) (h2 : v.r * w.s - w.r * v.s = 0)

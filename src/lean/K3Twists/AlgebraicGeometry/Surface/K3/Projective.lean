@@ -2,6 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SemistableClass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.StableNormGraph
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
 import Mathlib.CategoryTheory.Idempotents.Basic
@@ -56,8 +57,9 @@ of this file and of `Compactification.lean` do not use them.
   finiteness criterion, with the powers `L^j`, `0 ≤ j ≤ n`, as the rigid objects;
 * `ProjectiveK3Hypotheses.exists_semistable`: **non-empty moduli at every stability condition**,
   in every phase of the ray of the charge, from the generic statement and the closedness of the
-  set where a class is semistable (`StabilitySpaceHypotheses.SemistableClassClosed`, a statement
-  of the general theory taken as a hypothesis);
+  set where a class is semistable (`StabilitySpaceHypotheses.SemistableClassClosed`, which
+  `StabilitySpaceHypotheses.semistableClassClosed` proves when the norm on classes has finite
+  balls);
 * `ProjectiveK3Hypotheses.sq_classOf_marked`: spherical objects have classes of square `-2`.
 
 ## Real objects
@@ -78,26 +80,6 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Set
 
 universe u v u'
-
-namespace CategoryTheory.Triangulated.StabilitySpaceHypotheses
-
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
-  [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
-  {Λ : Type u'} [AddCommGroup Λ] {v : K₀ C →+ Λ}
-  {Stab : Type*} [PseudoMetricSpace Stab] {Γ : Type*} [Group Γ] [MulAction Γ Stab]
-  (I : StabilitySpaceHypotheses C v Stab Γ)
-
-/-- `w` is the class of a nonzero semistable object at `σ`. -/
-def IsSemistableClass (σ : Stab) (w : Λ) : Prop :=
-  ∃ (φ : ℝ) (E : C), (I.cond σ).slicing.P φ E ∧ ¬IsZero E ∧ classOf C v E = w
-
-/-- **Semistable classes form a closed condition**: if `w` is the class of a semistable object
-at a dense set of points of the component, it is at every point. A statement of the general
-theory (it follows from the support property and the metric), taken as a hypothesis. -/
-def SemistableClassClosed : Prop :=
-  ∀ w : Λ, Dense {σ | I.IsSemistableClass σ w} → ∀ σ, I.IsSemistableClass σ w
-
-end CategoryTheory.Triangulated.StabilitySpaceHypotheses
 
 namespace AlgebraicGeometry.K3
 
@@ -277,7 +259,7 @@ theorem sq_classOf_marked (i : Mark) :
   exact K.twoCY.sq_classOf_eq_neg_two hS'
 
 /-- Two phases with the same ray of charges differ by an even integer. -/
-private theorem exists_int_of_exp_eq {φ ψ m r : ℝ} (hm : 0 < m) (hr : 0 < r)
+theorem exists_int_of_exp_eq {φ ψ m r : ℝ} (hm : 0 < m) (hr : 0 < r)
     (h : (m : ℂ) * Complex.exp ((Real.pi * φ : ℝ) * Complex.I) =
       (r : ℂ) * Complex.exp ((Real.pi * ψ : ℝ) * Complex.I)) :
     ∃ k : ℤ, ψ = φ + 2 * k := by
