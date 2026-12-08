@@ -241,6 +241,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.IntersectingWalls
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Basic
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Continuity
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Examples
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.FrameDisc
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Graph
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.CirclePoint
