@@ -36,6 +36,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.GrowingShift
 import K3Twists.AlgebraicGeometry.Surface.K3.HeightArithmetic
 import K3Twists.AlgebraicGeometry.Surface.K3.OrdinaryReturn
 import K3Twists.AlgebraicGeometry.Surface.K3.PairingTwoWall
+import K3Twists.AlgebraicGeometry.Surface.K3.PeriodCompactification
 import K3Twists.AlgebraicGeometry.Surface.K3.PeriodFormLimits
 import K3Twists.AlgebraicGeometry.Surface.K3.PhaseOrder
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.AnisotropicWall
@@ -50,12 +51,14 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Events
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HNTower
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HalfTurnIsometry
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HoleStabilizer
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.IdealPoint
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolume
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolumeDisc
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LetterObstruction
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LetterPath
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LineNorms
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LiuExample
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.OpeningPowers
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PeriodicWitness
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Persistence
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PhaseSemigroup
@@ -71,6 +74,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Tile
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TilesOnCover
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwistWords
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwoChambers
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwoChambersOnCover
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwoKinds
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Visibility
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.VisibilityCore
@@ -81,6 +85,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.WallMatrix
 import K3Twists.AlgebraicGeometry.Surface.K3.Projective
 import K3Twists.AlgebraicGeometry.Surface.K3.RationalCurveCharge
 import K3Twists.AlgebraicGeometry.Surface.K3.ShiftedCusp
+import K3Twists.AlgebraicGeometry.Surface.K3.StableNorm
 import K3Twists.Analysis.Complex.ClosedDisc
 import K3Twists.Analysis.Complex.ConformalShift
 import K3Twists.Analysis.Complex.ConjugateLinear
@@ -156,6 +161,7 @@ import K3Twists.CategoryTheory.MassProfile.Displacement
 import K3Twists.CategoryTheory.MassProfile.EscapingMass
 import K3Twists.CategoryTheory.MassProfile.EvenTwistClosure
 import K3Twists.CategoryTheory.MassProfile.FibreFunctor
+import K3Twists.CategoryTheory.MassProfile.HoleSegment
 import K3Twists.CategoryTheory.MassProfile.LargeVolume
 import K3Twists.CategoryTheory.MassProfile.LargeVolumeDisc
 import K3Twists.CategoryTheory.MassProfile.LargeVolumeDiscError
@@ -166,6 +172,7 @@ import K3Twists.CategoryTheory.MassProfile.OrdinaryInverse
 import K3Twists.CategoryTheory.MassProfile.ProjectiveJoin
 import K3Twists.CategoryTheory.MassProfile.SquareTests
 import K3Twists.CategoryTheory.MassProfile.StabilizedFiltration
+import K3Twists.CategoryTheory.MassProfile.TensorPowerMass
 import K3Twists.CategoryTheory.MassProfile.TwistInvariant
 import K3Twists.CategoryTheory.ObjectProperty.Coreflection
 import K3Twists.CategoryTheory.ObjectProperty.CoreflectionShift
@@ -190,9 +197,11 @@ import K3Twists.CategoryTheory.Triangulated.PostnikovTower
 import K3Twists.CategoryTheory.Triangulated.SerreClosure
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.IntegralPhaseGap
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.MukaiDefect
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.MukaiLemma
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.Objects
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.OneBend
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.OpenOrbit
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.PhaseGap
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.SerreFunctor.StableExt
@@ -220,6 +229,9 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.OneUni
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.PreStabilityCondition
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Foundation.StabilityCondition
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.HalfTurn
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Hole.Meridian
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Hole.Radial
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Hole.Segment
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.IntersectingWalls
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Basic
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.K3Type.Continuity
@@ -239,6 +251,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.HereditaryA2
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.InnerTwist
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.InteriorProfile
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.Parameter
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.PathFactorBound
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.PathVariation
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.QuadraticFamily
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.RadialLimit
@@ -254,11 +267,13 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistLadderE
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistLimit
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistLimitLowerBound
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistMassBound
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistPowers
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwistString
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Mass.TwoSlicings
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassAdditivity
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.MassDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Closed
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.FiniteCases
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.King
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.Local
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Moduli.NearbyHeart
@@ -267,6 +282,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.NodeTransport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.OneSphericalType
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Persistence
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.PhaseSemigroup
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Rigid.Determined
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Rigid.Finiteness
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Rigid.StableSpherical
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.SemistableClass
@@ -282,6 +298,7 @@ import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequi
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Symmetry.Autoequivalence.Slicing.Transport
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Tower
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Visibility
+import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Wall.MukaiDefect
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Wall.PointWall
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallAlgorithm
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallCrossing
@@ -349,6 +366,7 @@ import K3Twists.Combinatorics.Quiver.Kronecker.RealRoots
 import K3Twists.Combinatorics.Quiver.Kronecker.RootDiscriminant
 import K3Twists.Combinatorics.Quiver.Kronecker.RootReflection
 import K3Twists.Combinatorics.Quiver.TypeA.Roots
+import K3Twists.Combinatorics.Quiver.WeylChambers
 import K3Twists.Combinatorics.SimpleGraph.FreeGroupCayley
 import K3Twists.Combinatorics.SimpleGraph.TreeLines
 import K3Twists.Combinatorics.SimpleGraph.TreeMetric
@@ -387,10 +405,12 @@ import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProduct
 import K3Twists.GroupTheory.PresentedGroup.CyclicFreeProductKernel
 import K3Twists.GroupTheory.Quasimorphism
 import K3Twists.GroupTheory.Quasimorphism.Defect
+import K3Twists.LinearAlgebra.Basis.VectorSpace
 import K3Twists.LinearAlgebra.BilinearForm.Eichler
 import K3Twists.LinearAlgebra.BilinearForm.Gram
 import K3Twists.LinearAlgebra.BilinearForm.Hyperbolic
 import K3Twists.LinearAlgebra.BilinearForm.NullCone
+import K3Twists.LinearAlgebra.BilinearForm.ObtuseIndependent
 import K3Twists.LinearAlgebra.BilinearForm.Reflection
 import K3Twists.LinearAlgebra.BilinearForm.ReflectionGrowth
 import K3Twists.LinearAlgebra.Dimension.ExactSequenceDefect
@@ -450,17 +470,21 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.PolarizationEnergy
 import K3Twists.LinearAlgebra.Lattice.Mukai.ProjectiveModel
 import K3Twists.LinearAlgebra.Lattice.Mukai.ReducedClass
 import K3Twists.LinearAlgebra.Lattice.Mukai.Reflection
+import K3Twists.LinearAlgebra.Lattice.Mukai.RootAvoidance
 import K3Twists.LinearAlgebra.Lattice.Mukai.RootComparison
 import K3Twists.LinearAlgebra.Lattice.Mukai.RootLengths
 import K3Twists.LinearAlgebra.Lattice.Mukai.Rotation
 import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
 import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
+import K3Twists.LinearAlgebra.Lattice.Mukai.Systole
 import K3Twists.LinearAlgebra.Lattice.Mukai.TensorLineDiscriminant
+import K3Twists.LinearAlgebra.Lattice.Mukai.ThreeRootGap
 import K3Twists.LinearAlgebra.Lattice.Mukai.TreeRecovery
 import K3Twists.LinearAlgebra.Lattice.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Dense
+import K3Twists.LinearAlgebra.Lattice.PlainCharge.Segment
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedCoordinate
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedTowers
 import K3Twists.LinearAlgebra.Matrix.Cartan.Basic
@@ -503,6 +527,7 @@ import K3Twists.Order.HarderNarasimhan
 import K3Twists.Order.HarderNarasimhan.Destabilizer
 import K3Twists.Order.HarderNarasimhan.PairLattice
 import K3Twists.Order.HarderNarasimhan.Polytope
+import K3Twists.Order.HarderNarasimhan.Vertices
 import K3Twists.Order.IntervalClass
 import K3Twists.Order.IntervalClass.Splitting
 import K3Twists.Order.Squeeze

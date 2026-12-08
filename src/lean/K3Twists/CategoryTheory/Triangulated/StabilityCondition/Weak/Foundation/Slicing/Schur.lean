@@ -14,6 +14,8 @@ phase `φ` has `N = 0` or `Q = 0`. This file proves the two facts about it that 
 between stable objects need.
 
 * `Slicing.IsStable.shift`: a shift of a stable object is stable, of the shifted phase.
+* `Slicing.IsStable.isIso_of_ne_zero`: a nonzero map between stable objects of one phase is an
+  isomorphism, under the same closure hypothesis as Schur's lemma.
 * `Slicing.IsStable.hom_eq_zero_of_isEmpty_iso`, **Schur's lemma**: two stable objects of one phase
   that are not isomorphic have no nonzero morphism between them, provided the objects of phase `φ`
   are closed under subobjects in the heart `P((φ - 1, φ])`. The proof works in that heart, which is
@@ -81,12 +83,11 @@ theorem IsStable.shift (hY : s.IsStable φ Y) (n : ℤ) : s.IsStable (φ + n) (Y
 
 variable [IsTriangulated C]
 
-/-- **Schur's lemma for stable objects of a slicing.** Let `X` and `Y` be stable of phase `φ`
-and not isomorphic, and let the objects of phase `φ` be closed under subobjects in the heart
-`P((φ - 1, φ])`. Then every morphism `X → Y` is zero. -/
-theorem IsStable.hom_eq_zero_of_isEmpty_iso
+/-- **A nonzero map between stable objects of one phase is an isomorphism**, provided the
+objects of phase `φ` are closed under subobjects in the heart `P((φ - 1, φ])`. -/
+theorem IsStable.isIso_of_ne_zero
     (hsub : (s.heartTop C (φ - 1)).IsClosedUnderSubobjects)
-    (hX : s.IsStable φ X) (hY : s.IsStable φ Y) (hXY : IsEmpty (X ≅ Y)) (f : X ⟶ Y) : f = 0 := by
+    (hX : s.IsStable φ X) (hY : s.IsStable φ Y) {f : X ⟶ Y} (hf : f ≠ 0) : IsIso f := by
   have hφ : φ - 1 + 1 = φ := sub_add_cancel φ 1
   have hP : ∀ {Z : C}, s.P φ Z → s.heartProp C (φ - 1) Z := fun hZ ↦
     s.heartProp_of_semistable C hZ (by linarith) hφ.ge
@@ -104,7 +105,6 @@ theorem IsStable.hom_eq_zero_of_isEmpty_iso
     have : s.P (φ - 1 + 1) _ := hZ
     rwa [hφ] at this
   let g : X' ⟶ Y' := ObjectProperty.homMk f
-  by_contra hf
   have hg : g ≠ 0 := fun h ↦ hf (congrArg (fun u ↦ u.hom) h)
   -- `g` is a monomorphism: its kernel is a subobject of `X` of phase `φ`.
   have hmono : Mono g := by
@@ -140,13 +140,30 @@ theorem IsStable.hom_eq_zero_of_isEmpty_iso
       exact hg ((cancel_mono (cokernel.π g)).1 (by simp))
     · exact Preadditive.epi_of_cokernel_zero ((HeartCat.isZero_of_obj_isZero C h).eq_of_tgt _ _)
   have : IsIso g := isIso_of_mono_of_epi g
-  exact hXY.false ((s.heartProp C (φ - 1)).ι.mapIso (asIso g))
+  exact (inferInstance : IsIso ((s.heartProp C (φ - 1)).ι.map g))
+
+/-- **Schur's lemma for stable objects of a slicing.** Let `X` and `Y` be stable of phase `φ`
+and not isomorphic, and let the objects of phase `φ` be closed under subobjects in the heart
+`P((φ - 1, φ])`. Then every morphism `X → Y` is zero. -/
+theorem IsStable.hom_eq_zero_of_isEmpty_iso
+    (hsub : (s.heartTop C (φ - 1)).IsClosedUnderSubobjects)
+    (hX : s.IsStable φ X) (hY : s.IsStable φ Y) (hXY : IsEmpty (X ≅ Y)) (f : X ⟶ Y) : f = 0 := by
+  by_contra hf
+  have := hX.isIso_of_ne_zero hsub hY hf
+  exact hXY.false (asIso f)
 
 end Slicing
 
 namespace PreStabilityCondition.WithClassMap
 
 variable [IsTriangulated C] {Λ : Type*} [AddCommGroup Λ] {v : K₀ C →+ Λ}
+
+/-- **A nonzero map between stable objects of one phase of a prestability condition is an
+isomorphism.** -/
+theorem isIso_of_isStable_of_ne_zero (σ : WithClassMap C v) {φ : ℝ} {X Y : C}
+    (hX : σ.slicing.IsStable φ X) (hY : σ.slicing.IsStable φ Y) {f : X ⟶ Y} (hf : f ≠ 0) :
+    IsIso f :=
+  hX.isIso_of_ne_zero (σ.heartTop_hereditary (φ - 1)) hY hf
 
 /-- **Schur's lemma for a prestability condition**: two stable objects of one phase that are not
 isomorphic have no nonzero morphism between them. -/
