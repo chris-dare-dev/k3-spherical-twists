@@ -20,7 +20,8 @@ Consequences of `VisibilityHypotheses`, stated on the upper half-plane rather th
   puncture `σ` sees, and two stable spherical objects of class `δ` differ by an even shift.
 
 The last two items are for spherical objects; that a stable object whose class is a root is
-spherical is not a field of `VisibilityHypotheses`.
+spherical follows from Schur's lemma and Riemann–Roch in
+`K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.StableRootVisibility`.
 -/
 
 noncomputable section

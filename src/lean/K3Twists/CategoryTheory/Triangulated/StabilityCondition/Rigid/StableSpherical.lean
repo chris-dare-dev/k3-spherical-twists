@@ -2,7 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import K3Twists.CategoryTheory.Triangulated.SerreFunctor.CompositionTrace
+import K3Twists.CategoryTheory.Triangulated.SerreFunctor.SphericalCriterion
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Schur
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.WallEuler
 
@@ -27,6 +27,9 @@ used: the other object need not be spherical, and no structure of hypotheses ent
 
 * `SerreFunctor.IsSphericalObject.euler_self`, from the wall-Euler file: `χ(S, S) = 2`
   for a `2`-spherical object.
+* `PreStabilityCondition.WithClassMap.isSphericalObject_of_isStable_of_euler_self_eq_two`: if
+  `k` is algebraically closed, a stable object of Euler self-pairing two whose Serre dual is
+  its double shift is spherical.
 * `PreStabilityCondition.WithClassMap.nonempty_iso_of_isSphericalObject`: the statement above,
   with `χ(S, S') = χ(S, S)` as hypothesis.
 * `PreStabilityCondition.WithClassMap.nonempty_iso_of_classOf_eq`: the same when the Euler form
@@ -61,6 +64,21 @@ theorem hom_shift_eq_zero_of_neg {φ : ℝ} {X Y : C} (hX : σ.slicing.P φ X)
     (by have : (n : ℝ) < 0 := by exact_mod_cast hn
         linarith)
     hX ((σ.slicing.shift_int C φ Y n).mp hY) f
+
+/-- A stable object with Euler self-pairing two is spherical if its Serre dual is its double
+shift. Over an algebraically closed field Schur's lemma gives scalar endomorphisms, and the
+Euler formula then forces the first self-extension space to vanish. -/
+theorem isSphericalObject_of_isStable_of_euler_self_eq_two [IsAlgClosed k]
+    {D : SerreFunctor.SerreFunctorData k C} {φ : ℝ} {E : C} (hE : σ.slicing.IsStable φ E)
+    (eE : D.S.obj E ≅ E⟦(2 : ℤ)⟧) (hχ : euler k E E = 2) :
+    SerreFunctor.IsSphericalObject D 2 E := by
+  have hend := σ.finrank_end_of_isStable k hE
+  have hext := σ.slicing.finrank_ext_one_eq_sub_euler D hE.1 hE.1 eE
+  rw [hend, hχ] at hext
+  have hzero : finrank k (E ⟶ E⟦(1 : ℤ)⟧) = 0 := by omega
+  exact D.isSphericalObject_two eE ⟨LinearEquiv.ofFinrankEq _ _ (hend.trans (finrank_self k).symm)⟩
+    (fun i hi => σ.slicing.hom_shift_eq_zero_of_neg hE.1 hE.1 hi)
+    (fun f => (finrank_zero_iff.mp hzero).elim f 0)
 
 /-- **A stable spherical object is determined by its phase and its Euler pairing.** Let `S` be
 `2`-spherical and `S'` arbitrary, both stable of phase `φ`, with `χ(S, S') = χ(S, S)`. Then
