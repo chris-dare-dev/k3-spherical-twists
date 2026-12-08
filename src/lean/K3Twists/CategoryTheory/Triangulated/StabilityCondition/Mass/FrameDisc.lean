@@ -34,7 +34,11 @@ absolute values `|W(γ)|` (the quotient by `U(1)` is one). Then `u ↦ (p_u, q W
   (`image_closedBall_eq_closure_range_orbitMap`);
 * on the boundary circle `‖u‖ = 1`, with `2θ = arg u`, gives the directional profile
   `p_u(E) = ν_θ(E)/ν_θ(G)` and `|W_u(γ)| = |Re(e^{-iθ} Z(γ))|/ν_θ(G)`
-  (`framePoint_fst_of_norm_eq_one`, `norm_framePoint_snd_of_norm_eq_one`).
+  (`framePoint_fst_of_norm_eq_one`, `norm_framePoint_snd_of_norm_eq_one`);
+* for countable `Λ`, off a countable subset of the boundary circle (the `u` for which `R_u` kills
+  a nonzero charge, `countable_setOf_frameRoot_charge_eq_zero`) every nonzero object has positive
+  limiting mass `p_u(E) > 0` (`exists_countable_framePoint_pos`), since a nonzero object has a
+  semistable factor of nonzero charge (`massBy_pos`).
 
 The bound on masses along the orbit is a hypothesis of the theorems which need it: it is the
 comparison of masses with those of a split generator, which this library does not prove.
@@ -195,14 +199,15 @@ theorem mass_smul_gltilde (x : GLTilde) (E : C) :
   rw [← PreStabilityCondition.WithClassMap.massBy_normSeminorm, massBy_smul_gltilde]
 
 /-- **Every point of the orbit is a frame point up to rotation and scale.** For `x ∈ G̃L⁺₂(ℝ)`
-there are `‖u‖ < 1` and `κ ≠ 0` with `Z_{x•σ} = κ R_u Z_σ` and `m_{x•σ} = ‖κ‖ M_u`. -/
+there are `‖u‖ < 1` and `κ ≠ 0` with `x = κ R_u` on `ℂ`, so `Z_{x•σ} = κ R_u Z_σ` and
+`m_{x•σ} = ‖κ‖ M_u`. -/
 theorem exists_frame_of_gltilde (x : GLTilde) :
-    ∃ u : ℂ, ‖u‖ < 1 ∧ ∃ κ : ℂ, κ ≠ 0 ∧
+    ∃ u : ℂ, ‖u‖ < 1 ∧ ∃ κ : ℂ, κ ≠ 0 ∧ (∀ w, actC x.mat w = κ * Complex.frameRoot u w) ∧
       (∀ γ, (x • σ).Z γ = κ * Complex.frameRoot u (σ.Z γ)) ∧
       ∀ E, (x • σ).toWithClassMap.mass E = ‖κ‖ * σ.toWithClassMap.frameMass u E := by
   obtain ⟨u, hu, κ, hκ, hL⟩ :=
     Complex.exists_linearMap_eq_mul_frameRoot (actC x.mat) (actC_det_pos x.mat)
-  refine ⟨u, hu, κ, hκ, fun γ => hL _, fun E => ?_⟩
+  refine ⟨u, hu, κ, hκ, hL, fun γ => hL _, fun E => ?_⟩
   obtain ⟨F⟩ := σ.slicing.hn_exists E
   rw [mass_smul_gltilde, σ.toWithClassMap.massBy_eq_sum _ F,
     PreStabilityCondition.WithClassMap.frameMass, σ.toWithClassMap.massBy_eq_sum _ F,
@@ -213,11 +218,12 @@ theorem exists_frame_of_gltilde (x : GLTilde) :
 /-- **Every frame point inside the disc lies on the orbit.** For `‖u‖ < 1` there is
 `x ∈ G̃L⁺₂(ℝ)` with `Z_{x•σ} = R_u Z_σ`, so `m_{x•σ} = M_u`. -/
 theorem exists_gltilde_of_frame {u : ℂ} (hu : ‖u‖ < 1) :
-    ∃ x : GLTilde, (∀ γ, (x • σ).Z γ = Complex.frameRoot u (σ.Z γ)) ∧
+    ∃ x : GLTilde, (∀ w, actC x.mat w = Complex.frameRoot u w) ∧
+      (∀ γ, (x • σ).Z γ = Complex.frameRoot u (σ.Z γ)) ∧
       ∀ E, (x • σ).toWithClassMap.mass E = σ.toWithClassMap.frameMass u E := by
   obtain ⟨T, hT⟩ := exists_actC_eq (Complex.frameRoot u) (Complex.frameRoot_det_pos hu)
   obtain ⟨x, rfl⟩ := toMatHom_surjective T
-  refine ⟨x, fun γ => hT _, fun E => ?_⟩
+  refine ⟨x, hT, fun γ => hT _, fun E => ?_⟩
   rw [mass_smul_gltilde]
   congr 1
   ext z
@@ -241,7 +247,7 @@ theorem frameMass_le (E : C) : ∃ c : ℝ, ∀ u ∈ closedBall (0 : ℂ) 1,
   rw [← closure_ball (0 : ℂ) one_ne_zero]
   refine closure_minimal (fun u hu => ?_) hcl
   rw [mem_ball_zero_iff] at hu
-  obtain ⟨x, -, hx⟩ := exists_gltilde_of_frame σ hu
+  obtain ⟨x, -, -, hx⟩ := exists_gltilde_of_frame σ hu
   have := hc x
   rwa [hx, hx] at this
 
@@ -334,6 +340,29 @@ theorem isClosedEmbedding_frameMap [T2Space Y] (hq : Continuous q)
     ((injOn_frameMap hspan hmass q hsep).injective)
 
 omit [TopologicalSpace Y] in
+/-- A point of the orbit with `Z_{x•σ} = κ R_u Z_σ` and `m_{x•σ} = ‖κ‖ M_u` has the normalized
+point of `u`, when `q` forgets rotations. -/
+theorem orbitMap_eq_frameMap (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ => l * W γ) = q W)
+    {x : GLTilde} {u κ : ℂ} (hκ : κ ≠ 0)
+    (hZ : ∀ γ, (x • σ).Z γ = κ * Complex.frameRoot u (σ.Z γ))
+    (hM : ∀ E, (x • σ).toWithClassMap.mass E = ‖κ‖ * σ.toWithClassMap.frameMass u E) :
+    orbitMap (G := G) (σ := σ) q x = frameMap (G := G) (σ := σ) q u := by
+  have hκ' : (‖κ‖ : ℝ) ≠ 0 := norm_ne_zero_iff.2 hκ
+  simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
+    PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
+  have hl : ‖κ / (‖κ‖ : ℂ)‖ = 1 := by
+    rw [norm_div, Complex.norm_real, norm_norm, div_self hκ']
+  refine _root_.Prod.ext (funext fun E => mul_div_mul_left _ _ hκ') ?_
+  dsimp only
+  symm
+  rw [← hrot _ hl]
+  congr 1
+  funext γ
+  have hκ'' : ((‖κ‖ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hκ'
+  push_cast
+  field_simp
+
+omit [TopologicalSpace Y] in
 /-- **The open disc is the orbit**: the normalized points of `x • σ`, `x ∈ G̃L⁺₂(ℝ)`, are the
 frame points of the open disc, when `q` forgets rotations. -/
 theorem range_orbitMap_eq (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ => l * W γ) = q W) :
@@ -341,23 +370,10 @@ theorem range_orbitMap_eq (hrot : ∀ l : ℂ, ‖l‖ = 1 → ∀ W, q (fun γ 
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    obtain ⟨u, hu, κ, hκ, hZ, hM⟩ := exists_frame_of_gltilde σ x
-    have hκ' : (‖κ‖ : ℝ) ≠ 0 := norm_ne_zero_iff.2 hκ
-    refine ⟨u, mem_ball_zero_iff.2 hu, ?_⟩
-    simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
-      PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
-    have hl : ‖κ / (‖κ‖ : ℂ)‖ = 1 := by
-      rw [norm_div, Complex.norm_real, norm_norm, div_self hκ']
-    refine _root_.Prod.ext (funext fun E => (mul_div_mul_left _ _ hκ').symm) ?_
-    dsimp only
-    rw [← hrot _ hl]
-    congr 1
-    funext γ
-    have hκ'' : ((‖κ‖ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hκ'
-    push_cast
-    field_simp
+    obtain ⟨u, hu, κ, hκ, -, hZ, hM⟩ := exists_frame_of_gltilde σ x
+    exact ⟨u, mem_ball_zero_iff.2 hu, (orbitMap_eq_frameMap q hrot hκ hZ hM).symm⟩
   · rintro ⟨u, hu, rfl⟩
-    obtain ⟨x, hZ, hM⟩ := exists_gltilde_of_frame σ (mem_ball_zero_iff.1 hu)
+    obtain ⟨x, -, hZ, hM⟩ := exists_gltilde_of_frame σ (mem_ball_zero_iff.1 hu)
     refine ⟨x, ?_⟩
     simp only [frameMap, orbitMap, PreStabilityCondition.WithClassMap.periodPoint,
       PreStabilityCondition.WithClassMap.framePoint, hM, hZ]
@@ -391,6 +407,56 @@ theorem isClosedEmbedding_frameMap_norm :
       (frameMap (G := G) (σ := σ) fun W γ => ‖W γ‖)) :=
   isClosedEmbedding_frameMap hspan hmass _ (continuous_pi fun γ => (continuous_apply γ).norm)
     fun _ _ h γ => congrFun h γ
+
+/-! ### Positive limiting masses off a countable set -/
+
+omit [IsTriangulated C] in
+/-- **A mass for a seminorm positive on the nonzero charges is positive on nonzero objects**: a
+nonzero object has a nonzero semistable factor, whose charge is nonzero. -/
+theorem massBy_pos {p : Seminorm ℝ ℂ} (hp : ∀ γ : Λ, σ.Z γ ≠ 0 → 0 < p (σ.Z γ)) {E : C}
+    (hE : ¬IsZero E) : 0 < σ.toWithClassMap.massBy p E := by
+  obtain ⟨F⟩ := σ.slicing.hn_exists E
+  obtain ⟨i, hi⟩ := F.exists_nonzero_factor C hE
+  have hZ : σ.charge (F.factor i) ≠ 0 := by
+    obtain ⟨m, hm, hZ⟩ := σ.compat (F.φ i) (F.factor i) (F.semistable i) hi
+    rw [hZ]
+    exact mul_ne_zero (Complex.ofReal_ne_zero.2 hm.ne') (Complex.exp_ne_zero _)
+  rw [σ.toWithClassMap.massBy_eq_sum p F]
+  exact (hp _ hZ).trans_le
+    (Finset.single_le_sum (f := fun j => p (σ.charge (F.factor j)))
+      (fun j _ => apply_nonneg p _) (Finset.mem_univ i))
+
+omit [IsTriangulated C] in
+/-- **The boundary points which kill a nonzero charge are countable.** For countable `Λ`, the
+`u` with `‖u‖ = 1` and `R_u Z(γ) = 0` for some `Z(γ) ≠ 0` form a countable set: with `2θ = arg u`,
+these are the unit linear forms `Re(e^{-iθ} ·)` whose kernel contains a nonzero charge. -/
+theorem countable_setOf_frameRoot_charge_eq_zero [Countable Λ] :
+    {u : ℂ | ‖u‖ = 1 ∧ ∃ γ : Λ, σ.Z γ ≠ 0 ∧ Complex.frameRoot u (σ.Z γ) = 0}.Countable :=
+  (Complex.countable_setOf_frameRoot_eq_zero (countable_range σ.Z)).mono <| by
+    rintro u ⟨hu, γ, hγ, h⟩
+    exact ⟨hu, _, ⟨γ, rfl⟩, hγ, h⟩
+
+omit [IsTriangulated C] in
+/-- **Off the countable set every nonzero object has positive mass `M_u`**: if `R_u` kills no
+nonzero charge then `M_u(E) > 0` for every nonzero `E`. -/
+theorem frameMass_pos_of_not_mem {u : ℂ}
+    (hu : u ∉ {u : ℂ | ‖u‖ = 1 ∧ ∃ γ : Λ, σ.Z γ ≠ 0 ∧ Complex.frameRoot u (σ.Z γ) = 0})
+    (hu1 : ‖u‖ = 1) {E : C} (hE : ¬IsZero E) : 0 < σ.toWithClassMap.frameMass u E :=
+  σ.massBy_pos (fun γ hγ => norm_pos_iff.2 fun h => hu ⟨hu1, γ, hγ, h⟩) hE
+
+include hspan hmass in
+/-- **The limiting masses of all nonzero objects are positive at all but countably many points of
+the boundary circle.** For countable `Λ` there is a countable set `S` such that, for `‖u‖ = 1`
+outside `S`, every nonzero object `E` has `p_u(E) = M_u(E)/M_u(G) > 0`, although `N_{W_u}`
+vanishes on a hyperplane on a component of K3 type
+(`StabilityCondition.WithClassMap.frameNormMap_snd_of_norm_eq_one`). Here `p_u(E)` is the limit
+of the normalized masses `m(E)/m(G)` along the orbit, by `image_closedBall_eq_closure`. -/
+theorem exists_countable_framePoint_pos [Countable Λ] :
+    ∃ S : Set ℂ, S.Countable ∧ ∀ u : ℂ, ‖u‖ = 1 → u ∉ S →
+      ∀ E : C, ¬IsZero E → 0 < (σ.toWithClassMap.framePoint G u).1 E :=
+  ⟨_, σ.countable_setOf_frameRoot_charge_eq_zero, fun _ hu1 hu _ hE =>
+    div_pos (σ.frameMass_pos_of_not_mem hu hu1 hE)
+      (frameMass_pos hspan hmass (mem_closedBall_zero_iff.2 hu1.le))⟩
 
 end StabilityCondition.WithClassMap
 
