@@ -16,8 +16,8 @@ import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Geometric
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Hypotheses
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Lattice
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.QuiveryHeart
-import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Separation
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.RankGap
+import K3Twists.AlgebraicGeometry.LocalProjectivePlane.Separation
 import K3Twists.AlgebraicGeometry.LocalProjectivePlane.SlopeFactors
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.FiniteHeart
 import K3Twists.AlgebraicGeometry.Moduli.Semistable.Interface
