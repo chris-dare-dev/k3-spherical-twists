@@ -6,6 +6,7 @@ import K3Twists.CategoryTheory.Triangulated.DiscreteValuation.ElementaryModifica
 import K3Twists.CategoryTheory.Triangulated.TStructure.AbelianSubcategory
 import Mathlib.CategoryTheory.Triangulated.Functor
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Families over a discrete valuation ring with their two fibres
@@ -41,6 +42,10 @@ use:
   exact sequence `Q → E'_κ → V` whose second morphism followed by `V → E_κ` is `s_κ`.
 * `DVRFibreHypotheses.elementaryModification_t`: the unique `t : E → E'` with `t ≫ s = ϖ`
   satisfies `s ≫ t = ϖ`, and its cone is `i_* V`.
+* `DVRFibreHypotheses.elementaryModification_iPull_t`: `t_κ = q ≫ j` for the short exact
+  sequence `Q --j--> E'_κ → V`, so `t_κ` has kernel `V` and image `Q`. The proof identifies `E` as
+  the elementary modification of `E'` along `E'_κ → V`, and uses the mass to show that an
+  endomorphism of `Q` is an isomorphism.
 
 ## Tags
 
@@ -214,6 +219,25 @@ theorem hom_iStar_shift_eq_zero' {E : D} {Q : Dκ} (hE : H.PR E) (hQ : H.Pκ Q) 
     (hn : n < 0) (f : E ⟶ (H.iStar.obj Q)⟦n⟧) : f = 0 :=
   H.hom_iStar_shift_eq_zero hE hQ n hn f
 
+/-- Morphisms out of a short exact sequence's third term are determined on the middle term. -/
+theorem eq_of_comp_eq_of_isShortExact {X₁ X₂ X₃ Y : Dκ} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃}
+    (h : H.IsShortExact a b) (hY : H.Pκ Y) {u v : X₃ ⟶ Y} (huv : b ≫ u = b ≫ v) : u = v := by
+  obtain ⟨h₁, -, -, δ, hT⟩ := h
+  obtain ⟨y, hy⟩ := Triangle.yoneda_exact₃ _ hT (u - v)
+    (by dsimp; rw [Preadditive.comp_sub, huv, sub_self])
+  have : y = 0 := eq_zero_of_shift_one (fun z =>
+    H.Pκ_isAbelianSubcategory.hom_shift_eq_zero (X := ⟨_, h₁⟩) (Y := ⟨_, hY⟩) z (by norm_num)) y
+  rw [← sub_eq_zero, hy, this, comp_zero]
+
+/-- Morphisms into the first term of a short exact sequence are determined after composing with
+the first morphism. -/
+theorem eq_of_comp_eq_of_isShortExact' {X₁ X₂ X₃ Y : Dκ} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃}
+    (h : H.IsShortExact a b) (hY : H.Pκ Y) {u v : Y ⟶ X₁} (huv : u ≫ a = v ≫ a) : u = v := by
+  obtain ⟨-, -, h₃, δ, hT⟩ := h
+  exact eq_of_comp_mor₁_eq_of_distTriang hT (fun z =>
+    H.Pκ_isAbelianSubcategory.hom_shift_eq_zero (X := ⟨_, hY⟩) (Y := ⟨_, h₃⟩) z (by norm_num))
+    huv
+
 section Modification
 
 variable [IsTriangulated Dκ]
@@ -274,6 +298,107 @@ theorem elementaryModification_t [IsTriangulated D] (hq : H.IsShortExact ι q)
     (rot_of_distTriang _ hS) (Arrow.isoMk (Iso.refl _) (Iso.refl _) (by
       dsimp; rw [hm₃]; exact (Category.id_comp _).trans (Category.comp_id _).symm))
   exact ⟨(shiftFunctor D (1 : ℤ)).preimageIso (Triangle.π₃.mapIso e)⟩
+
+omit [IsTriangulated Dκ] in
+/-- The mass of a zero object of `𝒫_κ` is zero. -/
+theorem massκ_eq_zero_of_isZero {L : Dκ} (hL : H.Pκ L) (h : IsZero L) : H.massκ L = 0 := by
+  have hT : Triangle.mk (𝟙 L) (0 : L ⟶ L) 0 ∈ distTriang Dκ :=
+    isomorphic_distinguished _ (contractible_distinguished L) _
+      (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (h.iso (isZero_zero _)) rfl
+        (h.eq_of_src _ _) (h.eq_of_src _ _))
+  have := H.mass_add _ _ _ hT hL hL hL
+  linarith
+
+omit [IsTriangulated Dκ] in
+/-- An endomorphism `z` of `Q ∈ 𝒫_κ` with `q ≫ z` an epimorphism of `𝒫_κ` (the second morphism
+of a short exact sequence) is an isomorphism: by additivity of the mass, its kernel has mass
+zero. -/
+theorem isIso_of_isShortExact_comp [IsTriangulated Dκ] {W X Q : Dκ} {a : W ⟶ X} {q : X ⟶ Q}
+    {z : Q ⟶ Q} (h : H.IsShortExact a (q ≫ z)) (hQ : H.Pκ Q) : IsIso z := by
+  obtain ⟨I, K, L, qz, jz, ιz, πz, δ₁, δ₂, hI, hK, hL, hfac, h₁, h₂⟩ :=
+    ObjectProperty.IsAbelianSubcategory.exists_image_factorization (P := H.Pκ) hQ hQ z
+  have hπ0 : πz = 0 := by
+    refine H.eq_of_comp_eq_of_isShortExact h hL ?_
+    have h0 : jz ≫ πz = 0 := comp_distTriang_mor_zero₁₂ _ h₂
+    rw [comp_zero, Category.assoc, ← hfac, Category.assoc, h0, comp_zero, comp_zero]
+  have hLz : IsZero L := by
+    rw [IsZero.iff_id_eq_zero]
+    exact H.eq_of_comp_eq_of_isShortExact ⟨hI, hQ, hL, δ₂, h₂⟩ hL (by simp [hπ0])
+  have m₁ := H.mass_add _ _ _ h₁ hK hQ hI
+  have m₂ := H.mass_add _ _ _ h₂ hI hQ hL
+  have hL0 := H.massκ_eq_zero_of_isZero hL hLz
+  have hKz : IsZero K := by
+    by_contra hK0
+    have := H.mass_pos K hK hK0
+    linarith
+  have : IsIso qz := (Triangle.isZero₁_iff_isIso₂ _ h₁).1 hKz
+  have : IsIso jz := (Triangle.isZero₃_iff_isIso₁ _ h₂).1 hLz
+  rw [← hfac]
+  infer_instance
+
+/-- **The closed fibre of `t`**. Under the hypotheses of `elementaryModification_mem`, let
+`t : E → E'` satisfy `t ≫ s = ϖ`. Then there is a short exact sequence `Q --j--> E'_κ --π--> V`
+of `𝒫_κ` with `π ≫ ι = s_κ` and `t_κ = q ≫ j`: the kernel of `t_κ` is `V` and its image is
+`Q`. -/
+theorem elementaryModification_iPull_t [IsTriangulated D] (hq : H.IsShortExact ι q)
+    (hT : Triangle.mk s (H.adjoint q) δ ∈ distTriang D) {t : E ⟶ E'}
+    (ht : t ≫ s = H.ϖ.app E) :
+    ∃ (j : Q ⟶ H.iPull.obj E') (π : H.iPull.obj E' ⟶ V),
+      H.IsShortExact j π ∧ π ≫ ι = H.iPull.map s ∧ H.iPull.map t = q ≫ j := by
+  have hE := H.mem_of_isShortExact hq
+  obtain ⟨hE', -, j, π, hjπ, hπι⟩ := H.elementaryModification_mem hq hT
+  have hq' := hq
+  obtain ⟨hV, hEκ, hQ, δ₀, hT₀⟩ := hq'
+  have hE'κ := hjπ.2.1
+  have hst : s ≫ t = H.ϖ.app E' := H.comp_eq_ϖ_of_comp_eq_ϖ hT hE' hQ ht
+  -- The cone of `t`, compared with `i_* V` through the octahedron of `t ≫ s = ϖ`.
+  obtain ⟨C, v, w, hC⟩ := distinguished_cocone_triangle t
+  obtain ⟨δϖ, hϖ⟩ := H.exists_ϖ_distTriang E
+  let O := Triangulated.someOctahedron ht hC hT hϖ
+  have hm₃ : O.m₃ = H.iStar.map q :=
+    H.eq_of_unit_comp_eq (H.hom_iStar_shift_eq_zero hE hQ (-1) (by norm_num))
+      (by rw [O.comm₃, adjoint_eq])
+  have hS := H.iStar.map_distinguished _ hT₀
+  obtain ⟨a, ha₁, ha₃⟩ := complete_distinguished_triangle_morphism₁ _ _ O.mem hS (𝟙 _) (𝟙 _)
+    (by dsimp; rw [hm₃, Category.id_comp, Category.comp_id])
+  dsimp at ha₁ ha₃
+  rw [Category.comp_id] at ha₁
+  let φ : Triangle.mk O.m₁ O.m₃ (δ ≫ v⟦(1 : ℤ)⟧') ⟶ H.iStar.mapTriangle.obj (Triangle.mk ι q δ₀) :=
+    { hom₁ := a
+      hom₂ := 𝟙 _
+      hom₃ := 𝟙 _
+      comm₁ := by dsimp; rw [Category.comp_id, ha₁]
+      comm₂ := by dsimp; rw [hm₃, Category.id_comp, Category.comp_id]
+      comm₃ := by dsimp; rw [ha₃] }
+  have : IsIso a := isIso₁_of_isIso₂₃ φ O.mem hS (inferInstanceAs (IsIso (𝟙 _)))
+    (inferInstanceAs (IsIso (𝟙 _)))
+  -- The map `E' → i_* V` of the cone of `t` is adjoint to `π`.
+  have hva : H.adj.homEquiv _ _ π = v ≫ a := by
+    rw [← Equiv.eq_symm_apply]
+    refine H.eq_of_comp_eq_of_isShortExact' ⟨hV, hEκ, hQ, δ₀, hT₀⟩ hE'κ ?_
+    rw [← Adjunction.homEquiv_naturality_right_symm, Category.assoc, ← ha₁, O.comm₁, hπι,
+      Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_counit]
+    simp
+  have hT' : Triangle.mk t (H.adjoint π) (inv a ≫ w) ∈ distTriang D := by
+    refine isomorphic_distinguished _ hC _
+      (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (asIso a).symm (by simp) ?_ (by simp))
+    dsimp; simp only [adjoint, hva]; simp
+  -- The elementary modification of `E'` along `π` is `E`, with `t` in place of `s`.
+  obtain ⟨-, -, j₂, π₂, hj₂π₂, hπ₂⟩ := H.elementaryModification_mem hjπ hT'
+  have hιπ₂ : ι ≫ π₂ = 0 := by
+    refine H.eq_of_comp_eq_of_isShortExact' hjπ hV ?_
+    refine H.eq_of_comp_eq_of_isShortExact hjπ hE'κ ?_
+    rw [zero_comp, comp_zero, Category.assoc, hπ₂, ← Category.assoc, hπι, ← H.iPull.map_comp,
+      hst, H.iPull_map_ϖ]
+  obtain ⟨z, hz⟩ := Triangle.yoneda_exact₂ _ hT₀ π₂ hιπ₂
+  dsimp at hz
+  have : IsIso z := H.isIso_of_isShortExact_comp (hz ▸ hj₂π₂) hQ
+  obtain ⟨-, -, -, δ', hjπT⟩ := hjπ
+  refine ⟨z ≫ j, π, ⟨hQ, hE'κ, hV, δ' ≫ (inv z)⟦(1 : ℤ)⟧', ?_⟩, hπι, ?_⟩
+  · refine isomorphic_distinguished _ hjπT _
+      (Triangle.isoMk _ _ (asIso z) (Iso.refl _) (Iso.refl _) (by simp) (by simp) ?_)
+    dsimp; simp
+  · rw [← hπ₂, hz, Category.assoc]
 
 /-- **The elementary modification is unique**: two triangles `E'ᵢ --sᵢ--> E --p--> i_* Q`
 give isomorphic `E'₁ ≅ E'₂` over `E`, by a unique isomorphism. -/

@@ -155,27 +155,6 @@ end ModificationChain
 
 variable {H}
 
-omit [IsTriangulated D] [IsTriangulated Dκ] in
-/-- Morphisms out of a short exact sequence's third term are determined on the middle term. -/
-theorem eq_of_comp_eq_of_isShortExact {X₁ X₂ X₃ Y : Dκ} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃}
-    (h : H.IsShortExact a b) (hY : H.Pκ Y) {u v : X₃ ⟶ Y} (huv : b ≫ u = b ≫ v) : u = v := by
-  obtain ⟨h₁, -, -, δ, hT⟩ := h
-  obtain ⟨y, hy⟩ := Triangle.yoneda_exact₃ _ hT (u - v)
-    (by dsimp; rw [Preadditive.comp_sub, huv, sub_self])
-  have : y = 0 := eq_zero_of_shift_one (fun z =>
-    H.Pκ_isAbelianSubcategory.hom_shift_eq_zero (X := ⟨_, h₁⟩) (Y := ⟨_, hY⟩) z (by norm_num)) y
-  rw [← sub_eq_zero, hy, this, comp_zero]
-
-omit [IsTriangulated D] [IsTriangulated Dκ] in
-/-- Morphisms into the first term of a short exact sequence are determined after composing with
-the first morphism. -/
-theorem eq_of_comp_eq_of_isShortExact' {X₁ X₂ X₃ Y : Dκ} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃}
-    (h : H.IsShortExact a b) (hY : H.Pκ Y) {u v : Y ⟶ X₁} (huv : u ≫ a = v ≫ a) : u = v := by
-  obtain ⟨-, -, h₃, δ, hT⟩ := h
-  exact eq_of_comp_mor₁_eq_of_distTriang hT (fun z =>
-    H.Pκ_isAbelianSubcategory.hom_shift_eq_zero (X := ⟨_, hY⟩) (Y := ⟨_, h₃⟩) z (by norm_num))
-    huv
-
 variable (H) in
 /-- **One step** of the chain, from `f : F → E₂` and `g : E₂ → F` with
 `f ≫ g = ϖ^(m+1)` and `g ≫ f = ϖ^(m+1)`: the step, and `g' : E₂ → F'` with
