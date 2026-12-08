@@ -4,6 +4,7 @@ Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.HeartRadical
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.ShortStep
+import Mathlib.CategoryTheory.Preadditive.Schur
 
 /-!
 # Schur's lemma for stable objects of a slicing
@@ -25,6 +26,8 @@ between stable objects need.
 * `PreStabilityCondition.WithClassMap.hom_eq_zero_of_isStable`: for a prestability condition the
   closure under subobjects holds (`PreStabilityCondition.WithClassMap.heartTop_hereditary`), so
   Schur's lemma holds with no further hypothesis.
+* `PreStabilityCondition.WithClassMap.finrank_end_of_isStable`: over an algebraically closed field,
+  the finite-dimensional endomorphism space of a stable object has dimension one.
 
 ## Implementation notes
 
@@ -171,6 +174,20 @@ theorem hom_eq_zero_of_isStable (σ : WithClassMap C v) {φ : ℝ} {X Y : C}
     (hX : σ.slicing.IsStable φ X) (hY : σ.slicing.IsStable φ Y) (hXY : IsEmpty (X ≅ Y))
     (f : X ⟶ Y) : f = 0 :=
   hX.hom_eq_zero_of_isEmpty_iso (σ.heartTop_hereditary (φ - 1)) hY hXY f
+
+/-- Over an algebraically closed field, a stable object with finite-dimensional endomorphisms
+has a one-dimensional endomorphism space. -/
+theorem finrank_end_of_isStable (k : Type*) [Field k] [IsAlgClosed k] [Linear k C]
+    (σ : WithClassMap C v) {φ : ℝ} {X : C} (hX : σ.slicing.IsStable φ X)
+    [FiniteDimensional k (X ⟶ X)] : Module.finrank k (X ⟶ X) = 1 := by
+  apply finrank_endomorphism_eq_one k
+  intro f
+  refine ⟨fun h hf => hX.2.1 ((IsZero.iff_id_eq_zero X).2 ?_),
+    σ.isIso_of_isStable_of_ne_zero hX hX⟩
+  haveI := h
+  calc
+    𝟙 X = f ≫ inv f := (IsIso.hom_inv_id f).symm
+    _ = 0 := (congrArg (fun g => g ≫ inv f) hf).trans zero_comp
 
 end PreStabilityCondition.WithClassMap
 

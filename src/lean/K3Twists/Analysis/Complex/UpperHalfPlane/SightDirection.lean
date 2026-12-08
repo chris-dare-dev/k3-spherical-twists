@@ -226,6 +226,16 @@ theorem sightPath_im_pos (z : ℍ) (w : ℂ) {t : ℝ} (ht : t ∈ Set.Ico 0 1) 
   unfold sightHeightSq
   positivity
 
+/-- A vertical geodesic descending to a target remains strictly above it before the endpoint. -/
+theorem lt_sightPath_im_of_vertical {z w : ℍ} (hre : w.re = z.re) (him : w.im < z.im)
+    {t : ℝ} (ht : t ∈ Set.Ico 0 1) : w.im < (sightPath z w t).im := by
+  have hprod := mul_pos (sub_pos.mpr ht.2)
+    (sub_pos.mpr (sq_lt_sq' (by linarith [w.im_pos, z.im_pos]) him))
+  simp [sightPath]
+  apply Real.lt_sqrt_of_sq_lt
+  simp [sightHeightSq, hre]
+  linarith
+
 private theorem projectiveModel_sightPath {z u : ℍ} {w : ℂ} {t : ℝ}
     (ht : t ∈ Set.Icc 0 1) (hu : (u : ℂ) = sightPath z w t) :
     projectiveModel u = (1 - t) • projectiveModel z + t • (w.re, w.re ^ 2 + w.im ^ 2) := by
@@ -238,6 +248,36 @@ private theorem projectiveModel_sightPath {z u : ℍ} {w : ℂ} {t : ℝ}
   · simp [projectiveModel, hre, him, Real.sq_sqrt (sightHeightSq_nonneg z w ht)]
     unfold sightHeightSq
     ring
+
+/-- The open-ended sight path to an interior point parametrizes the full metric segment
+with its target removed. -/
+theorem mem_image_sightPath_iff {z w u : ℍ} (hzw : z ≠ w) :
+    (u : ℂ) ∈ sightPath z w '' Set.Ico 0 1 ↔
+      u ≠ w ∧ dist z u + dist u w = dist z w := by
+  constructor
+  · rintro ⟨t, ht, he⟩
+    have hm : projectiveModel u = AffineMap.lineMap (projectiveModel z) (projectiveModel w) t := by
+      rw [AffineMap.lineMap_apply_module]
+      exact projectiveModel_sightPath ⟨ht.1, ht.2.le⟩ he.symm
+    refine ⟨fun hu => ?_, dist_add_dist_eq_iff.mpr ?_⟩
+    · rw [hu] at hm
+      exact (AffineMap.lineMap_eq_right_iff.mp hm.symm).elim
+        (fun h => hzw (projectiveModel_injective h)) ht.2.ne
+    · refine ⟨1 - t, t, sub_nonneg.mpr ht.2.le, ht.1, by ring, ?_⟩
+      simpa only [AffineMap.lineMap_apply_module] using hm.symm
+  · rintro ⟨hne, hd⟩
+    obtain ⟨a, b, ha, hb, hab, hmem⟩ := dist_add_dist_eq_iff.mp hd
+    have hb' : b < 1 := by
+      refine lt_of_le_of_ne (by linarith) ?_
+      rintro rfl
+      rw [show a = 0 by linarith, zero_smul, one_smul, zero_add] at hmem
+      exact hne (projectiveModel_injective hmem.symm)
+    let v : ℍ := ⟨sightPath z w b, sightPath_im_pos z w ⟨hb, hb'⟩⟩
+    have hv : projectiveModel v = projectiveModel u := by
+      rw [projectiveModel_sightPath (u := v) (w := w) ⟨hb, hb'.le⟩ rfl, ← hmem,
+        show 1 - b = a by linarith]
+      rfl
+    exact ⟨b, ⟨hb, hb'⟩, congrArg UpperHalfPlane.coe (projectiveModel_injective hv)⟩
 
 /-- Any two successive points on the path are in metric order from the base point, including
 paths aimed at a boundary cusp. For an interior target one can take `t = 1` and `v = w`. -/

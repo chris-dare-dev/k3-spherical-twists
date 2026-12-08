@@ -9,12 +9,17 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PairingTwoWall
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.AnisotropicWall
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.CentralCharge
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.ChargeSinh
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.CutCrossings
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.EulerTwistSystem
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.GeometricCusp
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HalfTurnOnCover
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolume
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LiuExample
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PeriodicWitness
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PhaseSemigroup
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.PunctureNeighborhood
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.SignatureTwoOne
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.StableRootVisibility
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Tile
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TilesOnCover
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.TwistWords
@@ -152,7 +157,7 @@ import K3Twists.Topology.Order.Selection
 /-!
 # Names cited by an external ledger
 
-An external ledger of results cites these 377 declarations by name. Each `#check` stops elaborating
+An external ledger of results cites these declarations by name. Each `#check` stops elaborating
 when its declaration is renamed or removed, so a change which breaks a citation fails the build of
 this file instead of leaving the ledger stale. The file is generated from the ledger: a rename
 changes the ledger and this file together.
@@ -548,3 +553,47 @@ changes the ledger and this file together.
 #guard_msgs (drop info) in #check @monotoneOn_exp_mul_norm_of_hasDerivAt
 #guard_msgs (drop info) in #check @monotoneOn_of_continuousOn_of_selection
 #guard_msgs (drop info) in #check @tendsto_inv_apply_smul_nhds_projectiveJoin_iff
+
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.CuspAtFinite
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.CuspAtInfinity
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.Puncture
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.exists_eq_vadd_deck_sphere
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.exists_stable_root_iff_segmentClear
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.exists_stable_root_iff_visiblePuncture
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.markingEquiv
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.marking_smul
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.marking_twist_and_inverse
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.segmentClear_iff_no_hole_on_open_geodesic
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.stable_bundle_iff_clear_and_no_crossings
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.stable_bundle_iff_geodesic_misses_cuts
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibilityHypotheses.stable_objects_of_clear_root
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisibleCuspAtInfinity
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.VisiblePuncture
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.bijective_enlarge_puncture
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.cayley_halfTurnUHP
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.contractibleSpace_slitDomain
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.deck_smul_puncture_eq_of_shift_eq
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_cusp_contains_section
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_cusp_visible_iff_mem_sheet
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_cut_time
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_puncture_contains_slitSection
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_visibleCuspAtFinite
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_visibleCuspAtInfinity_iff
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.existsUnique_visiblePuncture_iff_segmentClear
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.exists_ball_disjoint_other_cuts
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.exists_deckPerm_eq_puncture
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.exists_equiv_sheet_visibleCusp
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.exists_slitCover_sheetProduct
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.finite_cuts_meeting_compact
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.finite_cuts_meeting_geodesic
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.liftedAngle_cayley_halfTurn
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.meridian_smul_puncture_eq_iff
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.pairwise_geodesicCutLabels
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.sightPath_cut_time_unique
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.sightPath_notMem_target_cut_of_start
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.transportCusp
+#guard_msgs (drop info) in #check @AlgebraicGeometry.K3.PicardRankOne.visiblePuncture_deckPerm_iff
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.finrank_end_of_isStable
+#guard_msgs (drop info) in #check @CategoryTheory.Triangulated.PreStabilityCondition.WithClassMap.isSphericalObject_of_isStable_of_euler_self_eq_two
+#guard_msgs (drop info) in #check @TileGallery.cuttingWord_smul_eq_iff_nil
+#guard_msgs (drop info) in #check @TileGallery.stabilizer_le_zpowers_of_meridian
