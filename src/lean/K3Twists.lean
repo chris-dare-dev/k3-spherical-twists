@@ -49,6 +49,7 @@ import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.Events
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HNTower
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HalfTurnIsometry
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.HoleStabilizer
+import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.IdealPoint
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolume
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LargeVolumeDisc
 import K3Twists.AlgebraicGeometry.Surface.K3.PicardRankOne.LetterObstruction
@@ -154,6 +155,7 @@ import K3Twists.CategoryTheory.MassProfile.ClassInfimum
 import K3Twists.CategoryTheory.MassProfile.Displacement
 import K3Twists.CategoryTheory.MassProfile.EvenTwistClosure
 import K3Twists.CategoryTheory.MassProfile.FibreFunctor
+import K3Twists.CategoryTheory.MassProfile.HoleSegment
 import K3Twists.CategoryTheory.MassProfile.LargeVolume
 import K3Twists.CategoryTheory.MassProfile.LargeVolumeDisc
 import K3Twists.CategoryTheory.MassProfile.LargeVolumeDiscError
@@ -164,6 +166,7 @@ import K3Twists.CategoryTheory.MassProfile.OrdinaryInverse
 import K3Twists.CategoryTheory.MassProfile.ProjectiveJoin
 import K3Twists.CategoryTheory.MassProfile.SquareTests
 import K3Twists.CategoryTheory.MassProfile.StabilizedFiltration
+import K3Twists.CategoryTheory.MassProfile.TensorPowerMass
 import K3Twists.CategoryTheory.MassProfile.TwistInvariant
 import K3Twists.CategoryTheory.ObjectProperty.Coreflection
 import K3Twists.CategoryTheory.ObjectProperty.CoreflectionShift
@@ -450,12 +453,15 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.PolarizationEnergy
 import K3Twists.LinearAlgebra.Lattice.Mukai.ProjectiveModel
 import K3Twists.LinearAlgebra.Lattice.Mukai.ReducedClass
 import K3Twists.LinearAlgebra.Lattice.Mukai.Reflection
+import K3Twists.LinearAlgebra.Lattice.Mukai.RootAvoidance
 import K3Twists.LinearAlgebra.Lattice.Mukai.RootLengths
 import K3Twists.LinearAlgebra.Lattice.Mukai.Rotation
 import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
 import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
+import K3Twists.LinearAlgebra.Lattice.Mukai.Systole
 import K3Twists.LinearAlgebra.Lattice.Mukai.TensorLineDiscriminant
+import K3Twists.LinearAlgebra.Lattice.Mukai.ThreeRootGap
 import K3Twists.LinearAlgebra.Lattice.Mukai.TreeRecovery
 import K3Twists.LinearAlgebra.Lattice.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
