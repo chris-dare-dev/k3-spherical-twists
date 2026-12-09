@@ -3,6 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.StabilityCondition.Weak.Foundation.Slicing.Uniqueness
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Gluing.RelativeSlicing
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -133,10 +134,6 @@ section appendFactor
 variable {P : ℝ → ObjectProperty C} {Y Z : C} (G : HNFiltration C P Y) (T : Triangle C)
   (hT : T ∈ distTriang C) (e₁ : T.obj₁ ≅ Y) (e₂ : T.obj₂ ≅ Z) (ψ : ℝ) (hψ : P ψ T.obj₃)
   (hψ_lt : ∀ i : Fin G.n, ψ < G.φ i)
-
-@[simp]
-theorem HNFiltration.appendFactor_n : (G.appendFactor C T hT e₁ e₂ ψ hψ hψ_lt).n = G.n + 1 :=
-  rfl
 
 theorem HNFiltration.appendFactor_φ_of_lt (i : Fin (G.n + 1)) (hi : i.val < G.n) :
     (G.appendFactor C T hT e₁ e₂ ψ hψ hψ_lt).φ i = G.φ ⟨i, hi⟩ := by

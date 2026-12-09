@@ -4,6 +4,7 @@ Released under the MIT license.
 -/
 import K3Twists.CategoryTheory.Triangulated.ExtComparison
 import DerivedAlgGeo.CategoryTheory.Triangulated.PostnikovTower
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Gluing.RelativeSlicing
 /-!
 # Degree separation along a filtration
 
@@ -33,9 +34,9 @@ in `CategoryTheory/Triangulated/SphericalTwistData/DegreeSeparation.lean`.
 
 * `Triangulated.PostnikovTower.induction_top`: induction along a Postnikov tower for a property
   closed under isomorphism and true on zero objects.
-* `Triangulated.PostnikovTower.hom_shift_eq_zero`,
-  `Triangulated.PostnikovTower.hom_eq_zero_of_factor`:
-  `Hom(X, E⟦k⟧)` and `Hom(E, Y)` vanish when they vanish on every factor.
+* `Triangulated.PostnikovTower.hom_shift_eq_zero`: `Hom(X, E⟦k⟧)` vanishes when it vanishes on
+  every factor. The dual statement for `Hom(E, Y)` is DerivedAlgGeo's
+  `Triangulated.PostnikovTower.hom_eq_zero_of_factor`.
 * `Triangulated.comp_eq_zero_of_degreeSeparation`: **degree separation**, with the first
   alternative on maps.
 * `Triangulated.comp_eq_zero_of_hom_factor`: the form with the first alternative on objects.
@@ -167,17 +168,6 @@ theorem hom_shift_eq_zero {E : C} (P : PostnikovTower C E) (X : C) (k : ℤ)
   hom_shift_eq_zero_of_iso P.top_iso.some
     (P.hom_chain_shift_eq_zero X k P.n le_rfl fun i _ => h i)
 
-/-- `Hom(E, Y) = 0` when `Hom(G, Y) = 0` for every factor `G` of a tower of `E`. -/
-theorem hom_eq_zero_of_factor {E : C} (P : PostnikovTower C E) (Y : C)
-    (h : ∀ i : Fin P.n, ∀ f : P.factor i ⟶ Y, f = 0) : ∀ f : E ⟶ Y, f = 0 := by
-  refine P.induction_top (fun X => ∀ f : X ⟶ Y, f = 0) (fun e hX f => ?_)
-    (fun hX f => hX.eq_of_src f 0) (fun i h₁ f => ?_)
-  · have h0 := hX (e.hom ≫ f)
-    calc f = e.inv ≫ e.hom ≫ f := by simp
-      _ = 0 := by rw [h0, comp_zero]
-  · obtain ⟨g, rfl⟩ := Triangle.yoneda_exact₂ _ (P.triangle_dist i) f (h₁ _)
-    rw [show g = 0 from h i g, comp_zero]
-
 end PostnikovTower
 
 /-! ### Degree separation -/
@@ -187,7 +177,7 @@ end PostnikovTower
 theorem hom_eq_zero_of_negShifts {C₀ P : C} (FP : PostnikovTower C P)
     (hP : ∀ i, ∃ m : ℤ, 1 ≤ m ∧ Nonempty (FP.factor i ≅ C₀⟦-m⟧)) {Y : C} {k : ℤ}
     (hY : ∀ m : ℤ, 1 ≤ m → ∀ g : C₀ ⟶ Y⟦k + m⟧, g = 0) : ∀ g : P ⟶ Y⟦k⟧, g = 0 :=
-  FP.hom_eq_zero_of_factor _ fun i g => by
+  FP.hom_eq_zero_of_factor fun i g => by
     obtain ⟨m, hm, ⟨e⟩⟩ := hP i
     have h0 := hom_shift_neg_eq_zero (hY m hm) (e.inv ≫ g)
     calc g = e.hom ≫ e.inv ≫ g := by simp

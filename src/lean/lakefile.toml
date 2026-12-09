@@ -20,7 +20,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "DerivedAlgGeo"
 git = "https://github.com/chris-dare-dev/derived-alg-geo-lean"
-rev = "8e96e276c9e29f8235d51d7e738d699e07c2113d"
+rev = "5c1f56f2a1240c88212fcffc639754c809aaf649"
 
 # Mathlib comes last, so that its pins of the packages it shares with DerivedAlgGeo win.
 [[require]]
