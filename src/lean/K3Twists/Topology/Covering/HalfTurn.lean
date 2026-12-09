@@ -22,6 +22,11 @@ in the root, which acts on the normal disc by `z ↦ -z`.
   to `r`; then `ν ∘ γ` is the semicircle from `r` back to `-r`, and `γ` followed by `ν ∘ γ` is the
   counterclockwise circle). If the lift of `γ` from `e` ends at `T e` (the half-turn acts by the
   twist), then the lift of the circle from `e` ends at `T (T e)`.
+* `IsCoveringMap.liftPath_apply_one_of_symm`: **the reverse half-turn.** Let `T'` lie over `ν`,
+  let the lift of `γ` from `e` end at `e₁` with `T' e₁ = e`, and let `γ'` be `ν ∘ γ` run
+  backwards. Then the lift of `γ'` from `e` ends at `T' e`. With `T'` the inverse twist and `γ`
+  the counterclockwise semicircle from `-r` to `r`, `γ'` is the clockwise one: the clockwise
+  half-turn follows from the counterclockwise one.
 * `mapsTo_connectedComponentIn_of_mem`: **the twist preserves the component.** If `T` is
   continuous, maps `Q` into itself on a connected component `V` of `Q`, and maps one point of `V`
   into `V`, then it maps `V` into `V`. With `Q` the inverse image of the punctured disc and the
@@ -91,6 +96,27 @@ theorem liftPath_trans_map_apply_one {T : E → E} (hT : Continuous T) {ν : X �
     · simp [Γ, cov.liftPath_zero, hhalf]
   rw [hsecond]
   simp [Γ, hhalf]
+
+/-- **The reverse half-turn.** Let `T'` lie over `ν` (`p ∘ T' = ν ∘ p`), let the lift of `γ`
+from `e` end at `e₁` with `T' e₁ = e`, and let `γ'` be `ν ∘ γ` run backwards:
+`γ'(t) = ν (γ (1 - t))`. Then the lift of `γ'` from `e` ends at `T' e`: it is `T'` applied to the
+lift of `γ` run backwards. -/
+theorem liftPath_apply_one_of_symm {T' : E → E} (hT' : Continuous T') {ν : X → X}
+    (hT'ν : p ∘ T' = ν ∘ p) (γ γ' : C(I, X)) (hγ' : ∀ t, γ' t = ν (γ (σ t))) {e e₁ : E}
+    (γ_0 : γ 0 = p e) (hhalf : cov.liftPath γ e γ_0 1 = e₁) (he₁ : T' e₁ = e)
+    (γ'_0 : γ' 0 = p e) : cov.liftPath γ' e γ'_0 1 = T' e := by
+  set L := cov.liftPath γ e γ_0
+  have hrev : (ContinuousMap.comp ⟨T', hT'⟩ L).comp ⟨σ, continuous_symm⟩ =
+      cov.liftPath γ' e γ'_0 := by
+    refine (cov.eq_liftPath_iff' _).mpr ⟨?_, ?_⟩
+    · ext t
+      have h1 := congr_fun hT'ν (L (σ t))
+      have h2 := congr_fun (cov.liftPath_lifts γ e γ_0) (σ t)
+      simp only [comp_apply] at h1 h2
+      simp [h1, h2, hγ', L]
+    · simp [L, hhalf, he₁]
+  rw [← hrev]
+  simp [L, cov.liftPath_zero]
 
 omit cov in
 /-- **A map which sends one point of a connected component back into it preserves the
