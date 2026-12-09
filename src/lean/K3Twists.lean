@@ -137,6 +137,7 @@ import K3Twists.Analysis.Convex.ProjectiveCocycle
 import K3Twists.Analysis.Convex.ProjectiveJoin
 import K3Twists.Analysis.Convex.RootGauge
 import K3Twists.Analysis.Convex.RootGauge.AffineA2
+import K3Twists.Analysis.Convex.RootGauge.Continuity
 import K3Twists.Analysis.Convex.RootGauge.Finite
 import K3Twists.Analysis.Convex.RootGauge.Greatest
 import K3Twists.Analysis.Convex.StarRescale
@@ -394,6 +395,7 @@ import K3Twists.Combinatorics.DT.RowIntegral
 import K3Twists.Combinatorics.DT.RowSeries
 import K3Twists.Combinatorics.DT.TwoVertex
 import K3Twists.Combinatorics.Enumerative.PlanePartition
+import K3Twists.Combinatorics.Quiver.AffineRootGauge
 import K3Twists.Combinatorics.Quiver.ChebyshevSeries
 import K3Twists.Combinatorics.Quiver.FiniteTypeRoots
 import K3Twists.Combinatorics.Quiver.Kronecker.CartanMatrix
@@ -402,6 +404,7 @@ import K3Twists.Combinatorics.Quiver.Kronecker.PositiveSolutions
 import K3Twists.Combinatorics.Quiver.Kronecker.RealRoots
 import K3Twists.Combinatorics.Quiver.Kronecker.RootDiscriminant
 import K3Twists.Combinatorics.Quiver.Kronecker.RootReflection
+import K3Twists.Combinatorics.Quiver.PhaseChambers
 import K3Twists.Combinatorics.Quiver.TypeA.Roots
 import K3Twists.Combinatorics.Quiver.WeylChambers
 import K3Twists.Combinatorics.SimpleGraph.FreeGroupCayley
