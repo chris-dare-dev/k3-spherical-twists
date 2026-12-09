@@ -22,8 +22,8 @@ MAKE = re.compile(r"\bmake +([a-z][a-z0-9-]*)")
 RULE = re.compile(r"^([^\s#.=:][^#=:]*):(?!=)", re.M)
 # a path from the root, which ends where a placeholder such as <batch> begins
 ROOTED = re.compile(r"(?<![\w/.$-])(?:data|src|tests)/[\w./-]*")
-# a file or folder named without the folders above it, such as quartic-sample.toml or scripts/
-NAMED = re.compile(r"[\w.-]+(?:/[\w.-]+)*(?:\.(?:toml|m2|py|md|lean)|/)")
+# a file or folder named without the folders above it, such as quartic-sample.toml or tasks/
+NAMED = re.compile(r"[\w.-]+(?:/[\w.-]+)*(?:\.(?:toml|m2|py|md)|/)")
 # in a Macaulay2 example every name it does not assign is defined; strings and comments are not code
 M2_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
 M2_COMMENT = re.compile(r"--.*$|-\*.*?\*-", re.M | re.S)
