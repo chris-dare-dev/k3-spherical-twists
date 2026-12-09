@@ -198,9 +198,11 @@ import K3Twists.CategoryTheory.MassProfile.MinimalHomSet
 import K3Twists.CategoryTheory.MassProfile.OrbitDisc
 import K3Twists.CategoryTheory.MassProfile.OrdinaryInverse
 import K3Twists.CategoryTheory.MassProfile.ProjectiveJoin
+import K3Twists.CategoryTheory.MassProfile.SquareReturn
 import K3Twists.CategoryTheory.MassProfile.SquareTests
 import K3Twists.CategoryTheory.MassProfile.StabilizedFiltration
 import K3Twists.CategoryTheory.MassProfile.TensorPowerMass
+import K3Twists.CategoryTheory.MassProfile.ThreeRootEnergy
 import K3Twists.CategoryTheory.MassProfile.TwistInvariant
 import K3Twists.CategoryTheory.ObjectProperty.Coreflection
 import K3Twists.CategoryTheory.ObjectProperty.CoreflectionShift
@@ -494,6 +496,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.CentralCharge
 import K3Twists.LinearAlgebra.Lattice.Mukai.CuspRay
 import K3Twists.LinearAlgebra.Lattice.Mukai.DoublePlaneDeck
 import K3Twists.LinearAlgebra.Lattice.Mukai.Eichler
+import K3Twists.LinearAlgebra.Lattice.Mukai.EnergyDrop
 import K3Twists.LinearAlgebra.Lattice.Mukai.ExponentialCharge
 import K3Twists.LinearAlgebra.Lattice.Mukai.GeometricChamber
 import K3Twists.LinearAlgebra.Lattice.Mukai.HalfTurn
@@ -518,6 +521,7 @@ import K3Twists.LinearAlgebra.Lattice.Mukai.Slice
 import K3Twists.LinearAlgebra.Lattice.Mukai.SphericalConfiguration
 import K3Twists.LinearAlgebra.Lattice.Mukai.Support
 import K3Twists.LinearAlgebra.Lattice.Mukai.Systole
+import K3Twists.LinearAlgebra.Lattice.Mukai.SystoleZero
 import K3Twists.LinearAlgebra.Lattice.Mukai.TensorLineDiscriminant
 import K3Twists.LinearAlgebra.Lattice.Mukai.ThreeRootGap
 import K3Twists.LinearAlgebra.Lattice.Mukai.TreeRecovery
@@ -613,8 +617,10 @@ import K3Twists.RingTheory.Polynomial.DoublePlaneCubics
 import K3Twists.RingTheory.Polynomial.FittedQuintics
 import K3Twists.Topology.Compactification.GraphClosure
 import K3Twists.Topology.Compactification.SuperlevelEmbedding
+import K3Twists.Topology.Covering.FibreTransitive
 import K3Twists.Topology.Covering.HalfTurn
 import K3Twists.Topology.Covering.LiftedEnd
+import K3Twists.Topology.MetricSpace.BallObstruction
 import K3Twists.Topology.MetricSpace.FourPoint
 import K3Twists.Topology.Order.LocalMonotone
 import K3Twists.Topology.Order.Selection
