@@ -9,9 +9,6 @@
 #   make smoke       the invariants batch, computed afresh, and the headline table of GUIDE.md from it
 #   make tables      write the generated tables of CLAIMS.md, GUIDE.md and data/claims/RECORDS.md
 #   make check       fail if those tables are not what the registry and the records give
-#   make lean-deps   once: fetch Mathlib's build cache for the Lean proofs in src/lean
-#   make lean        build the Lean proofs (a warning fails it), their tests, linters, umbrella,
-#                    axiom audit, cited-name check and style check
 # ARGS is passed to the batch command, for example ARGS="--workers 8 --memory-budget 16000".
 M2     ?= M2
 PYTHON ?= python3
@@ -21,8 +18,6 @@ REPORT_ARGS ?=
 
 # the Python package (src/batch) is imported from src/
 export PYTHONPATH := $(CURDIR)/src
-
-LAKE   ?= lake
 
 CLI      = $(PYTHON) -m batch
 CLAIMS   = $(PYTHON) -m batch.claims
@@ -35,7 +30,7 @@ STORE    = $(if $(shell grep -l '^\[graph\]' $(BATCH)),--store $(RUN_DIR)/result
 EXPECT  ?= 0
 BATCHES ?=
 
-.PHONY: test test-m2 test-install test-python test-slow test-all examples lint format plan run report record adopt smoke tables check lean lean-deps
+.PHONY: test test-m2 test-install test-python test-slow test-all examples lint format plan run report record adopt smoke tables check
 
 test: test-m2 test-install test-python
 
@@ -91,15 +86,3 @@ tables:
 
 check:
 	$(CLAIMS) check
-
-lean-deps:
-	cd src/lean && $(LAKE) exe cache get
-
-lean:
-	cd src/lean && $(LAKE) build --wfail
-	cd src/lean && $(LAKE) test
-	cd src/lean && $(LAKE) lint
-	cd src/lean && $(LAKE) exe mk_all --lib K3Twists --check
-	cd src/lean && $(LAKE) env lean scripts/AxiomAudit.lean
-	cd src/lean && $(LAKE) env lean scripts/CheckDocNames.lean
-	cd src/lean && $(PYTHON) scripts/check_mathlib_style.py --check-baseline
