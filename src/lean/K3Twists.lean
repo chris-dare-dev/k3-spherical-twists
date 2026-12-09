@@ -520,6 +520,7 @@ import K3Twists.LinearAlgebra.Lattice.PhaseSemigroup
 import K3Twists.LinearAlgebra.Lattice.PlainCharge
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Dense
 import K3Twists.LinearAlgebra.Lattice.PlainCharge.Segment
+import K3Twists.LinearAlgebra.Lattice.PlainCharge.Transverse
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedCoordinate
 import K3Twists.LinearAlgebra.LinearIndependent.IsolatedTowers
 import K3Twists.LinearAlgebra.Matrix.Cartan.Basic
@@ -594,8 +595,10 @@ import K3Twists.RepresentationTheory.Quiver.Preprojective.Basic
 import K3Twists.RepresentationTheory.Quiver.Preprojective.Budget
 import K3Twists.RepresentationTheory.Quiver.Preprojective.CrawleyBoevey
 import K3Twists.RepresentationTheory.Quiver.Preprojective.Kronecker
+import K3Twists.RepresentationTheory.Quiver.Preprojective.PointWallSides
 import K3Twists.RepresentationTheory.Quiver.Preprojective.SingleVertex
 import K3Twists.RepresentationTheory.Quiver.Preprojective.Tripled
+import K3Twists.RepresentationTheory.Quiver.Preprojective.TwoVertexWall
 import K3Twists.RepresentationTheory.Quiver.Preprojective.WallModel
 import K3Twists.RingTheory.GradedAlgebra.Scaling
 import K3Twists.RingTheory.IntegralClosure.Away
