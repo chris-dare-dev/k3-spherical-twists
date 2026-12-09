@@ -228,8 +228,9 @@ theorem exists_tower_of_isGenericCharge [NoZeroSMulDivisors ℤ Λ] (χ : Λ →
   obtain ⟨T, hT⟩ := htow hA hA0 hrig
   have hn : 0 < T.n := Nat.pos_of_ne_zero fun h => hA0 (T.isZero_of_length_zero h)
   let S := T.factor ⟨0, hn⟩
-  refine ⟨S, (hT _).1, (hT _).2, σ.isSphericalObject_of_isStable_of_euler_self_eq_two (hT _).1 (e.app S)
-    (σ.euler_self_eq_two_of_rigid e (hT _).1 (hT _).2), T, fun j => ?_⟩
+  refine ⟨S, (hT _).1, (hT _).2,
+    σ.isSphericalObject_of_isStable_of_euler_self_eq_two (hT _).1 (e.app S)
+      (σ.euler_self_eq_two_of_rigid e (hT _).1 (hT _).2), T, fun j => ?_⟩
   obtain ⟨ι⟩ := σ.nonempty_iso_of_isGenericCharge e χ hdesc hgen (hT j).1 (hT ⟨0, hn⟩).1
     (hT j).2 (hT ⟨0, hn⟩).2
   exact ⟨ι⟩

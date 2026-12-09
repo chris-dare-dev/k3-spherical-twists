@@ -95,7 +95,8 @@ theorem nonempty_intervalSuccIso (i : ℕ) (hi : i < T.n) :
   let α : Arrow.mk (T.intervalTriangle i (i + 1) (Nat.le_succ i) hi).mor₁ ≅
       Arrow.mk (T.triangle ⟨i, hi⟩).mor₁ :=
     Arrow.isoMk e₁.symm e₂.symm (by
-      change e₁.inv ≫ (T.triangle ⟨i, hi⟩).mor₁ = T.arrows.map' i (i + 1) (Nat.le_succ i) hi ≫ e₂.inv
+      change e₁.inv ≫ (T.triangle ⟨i, hi⟩).mor₁ =
+        T.arrows.map' i (i + 1) (Nat.le_succ i) hi ≫ e₂.inv
       rw [hmap]
       exact (T.step_comp_inv ⟨i, hi⟩).symm)
   obtain ⟨e', -, -⟩ := exists_iso_of_arrow_iso _ _ (T.intervalTriangle_dist i (i + 1) _ hi)

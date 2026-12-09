@@ -55,7 +55,8 @@ theorem e_interval_add_le (a b c : ℕ) (hab : a ≤ b) (hbc : b ≤ c) (hc : c 
 `j' ≤ j ≤ k ≤ k'`. -/
 theorem e_interval_mono {j k j' k' : ℕ} (hj : j' ≤ j) (hjk : j ≤ k) (hk : k ≤ k')
     (hk' : k' ≤ T.n) :
-    B.e (T.interval j k hjk (hk.trans hk')) ≤ B.e (T.interval j' k' (hj.trans (hjk.trans hk)) hk') :=
+    B.e (T.interval j k hjk (hk.trans hk')) ≤
+      B.e (T.interval j' k' (hj.trans (hjk.trans hk)) hk') :=
   calc B.e (T.interval j k hjk (hk.trans hk'))
       ≤ B.e (T.interval j' k (hj.trans hjk) (hk.trans hk')) :=
         (Nat.le_add_left _ _).trans (B.e_interval_add_le T hfac j' j k hj hjk (hk.trans hk'))
